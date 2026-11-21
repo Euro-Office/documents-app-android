@@ -68,4 +68,17 @@
     <string name="dialogs_common_close">Sulge</string>
     <string name="profile_type_visitor">Külaline</string>
     <string name="settings_item_title">Seadistused</string>
+    <string name="profile_username_title">Kasutajanimi</string>
+    <string name="bottom_sheet_cloud_title">Pilveteenused</string>
+    <string name="fragment_clouds_title">Pilveteenused</string>
+    <string name="fragment_clouds_portal_title">Ühenda portaaliga</string>
+    <string name="fragment_clouds_storage_title">Ühenda andmeruumiga</string>
+    <string name="fragment_clouds_eurooffice_item">Euro-Office</string>
+    <string name="fragment_recent_title">Hiljutine</string>
+    <string name="fragment_on_device_title">Seadmes</string>
+    <string name="fragment_profile_title">Profiil</string>
+    <string name="fragment_templates_title">Mallid</string>
+    <string name="navigation_drawer_open">Ava menüü</string>
+    <string name="navigation_drawer_close">Sulge menüü</string>
+    <string name="navigation_drawer_menu_shared">Jagatud minuga</string>
 </resources>
