@@ -81,4 +81,25 @@
     <string name="navigation_drawer_open">Ava menüü</string>
     <string name="navigation_drawer_close">Sulge menüü</string>
     <string name="navigation_drawer_menu_shared">Jagatud minuga</string>
+    <string name="edit_comment_field_label">Kommentaar</string>
+    <string name="edit_comment_label">Kommentaar</string>
+    <string name="list_action_delete_image">Kustuta pilt</string>
+    <string name="list_action_delete_link">Kustuta link</string>
+    <string name="rooms_info_delete_link">Kustuta link</string>
+    <string name="form_status_draft">Kavand</string>
+    <string name="list_context_fill">Täida</string>
+    <string name="list_context_lock">Lukusta</string>
+    <string name="list_context_unlock">Ava lukustus</string>
+    <string name="list_context_version_history">Näita versioonide ajalugu</string>
+    <string name="rooms_info_delete_link_complete">Link on kustutatud</string>
+    <string name="error_version_open">Dokumendi avamine ei õnnestunud</string>
+    <string name="edit_comment_success">Kommentaari salvestamine õnnestus</string>
+    <string name="error_version_delete">Kustutamine ei õnnestunud</string>
+    <string name="error_version_restore">Versiooni taastamine ei õnnestunud</string>
+    <string name="error_edit_comment">Dokumendi uuendamine ei õnnestunud</string>
+    <string name="version_restore_title">Kas taastad selle versiooni?</string>
+    <string name="version_edit_comment_title">Muuda kommentaari</string>
+    <string name="edit_comment_title">Muuda kommentaari</string>
+    <string name="version_group_header">Versioon %s</string>
+    <string name="snackbar_copied">Kopeeritud</string>
 </resources>
