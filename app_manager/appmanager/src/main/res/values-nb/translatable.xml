@@ -145,4 +145,5 @@
     <string name="edit_comment_field_label">Kommentar</string>
     <string name="edit_comment_label">Kommentar</string>
     <string name="share_popup_access_comment">Kommentar</string>
+    <string name="dialogs_common_close">Lukk</string>
 </resources>
