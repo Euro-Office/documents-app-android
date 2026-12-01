@@ -130,4 +130,9 @@
     <string name="toolbar_menu_main_download">Laadi alla</string>
     <string name="filter_type_documents">Dokumendid</string>
     <string name="list_context_create_copy">Kopeeri</string>
+    <string name="filter_type_images">Pildid</string>
+    <string name="rooms_vdr_watermark_type_image">Pilt</string>
+    <string name="filter_title_search">Otsi</string>
+    <string name="settings_language">Keel</string>
+    <string name="room_duplicate_progress_hide_button">Peida</string>
 </resources>
