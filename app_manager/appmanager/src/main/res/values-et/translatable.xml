@@ -141,4 +141,19 @@
     <string name="toolbar_menu_sort_date_modified">Kuupäev</string>
     <string name="list_context_info">Teave</string>
     <string name="rooms_share_general_header">Üldine</string>
+    <string name="share_panel_button_add">LISA</string>
+    <string name="share_tab_users">KASUTAJAD</string>
+    <string name="share_tab_groups">GRUPID</string>
+    <string name="share_title_main">Jagamise seadistused</string>
+    <string name="share_title_add">Lisa inimesi</string>
+    <string name="share_invite_user">Kustu kasutajaid</string>
+    <string name="share_title_search">Otsi inimesi</string>
+    <string name="share_goal_group">Grupid</string>
+    <string name="share_add_common_header_groups">Grupid</string>
+    <string name="share_popup_access_deny_remove">Eemalda kasutaja</string>
+    <string name="list_headers_folder">Kaustad</string>
+    <string name="list_headers_files">Failid</string>
+    <string name="list_context_add_to_favorite">Lisa lemmikuks</string>
+    <string name="list_context_save_as_template">Salvesta mallina</string>
+    <string name="title_save_template">Salvesta mallina</string>
 </resources>
