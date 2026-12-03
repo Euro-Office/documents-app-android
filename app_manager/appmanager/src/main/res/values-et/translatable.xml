@@ -157,4 +157,9 @@
     <string name="list_context_save_as_template">Salvesta mallina</string>
     <string name="title_save_template">Salvesta mallina</string>
     <string name="rooms_vdr_watermark_position">Asukoht</string>
+    <string name="list_context_edit">Muuda dokumenti</string>
+    <string name="rooms_share_access_rights">Ligipääsuõigused</string>
+    <string name="rooms_share_regenerate_link">Loo link uuesti</string>
+    <string name="list_action_image_from_library">Pilt meediumikogust</string>
+    <string name="storage_web_dav_settings_required">Nõutav</string>
 </resources>
