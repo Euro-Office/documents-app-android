@@ -658,7 +658,7 @@
     <string name="rooms_add_collaboration">Samarbejdsrum</string>
     <string name="rooms_add_collaboration_des">Samarbejd med dit team om et eller flere dokumenter</string>
     <string name="rooms_add_public_room">Offentligt rum</string>
-    <string name="rooms_add_public_room_des">Invitér brugere via delte links, så de kan se dokumenter uden at registrere sig. Du kan også integrere rummet i en hvilken som helst webgrænseflade.</string>
+    <string name="rooms_add_public_room_des">Invitér brugere via delingslinks, så de kan se dokumenterne uden at oprette en konto. Du kan også indlejre rummet i en hvilken som helst webbrugerflade.</string>
     <string name="rooms_add_custom">Brugerdefineret rum</string>
     <string name="rooms_add_custom_des">Brug dine egne indstillinger, så rummet kan bruges til ethvert formål</string>
     <string name="rooms_add_fill_forms">Rum til udfyldning af formularer</string>
@@ -719,9 +719,9 @@
     <string name="rooms_info_create_maximum_exceed">Det maksimale antal links er overskredet</string>
     <string name="rooms_info_delete_link">Slet link</string>
     <string name="rooms_info_delete_link_complete">Linket er slettet</string>
-    <string name="rooms_info_delete_link_desc">Links til alle filer i rummet bliver slettet. Tidligere links til rummets filer og integrerede dokumenter holder op med at virke.\n\nHandlingen kan ikke fortrydes. Er du sikker på, at du vil fortsætte?</string>
+    <string name="rooms_info_delete_link_desc">Links til alle filer i rummet bliver slettet. Tidligere links til rummets filer og indlejrede dokumenter holder op med at virke.\n\nHandlingen kan ikke fortrydes. Er du sikker på, at du vil fortsætte?</string>
     <string name="rooms_info_revoke_link">Tilbagekald link</string>
-    <string name="rooms_info_revoke_link_desc">Links til alle filer i rummet bliver genereret på ny. Tidligere links til rummets filer og integrerede dokumenter holder op med at virke.\n\nHandlingen kan ikke fortrydes. Er du sikker på, at du vil fortsætte?</string>
+    <string name="rooms_info_revoke_link_desc">Links til alle filer i rummet bliver genereret på ny. Tidligere links til rummets filer og indlejrede dokumenter holder op med at virke.\n\nHandlingen kan ikke fortrydes. Er du sikker på, at du vil fortsætte?</string>
     <string name="rooms_info_revoke_link_complete">Linket er tilbagekaldt</string>
     <string name="rooms_info_revoke">Tilbagekald</string>
     <string name="rooms_info_copy_link">Kopiér link</string>
