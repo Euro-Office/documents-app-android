@@ -1038,4 +1038,11 @@ Aplikacja korzysta teraz z języka angielskiego, ponieważ zmieniono język syst
     <string name="room_placeholder_creator_subtitle">Utwórz lub prześlij nowe pliki, aby rozpocząć.</string>
     <string name="room_placeholder_collab_room_creator_title">Witaj w Pokoju do współpracy</string>
     <string name="room_placeholder_custom_room_creator_title">Witaj w Pokoju niestandardowym</string>
+    <string name="dialogs_question_delete_dictionary">Usunąć słownik dla %1$s?</string>
+    <string name="dialogs_question_delete_dictionary_message">Jest pobierane ponownie gdy zedytujesz dokument w tym języku.</string>
+    <string name="settings_dictionaries_remove">Usuń słownik</string>
+    <string name="placeholder_no_dictionaries">Brak pobranych słowników.</string>
+    <string name="placeholder_no_dictionaries_desc">Język angielski jest w aplikacji. Edytory pobierają inne języki gdy dokument ich potrzebuje.</string>
+    <string name="cloud_nextcloud_description">Otwieraj, edytuj i współpracuj nad dokumentami w Nextcloud.</string>
+    <string name="cloud_connect_nextcloud">Połącz z Nextcloud</string>
 </resources>
