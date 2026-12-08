@@ -206,6 +206,8 @@ android {
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
+            // The same BouncyCastle licence in each of its jars (android-library's TLS code)
+            pickFirsts += "/META-INF/LICENSE.md"
         }
         packaging {
             jniLibs {

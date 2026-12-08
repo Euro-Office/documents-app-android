@@ -56,11 +56,10 @@ import java.io.UnsupportedEncodingException
 import java.util.Collections
 import java.util.Date
 import java.util.Locale
-import javax.inject.Inject
 
-class WebDavFileProvider @Inject constructor(
-    private val webDavService: WebDavService,
-    private val context: Context
+open class WebDavFileProvider(
+    protected val webDavService: WebDavService,
+    protected val context: Context
 ) : BaseFileProvider {
 
     companion object {
@@ -103,11 +102,7 @@ class WebDavFileProvider @Inject constructor(
      */
     private suspend fun editorConfig(href: String): String? = runCatching {
         if (!href.contains(NEXTCLOUD_DAV)) return null
-        val properties = webDavService.properties(
-            href,
-            FILE_ID_REQUEST.toRequestBody("application/xml".toMediaType())
-        )
-        val fileId = properties.body()?.string()?.let { FILE_ID.find(it)?.groupValues?.get(1) } ?: return null
+        val fileId = fileId(href) ?: return null
         val root = href.substringBefore(NEXTCLOUD_DAV)
         val response = webDavService.ocs("$root/ocs/v2.php/apps/eurooffice/api/v1/config/$fileId?format=json")
         if (!response.isSuccessful) return null
@@ -116,6 +111,15 @@ class WebDavFileProvider @Inject constructor(
         val config = json.optJSONObject("ocs")?.optJSONObject("data") ?: json
         config.takeIf { it.has("document") && it.has("documentServerUrl") && !it.has("error") }?.toString()
     }.getOrNull()
+
+    /** Nextcloud's ID of the file at [href] */
+    protected open suspend fun fileId(href: String): String? {
+        val properties = webDavService.properties(
+            href,
+            FILE_ID_REQUEST.toRequestBody("application/xml".toMediaType())
+        )
+        return properties.body()?.string()?.let { FILE_ID.find(it)?.groupValues?.get(1) }
+    }
 
     override fun getFiles(id: String?, filter: Map<String, String>?): Observable<Explorer> {
         return Observable.fromCallable { id?.let { webDavService.propfind(it).execute() } }
@@ -471,7 +475,12 @@ class WebDavFileProvider @Inject constructor(
         }
     }
 
-    fun upload(folderId: String, uris: List<Uri?>): Observable<Int> {
+    /** Saves an edited document ([uri]) back over the file [id] in the folder [folderId] */
+    open fun saveDocument(id: String, folderId: String, uri: Uri): Observable<Int> {
+        return upload(folderId, listOf(uri))
+    }
+
+    open fun upload(folderId: String, uris: List<Uri?>): Observable<Int> {
         return Observable.fromIterable(uris)
             .map { uri: Uri -> addUploadsFile(folderId, uri) }
             .flatMap { uri: Uri -> startUpload(folderId, uri) }
@@ -611,7 +620,7 @@ class WebDavFileProvider @Inject constructor(
                 newName
     }
 
-    private fun sortExplorer(explorer: Explorer, filter: Map<String, String>?): Explorer {
+    protected fun sortExplorer(explorer: Explorer, filter: Map<String, String>?): Explorer {
         val files = explorer.files
         val folders = explorer.folders
         filter?.let {

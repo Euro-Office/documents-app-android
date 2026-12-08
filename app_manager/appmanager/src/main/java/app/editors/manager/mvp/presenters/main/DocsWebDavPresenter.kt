@@ -13,6 +13,7 @@ import app.documents.core.network.manager.models.explorer.CloudFile
 import app.documents.core.network.manager.models.explorer.Explorer
 import app.documents.core.network.manager.models.request.RequestDownload
 import app.documents.core.providers.WebDavFileProvider
+import app.documents.core.providers.NextcloudConflictException
 import app.editors.manager.R
 import app.editors.manager.app.App
 import app.editors.manager.app.accountOnline
@@ -292,9 +293,17 @@ class DocsWebDavPresenter : DocsBasePresenter<DocsWebDavView, WebDavFileProvider
 
     override fun updateDocument(id: String, uri: Uri) {
         downloadDisposable =
-            fileProvider.upload(modelExplorerStack.currentId.orEmpty(), listOf(uri))
-                .doOnError(::fetchError)
-                .doOnNext {
+            fileProvider.saveDocument(id, modelExplorerStack.currentId.orEmpty(), uri)
+                .doOnError { error ->
+                    if (error is NextcloudConflictException) {
+                        viewState.onSnackBar(context.getString(R.string.nextcloud_save_conflict, error.savedAs))
+                        refresh()
+                    } else {
+                        fetchError(error)
+                    }
+                }
+                // Once, not for each progress step of the upload
+                .doOnComplete {
                     refresh()
                     deleteTempFile()
                 }
