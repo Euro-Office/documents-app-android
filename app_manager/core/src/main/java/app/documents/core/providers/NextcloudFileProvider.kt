@@ -18,8 +18,10 @@ import com.owncloud.android.lib.resources.files.UploadFileRemoteOperation
 import com.owncloud.android.lib.resources.files.model.RemoteFile
 import io.reactivex.Observable
 import io.reactivex.ObservableEmitter
+import io.reactivex.ObservableSource
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
+import lib.toolkit.base.managers.utils.ContentResolverUtils.getName
 import lib.toolkit.base.managers.utils.StringUtils.getExtensionFromPath
 import java.io.File
 import java.io.IOException
@@ -126,22 +128,16 @@ class NextcloudFileProvider(
 
     override fun saveDocument(id: String, folderId: String, uri: Uri): Observable<Int> {
         return Observable.create { emitter: ObservableEmitter<Int> ->
-            val (local, isCopy) = localFile(uri)
             val remotePath = paths.remotePath(id)
-            val operation = uploadOperation(local, remotePath, etags[id])
-            operation.addDataTransferProgressListener { _, sent, total, _ ->
-                if (total > 0) emitter.onNext((sent * TOTAL_PROGRESS / total).toInt())
-            }
-            try {
-                val result = operation.execute(clients.ownCloudClient())
+            withLocalFile(uri) { local ->
+                val result = uploadOperation(local, remotePath, etags[id]).withProgress(emitter)
+                    .execute(clients.ownCloudClient())
                 if (result.httpCode == HttpURLConnection.HTTP_PRECON_FAILED) {
                     val conflictPath = conflictPath(remotePath, Date())
                     uploadOperation(local, conflictPath, null).execute(clients.ownCloudClient()).throwIfFailed()
                     throw NextcloudConflictException(conflictPath.substringAfterLast('/'))
                 }
                 result.throwIfFailed()
-            } finally {
-                if (isCopy) local.delete()
             }
             // The new version is the one the next save must replace
             ReadFileRemoteOperation(remotePath).execute(clients.ownCloudClient())
@@ -153,6 +149,26 @@ class NextcloudFileProvider(
         }
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
+    }
+
+    /** A new file from the device: through the library too, so large ones go up in chunks */
+    override fun startUpload(id: String, uri: Uri): ObservableSource<Int> {
+        return Observable.create { emitter: ObservableEmitter<Int> ->
+            val remotePath = paths.remotePath(id) + getName(context, uri)
+            withLocalFile(uri) { local ->
+                uploadOperation(local, remotePath, null).withProgress(emitter)
+                    .execute(clients.ownCloudClient())
+                    .throwIfFailed()
+            }
+            emitter.onNext(TOTAL_PROGRESS)
+            emitter.onComplete()
+        }
+    }
+
+    private fun UploadFileRemoteOperation.withProgress(emitter: ObservableEmitter<Int>) = apply {
+        addDataTransferProgressListener { _, sent, total, _ ->
+            if (total > 0) emitter.onNext((sent * TOTAL_PROGRESS / total).toInt())
+        }
     }
 
     /** "report (conflict 2026-12-08 141503).docx" next to "report.docx", like Nextcloud's clients */
@@ -176,14 +192,18 @@ class NextcloudFileProvider(
     }
 
     /** The library uploads from a file path: content URIs are copied to the cache first */
-    private fun localFile(uri: Uri): Pair<File, Boolean> {
-        if (uri.scheme == "file") return File(requireNotNull(uri.path)) to false
+    private fun <T> withLocalFile(uri: Uri, block: (File) -> T): T {
+        if (uri.scheme == "file") return block(File(requireNotNull(uri.path)))
         val copy = File.createTempFile("nextcloud-upload", null, context.cacheDir)
-        context.contentResolver.openInputStream(uri).use { input ->
-            requireNotNull(input) { "Cannot read $uri" }
-            copy.outputStream().use { input.copyTo(it) }
+        try {
+            context.contentResolver.openInputStream(uri).use { input ->
+                requireNotNull(input) { "Cannot read $uri" }
+                copy.outputStream().use { input.copyTo(it) }
+            }
+            return block(copy)
+        } finally {
+            copy.delete()
         }
-        return copy to true
     }
 
     private fun RemoteOperationResult<*>.throwIfFailed() {

@@ -502,7 +502,7 @@ open class WebDavFileProvider(
         return uri
     }
 
-    private fun startUpload(id: String, uri: Uri): ObservableSource<Int> {
+    protected open fun startUpload(id: String, uri: Uri): ObservableSource<Int> {
         return Observable.create { emitter: ObservableEmitter<Int> ->
             val fileName = getName(context, uri)
             val requestBody = ProgressRequestBody(context, uri)

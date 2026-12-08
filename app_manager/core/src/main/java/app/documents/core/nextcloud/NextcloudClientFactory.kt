@@ -20,9 +20,10 @@ class NextcloudClientFactory(
 
     fun ownCloudClient(): OwnCloudClient {
         OwnCloudClientManagerFactory.setUserAgent(userAgent)
-        return OwnCloudClientFactory.createOwnCloudClient(Uri.parse(serverUrl), context, true).apply {
-            credentials = OwnCloudCredentialsFactory.newBasicCredentials(loginName, password().orEmpty())
-            setUserId(userId)
-        }
+        val client = OwnCloudClientFactory.createOwnCloudClient(Uri.parse(serverUrl), context, true)
+        client.credentials = OwnCloudCredentialsFactory.newBasicCredentials(loginName, password().orEmpty())
+        // Not inside client.apply {}: there userId would be the client's own, still unset
+        client.setUserId(userId)
+        return client
     }
 }
