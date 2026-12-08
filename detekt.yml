@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 Nextcloud GmbH and Nextcloud contributors
+# SPDX-FileCopyrightText: 2026 Euro-Office contributors
+# SPDX-License-Identifier: MIT
+
+# Applied on top of the detekt default config (--build-upon-default-config), as in
+# nextcloud/android-common's detekt.yml, plus exceptions for Jetpack Compose.
+# Findings in the existing code are listed in detekt-baseline.xml; see .github/workflows/detekt.yml.
+comments:
+  CommentOverPrivateFunction:
+    active: false
+  CommentOverPrivateProperty:
+    active: false
+  UndocumentedPublicClass:
+    active: false
+  UndocumentedPublicFunction:
+    active: false
+  UndocumentedPublicProperty:
+    active: false
+
+complexity:
+  LabeledExpression:
+    active: false
+  LongParameterList:
+    # composables take their state and callbacks as parameters
+    ignoreAnnotated: ['Composable']
+  TooManyFunctions:
+    ignorePrivate: true
+
+naming:
+  FunctionNaming:
+    # composables are named like classes
+    ignoreAnnotated: ['Composable']
+  TopLevelPropertyNaming:
+    # Compose colours and dimensions are named like constants
+    constantPattern: '[A-Z][A-Za-z0-9]*'
+
+style:
+  MagicNumber:
+    # sizes, colours and offsets in composables and previews
+    ignoreAnnotated: ['Composable', 'Preview']
+  UnusedPrivateMember:
+    # previews are only called by the IDE
+    ignoreAnnotated: ['Preview']
