@@ -31,7 +31,7 @@ FROM android-ndk AS android-toolchain
 
     ARG CMDLINE_TOOLS_VERSION=16111833
     # Keep in sync with app_manager/gradle/libs.versions.toml (ndk: the android-ndk context's)
-    ARG ANDROID_PLATFORM=android-36
+    ARG ANDROID_PLATFORM=android-37.0
     ARG ANDROID_BUILD_TOOLS=36.0.0
     ARG ANDROID_CMAKE=3.22.1
 
@@ -40,7 +40,7 @@ FROM android-ndk AS android-toolchain
     ENV PATH=${PATH}:${ANDROID_HOME}/cmdline-tools/latest/bin:${ANDROID_HOME}/platform-tools
 
     RUN apt-get update && \
-        apt-get install -y --no-install-recommends openjdk-17-jdk-headless && \
+        apt-get install -y --no-install-recommends openjdk-21-jdk-headless && \
         rm -rf /var/lib/apt/lists/*
 
     RUN mkdir -p ${ANDROID_HOME}/cmdline-tools && \

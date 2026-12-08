@@ -44,7 +44,7 @@ import java.util.Date
 class DocsRecentFragment : DocsBaseFragment(), DocsRecentView {
 
     @InjectPresenter
-    override lateinit var presenter: DocsRecentPresenter
+    public override lateinit var presenter: DocsRecentPresenter
 
     private var activity: IMainActivity? = null
     private var adapter: RecentAdapter? = null

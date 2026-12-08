@@ -21,5 +21,5 @@ class DocsDropboxOperationFragment : BaseStorageOperationsFragment() {
     }
 
     @InjectPresenter
-    override lateinit var storagePresenter: DocsDropboxPresenter
+    public override lateinit var storagePresenter: DocsDropboxPresenter
 }
