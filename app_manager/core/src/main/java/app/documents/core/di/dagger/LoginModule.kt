@@ -8,6 +8,8 @@ import app.documents.core.login.DropboxLoginRepositoryImpl
 import app.documents.core.login.GoogleLoginRepository
 import app.documents.core.login.GoogleLoginRepositoryImpl
 import app.documents.core.login.LoginScope
+import app.documents.core.login.NextcloudLoginRepository
+import app.documents.core.login.NextcloudLoginRepositoryImpl
 import app.documents.core.login.OnedriveLoginRepository
 import app.documents.core.login.OnedriveLoginRepositoryImpl
 import app.documents.core.login.OwnCloudLoginRepository
@@ -19,6 +21,7 @@ import app.documents.core.network.login.CloudLoginDataSource
 import app.documents.core.network.login.DropboxLoginDataSource
 import app.documents.core.network.login.GoogleLoginDataSource
 import app.documents.core.network.login.LoginNetworkModule
+import app.documents.core.network.login.NextcloudLoginDataSource
 import app.documents.core.network.login.OnedriveLoginDataSource
 import app.documents.core.network.login.WebdavLoginDataSource
 import app.documents.core.network.login.owncloud.OwnCloudLoginDataSource
@@ -85,13 +88,24 @@ class LoginModule {
     fun provideWebdavLoginRepository(
         webdavLoginDataSource: WebdavLoginDataSource,
         ownCloudLoginDataSource: OwnCloudLoginDataSource,
+        nextcloudLoginRepository: NextcloudLoginRepository,
         accountRepository: AccountRepository
     ): WebdavLoginRepository {
         return WebdavLoginRepositoryImpl(
             accountRepository,
             webdavLoginDataSource,
-            ownCloudLoginDataSource
+            ownCloudLoginDataSource,
+            nextcloudLoginRepository
         )
+    }
+
+    @Provides
+    @LoginScope
+    fun provideNextcloudLoginRepository(
+        nextcloudLoginDataSource: NextcloudLoginDataSource,
+        accountRepository: AccountRepository
+    ): NextcloudLoginRepository {
+        return NextcloudLoginRepositoryImpl(accountRepository, nextcloudLoginDataSource)
     }
 
     @Provides

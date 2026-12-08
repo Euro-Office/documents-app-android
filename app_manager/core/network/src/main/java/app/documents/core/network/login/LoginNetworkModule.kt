@@ -56,6 +56,14 @@ object LoginNetworkModule {
     }
 
     @Provides
+    fun provideNextcloudLoginDataSource(
+        json: Json,
+        @LoginOkHttpClient okHttpClient: OkHttpClient
+    ): NextcloudLoginDataSource {
+        return NextcloudLoginDataSourceImpl(json, okHttpClient)
+    }
+
+    @Provides
     fun provideOwnCloudLoginDataSource(
         json: Json,
         @LoginOkHttpClient okHttpClient: OkHttpClient

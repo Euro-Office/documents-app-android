@@ -35,4 +35,5 @@ interface LoginComponent {
     val onedriveLoginRepository: OnedriveLoginRepository
     val webdavLoginRepository: WebdavLoginRepository
     val owncloudLoginRepository: OwnCloudLoginRepository
+    val nextcloudLoginRepository: NextcloudLoginRepository
 }
