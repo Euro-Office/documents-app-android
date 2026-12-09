@@ -27,6 +27,7 @@ import app.editors.manager.viewModels.login.StorageLoginState
 import app.editors.manager.viewModels.login.StorageLoginViewModel
 import app.editors.manager.viewModels.login.StorageLoginViewModelFactory
 import kotlinx.coroutines.launch
+import lib.toolkit.base.managers.extensions.themeColorSecondary
 import lib.toolkit.base.managers.utils.StringUtils
 import lib.toolkit.base.managers.utils.getParcelableExt
 import lib.toolkit.base.managers.utils.putArgs
@@ -122,10 +123,7 @@ class StorageLoginFragment : BaseAppFragment(), SwipeRefreshLayout.OnRefreshList
         viewBinding?.webStorageSwipe?.apply {
             setOnRefreshListener(this@StorageLoginFragment)
             setColorSchemeColors(
-                ContextCompat.getColor(
-                    requireContext(),
-                    lib.toolkit.base.R.color.colorSecondary
-                )
+                requireContext().themeColorSecondary
             )
         }
 

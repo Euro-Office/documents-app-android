@@ -8,5 +8,7 @@ data class PortalSettings(
     val isSslCiphers: Boolean = false,
     val ssoUrl: String = "",
     val ssoLabel: String = "",
-    val ldap: Boolean = false
+    val ldap: Boolean = false,
+    /** The server's colour (Nextcloud's theming), `#RRGGBB` */
+    val themeColor: String? = null
 )

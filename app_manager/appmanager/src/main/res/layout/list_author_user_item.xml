@@ -65,7 +65,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/nameLayout"
         app:layout_constraintTop_toTopOf="parent"
-        app:tint="@color/colorPrimary"
+        app:tint="?attr/colorPrimary"
         tools:ignore="ContentDescription" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -35,7 +35,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/groupName"
         app:layout_constraintTop_toTopOf="parent"
-        app:tint="@color/colorPrimary"
+        app:tint="?attr/colorPrimary"
         tools:ignore="ContentDescription" />
 
     <com.google.android.material.divider.MaterialDivider

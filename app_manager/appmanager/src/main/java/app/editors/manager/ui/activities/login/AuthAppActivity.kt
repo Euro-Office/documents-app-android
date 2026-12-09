@@ -9,6 +9,7 @@ import app.editors.manager.R
 import app.editors.manager.databinding.ActivityOnBoardingBinding
 import app.editors.manager.ui.activities.base.BaseAppActivity
 import app.editors.manager.ui.fragments.login.AuthPagerFragment
+import lib.toolkit.base.managers.extensions.themeColorPrimary
 import lib.toolkit.base.managers.tools.ResourcesProvider
 
 class AuthAppActivity : BaseAppActivity() {
@@ -63,7 +64,7 @@ class AuthAppActivity : BaseAppActivity() {
             it.setDisplayShowHomeEnabled(true)
             it.setHomeAsUpIndicator(ResourcesProvider(this)
                 .getDrawable(lib.toolkit.base.R.drawable.ic_close)?.apply {
-                    setTint(getColor(lib.toolkit.base.R.color.colorPrimary))
+                    setTint(themeColorPrimary)
                 })
         }
     }

@@ -8,5 +8,5 @@
       android:fillColor="@color/colorSurface"/>
   <path
       android:pathData="M10,13.432L5.662,16L6.812,11.185L3,7.943L8.028,7.526L10,3L11.972,7.526L17,7.943L13.188,11.185L14.338,16L10,13.432Z"
-      android:fillColor="@color/colorPrimary"/>
+      android:fillColor="?attr/colorPrimary"/>
 </vector>

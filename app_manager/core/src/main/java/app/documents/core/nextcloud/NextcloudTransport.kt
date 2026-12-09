@@ -43,6 +43,9 @@ interface NextcloudTransport {
     fun lock(remotePath: String): LockResult
 
     fun unlock(remotePath: String): Boolean
+
+    /** The server's colour (its theming) as `#RRGGBB`, or null if it has none or cannot be read */
+    fun themeColor(): String?
 }
 
 /** The library's operations, signed in with the account's app password; large uploads go up in chunks */
@@ -62,10 +65,14 @@ class LibraryTransport(private val clients: NextcloudClientFactory) : NextcloudT
         get() = clients.serverUrl
 
     // The server's capabilities, read once
-    override val canLock: Boolean by lazy {
-        val result = GetCapabilitiesRemoteOperation().execute(clients.nextcloudClient())
-        result.isSuccess && !result.resultData?.filesLockingVersion.isNullOrEmpty()
+    private val capabilities by lazy {
+        GetCapabilitiesRemoteOperation().execute(clients.nextcloudClient()).takeIf { it.isSuccess }?.resultData
     }
+
+    override val canLock: Boolean
+        get() = !capabilities?.filesLockingVersion.isNullOrEmpty()
+
+    override fun themeColor(): String? = capabilities?.serverColor?.takeIf { it.isNotEmpty() }
 
     override fun readFolder(remotePath: String): List<RemoteFile> {
         val result = ReadFolderRemoteOperation(remotePath).execute(clients.ownCloudClient())

@@ -27,6 +27,7 @@ import app.editors.manager.mvp.presenters.storage.ConnectPresenter
 import app.editors.manager.mvp.views.storage.ConnectView
 import app.editors.manager.ui.activities.main.StorageActivity
 import app.editors.manager.ui.fragments.base.BaseAppFragment
+import lib.toolkit.base.managers.extensions.themeColorSecondary
 import lib.toolkit.base.managers.utils.NetworkUtils
 import lib.toolkit.base.managers.utils.getParcelableExt
 import lib.toolkit.base.ui.dialogs.common.CommonDialog
@@ -97,8 +98,7 @@ class WebTokenFragment : BaseAppFragment(), SwipeRefreshLayout.OnRefreshListener
             isPageLoad = false
             it.webStorageSwipe.setOnRefreshListener(this)
             it.webStorageSwipe.setColorSchemeColors(
-                ContextCompat
-                    .getColor(requireContext(), lib.toolkit.base.R.color.colorSecondary)
+                requireContext().themeColorSecondary
             )
             webView = it.webStorageWebview.apply {
                 settings.javaScriptEnabled = true

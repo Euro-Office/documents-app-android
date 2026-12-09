@@ -17,7 +17,7 @@
         android:layout_height="@dimen/item_one_line_height"
         android:layout_marginStart="@dimen/default_margin_large"
         android:translationZ="-2dp"
-        app:cardBackgroundColor="@color/colorPrimary"
+        app:cardBackgroundColor="?attr/colorPrimary"
         app:cardCornerRadius="@dimen/default_corner_radius_medium"
         app:cardElevation="@dimen/zero_width"
         app:layout_constraintBottom_toBottomOf="parent"

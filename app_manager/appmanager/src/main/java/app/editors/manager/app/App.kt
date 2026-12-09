@@ -38,6 +38,7 @@ import app.editors.manager.di.component.OneDriveComponent
 import app.editors.manager.managers.utils.KeyStoreUtils
 import lib.toolkit.base.managers.utils.CrashLog
 import java.util.Locale
+import lib.toolkit.base.managers.utils.ServerColors
 
 class App : Application(), MessengerServiceApp {
 
@@ -202,6 +203,7 @@ class App : Application(), MessengerServiceApp {
         }
         // Crash reports stay on the device until the user sends them
         CrashLog.install(this)
+        ServerColors.install(this)
         KeyStoreUtils.init()
     }
 

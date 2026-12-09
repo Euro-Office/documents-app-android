@@ -11,6 +11,10 @@ import java.io.File
 import java.io.IOException
 import java.io.InputStream
 import java.net.HttpURLConnection
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -31,7 +35,7 @@ import org.apache.jackrabbit.webdav.xml.DomUtil
 class SsoTransport(
     private val client: OkHttpClient,
     /** The server with scheme and base path */
-    serverUrl: String,
+    private val serverUrl: String,
     userId: String
 ) : NextcloudTransport {
 
@@ -43,6 +47,16 @@ class SsoTransport(
         internal val propfindBody: String by lazy {
             val method = PropFindMethod("http://localhost/", WebdavUtils.getAllPropSet(), DavConstants.DEPTH_1)
             ByteArrayOutputStream().also { method.requestEntity.writeRequest(it) }.toString(Charsets.UTF_8.name())
+        }
+
+        /** The theming colour in the server's capabilities (OCS JSON) */
+        internal fun themeColor(capabilities: String): String? {
+            return Json.parseToJsonElement(capabilities).jsonObject["ocs"]?.jsonObject
+                ?.get("data")?.jsonObject
+                ?.get("capabilities")?.jsonObject
+                ?.get("theming")?.jsonObject
+                ?.get("color")?.jsonPrimitive?.contentOrNull
+                ?.takeIf { it.isNotEmpty() }
         }
 
         /** The listing's entries, as the library makes them; [davPath] is the user's encoded files path */
@@ -92,6 +106,16 @@ class SsoTransport(
     override fun lock(remotePath: String): LockResult = LockResult.FAILED
 
     override fun unlock(remotePath: String): Boolean = false
+
+    override fun themeColor(): String? = runCatching {
+        val request = Request.Builder()
+            .url(serverUrl.trimEnd('/') + "/ocs/v2.php/cloud/capabilities?format=json")
+            .build()
+        client.newCall(request).execute().use { response ->
+            if (!response.isSuccessful) return null
+            themeColor(response.body.string())
+        }
+    }.getOrNull()
 
     private fun url(remotePath: String): String {
         return davUrl + remotePath.split('/').joinToString("/") { NextcloudPaths.encode(it) }

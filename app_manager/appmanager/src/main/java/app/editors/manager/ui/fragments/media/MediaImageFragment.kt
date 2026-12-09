@@ -34,6 +34,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import lib.toolkit.base.managers.extensions.themeColorSecondary
 import lib.toolkit.base.managers.tools.GlideTool
 import lib.toolkit.base.managers.utils.AccountUtils
 import lib.toolkit.base.managers.utils.ContentResolverUtils.OnUriListener
@@ -158,10 +159,7 @@ class MediaImageFragment : BaseAppFragment(), OnMediaListener, PlaceholderViews.
             it.mediaImageView.minimumScale = SCALE_MIN
             it.mediaImageContainer.setOnClickListener { pageClicked() }
             it.mediaImageView.setOnClickListener { pageClicked() }
-            UiUtils.setColorFilter(
-                requireContext(),
-                it.mediaImageProgress.indeterminateDrawable,
-                lib.toolkit.base.R.color.colorSecondary)
+            UiUtils.setColorFilter(requireContext(), it.mediaImageProgress.indeterminateDrawable, requireContext().themeColorSecondary)
         }
         setImageState()
     }

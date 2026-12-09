@@ -16,6 +16,7 @@ import app.editors.manager.databinding.FragmentListBinding
 import app.editors.manager.ui.adapters.holders.explorer.TemplatesFolderViewHolder
 import app.editors.manager.ui.views.custom.PlaceholderViews
 import app.editors.manager.ui.views.recyclers.LoadingScroll
+import lib.toolkit.base.managers.extensions.themeColorSecondary
 import lib.toolkit.base.ui.recycler.WrapLinearLayoutManager
 
 
@@ -67,7 +68,7 @@ abstract class ListFragment : BaseAppFragment(), SwipeRefreshLayout.OnRefreshLis
                 })
             }
             swipeRefreshLayout = binding.listSwipeRefresh.apply {
-                setColorSchemeResources(lib.toolkit.base.R.color.colorSecondary)
+                setColorSchemeColors(requireContext().themeColorSecondary)
                 setProgressBackgroundColorSchemeResource(lib.toolkit.base.R.color.colorSurface)
                 setOnRefreshListener(this@ListFragment)
             }

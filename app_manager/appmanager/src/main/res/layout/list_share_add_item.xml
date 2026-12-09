@@ -24,7 +24,7 @@
             android:gravity="center"
             android:minWidth="24dp"
             android:text="R"
-            android:textColor="@color/colorPrimary"
+            android:textColor="?attr/colorPrimary"
             android:textSize="24sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"

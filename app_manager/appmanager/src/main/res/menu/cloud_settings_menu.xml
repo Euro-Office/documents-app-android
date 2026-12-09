@@ -7,7 +7,7 @@
         android:id="@+id/deleteSelected"
         android:icon="@drawable/ic_trash"
         android:visible="false"
-        app:iconTint="@color/colorPrimary"
+        app:iconTint="?attr/colorPrimary"
         app:showAsAction="always"
         tools:ignore="MenuTitle,UnusedAttribute" />
 

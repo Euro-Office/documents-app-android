@@ -18,6 +18,7 @@ import app.editors.manager.ui.activities.main.IMainActivity
 import app.editors.manager.ui.dialogs.explorer.ExplorerContextItem
 import app.editors.manager.ui.fragments.main.DocsBaseFragment
 import app.editors.manager.ui.fragments.storages.DocsDropboxFragment
+import lib.toolkit.base.managers.extensions.themeColorPrimary
 import lib.toolkit.base.managers.utils.EditType
 import lib.toolkit.base.managers.utils.FolderChooser
 import lib.toolkit.base.managers.utils.PathUtils
@@ -140,11 +141,7 @@ abstract class BaseStorageDocsFragment: DocsBaseFragment(), ActionButtonFragment
         if (menu != null && menuInflater != null) {
             menuInflater?.inflate(R.menu.docs_select, menu)
             deleteItem = menu?.findItem(R.id.toolbar_selection_delete)?.apply {
-                UiUtils.setMenuItemTint(
-                    requireContext(),
-                    this,
-                    lib.toolkit.base.R.color.colorPrimary
-                )
+                UiUtils.setMenuItemTintColor(this, requireContext().themeColorPrimary)
                 isVisible = true
             }
             setAccountEnable(false)

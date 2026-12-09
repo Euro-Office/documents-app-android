@@ -71,6 +71,7 @@ import lib.compose.ui.views.AppTextButton
 import lib.compose.ui.views.AppTopBar
 import lib.compose.ui.views.NestedColumn
 import lib.compose.ui.views.TopAppBarAction
+import lib.toolkit.base.managers.extensions.themeColorPrimary
 import lib.toolkit.base.managers.tools.BaseEvent
 import lib.toolkit.base.managers.utils.EditorsContract
 import lib.toolkit.base.managers.utils.FormRole
@@ -209,7 +210,7 @@ class StartFillingActivity : ComponentActivity() {
 
     private fun getThemeColor(): Color {
         return intent?.getIntExtra(EditorsContract.EXTRA_THEME_COLOR, -1)?.let { Color(it) }
-            ?: Color(getColor(lib.toolkit.base.R.color.colorPrimary))
+            ?: Color(themeColorPrimary)
     }
 }
 

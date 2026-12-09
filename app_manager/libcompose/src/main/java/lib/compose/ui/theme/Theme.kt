@@ -6,7 +6,11 @@ import androidx.compose.material.darkColors
 import androidx.compose.material.lightColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import lib.toolkit.base.managers.extensions.themeColorPrimary
+import lib.toolkit.base.managers.extensions.themeColorSecondary
 
 val ManagerNightColors by lazy {
     darkColors(
@@ -44,10 +48,16 @@ fun BaseAppTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
-    val colors = if (!darkTheme) {
-        ManagerLightColors
-    } else {
-        ManagerNightColors
+    val context = LocalContext.current
+    val isThemeDark = isSystemInDarkTheme()
+    val colors = remember(context, darkTheme, isThemeDark) {
+        val colors = if (!darkTheme) ManagerLightColors else ManagerNightColors
+        // The accents the views around have (a server's colour), when this is in their light or dark
+        if (darkTheme == isThemeDark) {
+            colors.copy(primary = Color(context.themeColorPrimary), secondary = Color(context.themeColorSecondary))
+        } else {
+            colors
+        }
     }
 
     MaterialTheme(

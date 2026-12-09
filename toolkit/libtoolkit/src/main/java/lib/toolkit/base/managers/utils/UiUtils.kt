@@ -41,6 +41,7 @@ import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
+import androidx.annotation.ColorInt
 import androidx.annotation.ColorRes
 import androidx.annotation.DimenRes
 import androidx.annotation.DrawableRes
@@ -424,6 +425,12 @@ object UiUtils {
     }
 
     @JvmStatic
+    fun setMenuItemTintColor(menuTint: MenuItem, @ColorInt color: Int): MenuItem {
+        menuTint.icon?.setColorFilter(color, PorterDuff.Mode.SRC_IN)
+        return menuTint
+    }
+
+    @JvmStatic
     fun imageCropTop(imageView: AppCompatImageView) {
         val matrix = imageView.imageMatrix
         val imageWidth = imageView.drawable.intrinsicWidth.toFloat()
@@ -634,11 +641,12 @@ object UiUtils {
 
     }
 
-    fun setColorFilter(context: Context, drawable: Drawable?, color: Int) {
+    @Suppress("UNUSED_PARAMETER")
+    fun setColorFilter(context: Context, drawable: Drawable?, @ColorInt color: Int) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             drawable?.colorFilter = BlendModeColorFilter(color, BlendMode.SRC_ATOP)
         } else {
-            drawable?.setColorFilter(ContextCompat.getColor(context, color), PorterDuff.Mode.SRC_ATOP)
+            drawable?.setColorFilter(color, PorterDuff.Mode.SRC_ATOP)
         }
     }
 

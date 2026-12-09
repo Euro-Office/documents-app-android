@@ -55,6 +55,9 @@ class NextcloudFileProvider(
         private const val TAG = "NextcloudFileProvider"
     }
 
+    /** The server's colour (its theming), or null if it has none or cannot be read; blocks */
+    fun themeColor(): String? = transport.themeColor()
+
     // Files this app locked for editing (by href), to unlock when the editor closes them
     private val locked = ConcurrentHashMap.newKeySet<String>()
 

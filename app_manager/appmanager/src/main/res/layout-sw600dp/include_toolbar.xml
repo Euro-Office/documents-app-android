@@ -25,7 +25,7 @@
             app:layout_constraintStart_toEndOf="@+id/linearLayoutCompat2"
             app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/ic_arrow_down"
-            app:tint="@color/colorPrimary"
+            app:tint="?attr/colorPrimary"
             tools:ignore="ContentDescription" />
 
         <ImageView

@@ -9,6 +9,7 @@ import app.documents.core.account.AccountRepository
 import app.documents.core.database.datasource.RecentDataSource
 import app.documents.core.login.CheckLoginResult
 import app.documents.core.login.PortalResult
+import app.documents.core.model.cloud.CloudAccount
 import app.documents.core.model.cloud.CloudPortal
 import app.documents.core.model.cloud.Recent
 import app.documents.core.model.cloud.Scheme
@@ -16,12 +17,14 @@ import app.documents.core.model.cloud.isDocSpace
 import app.documents.core.network.common.NetworkResult
 import app.documents.core.nextcloud.NextcloudAccountName
 import app.documents.core.providers.FileOpenResult
+import app.documents.core.providers.NextcloudFileProvider
 import app.editors.manager.BuildConfig
 import app.editors.manager.R
 import app.editors.manager.app.App
 import app.editors.manager.app.accountOnline
 import app.editors.manager.app.appComponent
 import app.editors.manager.app.cloudFileProvider
+import app.editors.manager.app.webDavFileProvider
 import app.editors.manager.mvp.models.models.OpenDataModel
 import app.editors.manager.mvp.presenters.base.BasePresenter
 import app.editors.manager.mvp.views.main.MainActivityView
@@ -33,6 +36,7 @@ import kotlinx.serialization.json.Json
 import lib.bootstrap.snapshot.SnapshotCreator
 import lib.toolkit.base.managers.utils.CryptUtils
 import lib.toolkit.base.managers.utils.FileUtils
+import lib.toolkit.base.managers.utils.ServerColors
 import moxy.InjectViewState
 import moxy.presenterScope
 import javax.inject.Inject
@@ -113,6 +117,7 @@ class MainActivityPresenter : BasePresenter<MainActivityView>() {
 
     fun init(isPortal: Boolean = false) {
         presenterScope.launch {
+            if (isAppColdStart) updateServerColors(context.accountOnline)
             context.accountOnline?.let { account ->
                 if (isAppColdStart) {
                     App.getApp().refreshLoginComponent(account.portal)
@@ -128,6 +133,34 @@ class MainActivityPresenter : BasePresenter<MainActivityView>() {
             }
         }
         checkAppLocale()
+    }
+
+    /**
+     * The account's server colour as the app's accents: the one stored with the account at once, then
+     * the server's current one. Restarts the activity when it changes.
+     */
+    private suspend fun updateServerColors(account: CloudAccount?) {
+        val stored = account?.takeIf { it.isNextcloud }?.portal?.settings?.themeColor
+        if (ServerColors.update(context, stored)) {
+            viewState.restartActivity()
+            return
+        }
+        if (account?.isNextcloud != true) return
+
+        // Null as well when the server cannot be reached: keep the stored colour then
+        val color = withContext(Dispatchers.IO) {
+            runCatching { (context.webDavFileProvider as? NextcloudFileProvider)?.themeColor() }.getOrNull()
+        } ?: return
+        if (color != stored) {
+            accountRepository.updateAccount(id = account.id) { cloudAccount ->
+                cloudAccount.copy(
+                    portal = cloudAccount.portal.copy(
+                        settings = cloudAccount.portal.settings.copy(themeColor = color)
+                    )
+                )
+            }
+        }
+        if (ServerColors.update(context, color)) viewState.restartActivity()
     }
 
     private fun checkAppLocale() {

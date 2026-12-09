@@ -18,7 +18,8 @@ import app.editors.manager.ui.activities.main.ActionButtonFragment
 import app.editors.manager.ui.activities.main.IMainActivity
 import app.editors.manager.ui.dialogs.ActionBottomDialog
 import kotlinx.serialization.json.Json
-import lib.toolkit.base.managers.utils.UiUtils.setMenuItemTint
+import lib.toolkit.base.managers.extensions.themeColorPrimary
+import lib.toolkit.base.managers.utils.UiUtils
 import lib.toolkit.base.managers.utils.getSerializableExt
 import moxy.presenter.InjectPresenter
 
@@ -68,7 +69,7 @@ open class DocsWebDavFragment : DocsBaseFragment(), DocsWebDavView, ActionButton
         menu?.let { menu ->
             menuInflater?.inflate(R.menu.docs_select, this.menu)
             deleteItem = menu.findItem(R.id.toolbar_selection_delete).apply {
-                setMenuItemTint(requireContext(), this, lib.toolkit.base.R.color.colorPrimary)
+                UiUtils.setMenuItemTintColor(this, requireContext().themeColorPrimary)
                 isVisible = true
             }
             mainActivity?.showAccount(false)
