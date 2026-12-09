@@ -160,9 +160,11 @@ abstract class DocsBaseFragment : ListFragment(), DocsBaseView, BaseAdapter.OnIt
                 if (!copies.isNullOrEmpty()) {
                     presenter.upload(null, copies)
                 }
-                val uri = data?.data ?: return
-                if (data.getBooleanExtra(EXTRA_IS_MODIFIED, false)) {
+                val uri = data?.data
+                if (uri != null && data.getBooleanExtra(EXTRA_IS_MODIFIED, false)) {
+                    // Releases the file once uploaded
                     presenter.updateDocument(uri = uri)
+                    return
                 }
             }
 
@@ -170,6 +172,7 @@ abstract class DocsBaseFragment : ListFragment(), DocsBaseView, BaseAdapter.OnIt
                 showSnackBar(R.string.errors_open_document)
             }
         }
+        presenter.onEditorClosed()
     }
 
     @SuppressLint("MissingPermission")

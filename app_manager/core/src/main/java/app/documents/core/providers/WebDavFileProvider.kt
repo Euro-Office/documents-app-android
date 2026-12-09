@@ -19,6 +19,7 @@ import app.documents.core.network.manager.models.response.ResponseOperation
 import app.documents.core.network.webdav.WebDavService
 import app.documents.core.network.webdav.models.WebDavModel
 import io.reactivex.Emitter
+import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.ObservableEmitter
 import io.reactivex.ObservableSource
@@ -82,13 +83,16 @@ open class WebDavFileProvider(
     ): Flow<NetworkResult<FileOpenResult>> {
         return flow {
             emit(FileOpenResult.Loading())
+            // Also for viewing: the editors join the session as a viewer, with the others' changes as they come
+            val config = editorConfig(cloudFile.id)
+            // Without co-editing the app edits a copy and uploads it: reserve the file first
+            val localEditType = if (config == null) reserveForEditing(cloudFile, editType) else editType
             emit(
                 FileOpenResult.OpenLocally(
                     file = suspendGetCachedFile(context, cloudFile, ""),
                     fileId = cloudFile.id,
-                    editType = editType,
-                    // Also for viewing: the editors join the session as a viewer, with the others' changes as they come
-                    editorConfig = editorConfig(cloudFile.id)
+                    editType = localEditType,
+                    editorConfig = config
                 )
             )
         }
@@ -111,6 +115,15 @@ open class WebDavFileProvider(
         val config = json.optJSONObject("ocs")?.optJSONObject("data") ?: json
         config.takeIf { it.has("document") && it.has("documentServerUrl") && !it.has("error") }?.toString()
     }.getOrNull()
+
+    /**
+     * Before a copy of [cloudFile] is edited on the device: servers that can lock files do so
+     * here; the mode to open it in, read-only if someone else has it
+     */
+    protected open suspend fun reserveForEditing(cloudFile: CloudFile, editType: EditType): EditType = editType
+
+    /** The editor closed the file (after its upload, if it was saved): undo [reserveForEditing] */
+    open fun release(id: String): Completable = Completable.complete()
 
     /** Nextcloud's ID of the file at [href] */
     protected open suspend fun fileId(href: String): String? {
