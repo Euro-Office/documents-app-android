@@ -16,6 +16,7 @@ import app.documents.core.network.common.contracts.ApiContract
 import app.editors.manager.R
 import app.editors.manager.app.accountOnline
 import app.editors.manager.managers.utils.GlideUtils
+import app.editors.manager.managers.utils.GlideUtils.setNextcloudAvatar
 import com.bumptech.glide.Glide
 import lib.toolkit.base.managers.utils.AccountUtils
 
@@ -54,7 +55,9 @@ class MainToolbar @JvmOverloads constructor(
         account?.let { cloudAccount ->
             title.text = cloudAccount.name
             subtitle.text = cloudAccount.portal.url
-            if (cloudAccount.isWebDav) {
+            if (cloudAccount.isWebDav && WebdavProvider.valueOf(cloudAccount.portal.provider) == WebdavProvider.NextCloud) {
+                toolbarIcon.setNextcloudAvatar(cloudAccount)
+            } else if (cloudAccount.isWebDav) {
                 setWebDavAvatar(cloudAccount.portal.provider)
             } else if (cloudAccount.isOneDrive) {
                 setOneDriveAvatar()

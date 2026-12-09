@@ -112,7 +112,13 @@ class NextcloudFileProvider(
         isFavorite = remote.isFavorite
         isLocked = remote.isLocked
         isCanEdit = remote.permissions.orEmpty().contains('W')
-        remote.localId.takeIf { it > 0 }?.let { fileIds[id] = it.toString() }
+        remote.localId.takeIf { it > 0 }?.let { fileId ->
+            fileIds[id] = fileId.toString()
+            if (remote.isHasPreview) {
+                thumbnailStatus = ApiContract.ThumbnailStatus.CREATED
+                thumbnailUrl = NextcloudPaths.previewUrl(clients.serverUrl, fileId, etag)
+            }
+        }
         etags[id] = etag
     }
 

@@ -40,4 +40,12 @@ class NextcloudPathsTest {
     fun `decode leaves plus signs and broken escapes alone`() {
         assertEquals("a+b%zz%", NextcloudPaths.decode("a+b%zz%"))
     }
+
+    @Test
+    fun `avatar URLs encode the user ID`() {
+        assertEquals(
+            "https://cloud.example/index.php/avatar/jane%40example.org/128",
+            NextcloudPaths.avatarUrl("https://cloud.example", "jane@example.org")
+        )
+    }
 }

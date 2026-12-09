@@ -33,6 +33,19 @@ class NextcloudPaths(
 
     companion object {
 
+        /** Edge of the previews the file list asks for, in pixels */
+        const val PREVIEW_SIZE = 256
+        const val AVATAR_SIZE = 128
+
+        /** The server's preview of a file; [etag] makes a changed file a new image for caches */
+        fun previewUrl(serverUrl: String, fileId: Long, etag: String): String {
+            return "$serverUrl/index.php/core/preview?fileId=$fileId&x=$PREVIEW_SIZE&y=$PREVIEW_SIZE&a=1&c=${encode(etag)}"
+        }
+
+        fun avatarUrl(serverUrl: String, userId: String): String {
+            return "$serverUrl/index.php/avatar/${encode(userId)}/$AVATAR_SIZE"
+        }
+
         private const val UNRESERVED = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~"
 
         /** Percent-encodes a path segment like PHP's rawurlencode, as Nextcloud does */

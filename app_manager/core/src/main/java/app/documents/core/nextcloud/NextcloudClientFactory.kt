@@ -11,7 +11,7 @@ import com.owncloud.android.lib.common.OwnCloudCredentialsFactory
 class NextcloudClientFactory(
     private val context: Context,
     /** The server with scheme and base path, e.g. https://cloud.example/nextcloud */
-    private val serverUrl: String,
+    val serverUrl: String,
     private val loginName: String,
     private val password: () -> String?,
     private val userId: String,
