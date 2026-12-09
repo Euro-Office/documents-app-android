@@ -2,27 +2,29 @@ package app.documents.core.providers
 
 import android.content.Context
 import android.net.Uri
-import app.documents.core.nextcloud.NextcloudClientFactory
-import app.documents.core.nextcloud.NextcloudPaths
+import android.util.Log
 import app.documents.core.network.common.contracts.ApiContract
 import app.documents.core.network.manager.models.explorer.CloudFile
 import app.documents.core.network.manager.models.explorer.CloudFolder
 import app.documents.core.network.manager.models.explorer.Current
 import app.documents.core.network.manager.models.explorer.Explorer
 import app.documents.core.network.webdav.WebDavService
+import app.documents.core.nextcloud.NextcloudClientFactory
+import app.documents.core.nextcloud.NextcloudPaths
+import com.nextcloud.android.lib.resources.files.ToggleFileLockRemoteOperation
 import com.owncloud.android.lib.common.operations.RemoteOperationResult
 import com.owncloud.android.lib.resources.files.ChunkedFileUploadRemoteOperation
 import com.owncloud.android.lib.resources.files.ReadFileRemoteOperation
 import com.owncloud.android.lib.resources.files.ReadFolderRemoteOperation
 import com.owncloud.android.lib.resources.files.UploadFileRemoteOperation
 import com.owncloud.android.lib.resources.files.model.RemoteFile
+import com.owncloud.android.lib.resources.status.GetCapabilitiesRemoteOperation
+import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.ObservableEmitter
 import io.reactivex.ObservableSource
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
-import lib.toolkit.base.managers.utils.ContentResolverUtils.getName
-import lib.toolkit.base.managers.utils.StringUtils.getExtensionFromPath
 import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection
@@ -30,6 +32,11 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import lib.toolkit.base.managers.utils.ContentResolverUtils.getName
+import lib.toolkit.base.managers.utils.EditType
+import lib.toolkit.base.managers.utils.StringUtils.getExtensionFromPath
 
 /**
  * The file changed on the server since it was opened: instead of overwriting someone's changes,
@@ -54,7 +61,18 @@ class NextcloudFileProvider(
         const val CHUNKED_UPLOAD_THRESHOLD = 10L * 1024 * 1024
 
         private const val TOTAL_PROGRESS = 100
+        private const val HTTP_LOCKED = 423
+        private const val TAG = "NextcloudFileProvider"
         private const val MILLIS_PER_SECOND = 1000
+    }
+
+    // Files this app locked for editing (by href), to unlock when the editor closes them
+    private val locked = ConcurrentHashMap.newKeySet<String>()
+
+    // The server's capabilities, read once: whether it can lock files (files_lock app)
+    private val canLock: Boolean by lazy {
+        val result = GetCapabilitiesRemoteOperation().execute(clients.nextcloudClient())
+        result.isSuccess && !result.resultData?.filesLockingVersion.isNullOrEmpty()
     }
 
     // By href: the Nextcloud file ID (for the editor configuration) and the ETag the file had when listed
@@ -132,6 +150,42 @@ class NextcloudFileProvider(
     // The listing gave the ID: no extra PROPFIND
     override suspend fun fileId(href: String): String? = fileIds[href] ?: super.fileId(href)
 
+    public override suspend fun reserveForEditing(cloudFile: CloudFile, editType: EditType): EditType {
+        if (editType is EditType.View || !cloudFile.isCanEdit) return editType
+        return withContext(Dispatchers.IO) {
+            if (!canLock) return@withContext editType
+            val result = ToggleFileLockRemoteOperation(true, paths.remotePath(cloudFile.id))
+                .execute(clients.nextcloudClient())
+            when {
+                // Someone else is editing it (the user's own lock gets 200). Checked first: the
+                // library counts 423 as success
+                result.httpCode == HTTP_LOCKED -> {
+                    Log.i(TAG, "${cloudFile.title} is locked by someone else: opening it read-only")
+                    EditType.View()
+                }
+                result.isSuccess -> {
+                    locked += cloudFile.id
+                    // Locking gives the file a new ETag; the copy to edit is downloaded after it.
+                    // Without it the save would only end up as a conflict copy: still open the file
+                    runCatching { refreshEtag(cloudFile.id) }
+                    editType
+                }
+                // Locking is a courtesy to others: without it the ETag check still keeps their changes
+                else -> editType
+            }
+        }
+    }
+
+    override fun release(id: String): Completable {
+        if (id !in locked) return Completable.complete()
+        return Completable.fromAction {
+            val result = ToggleFileLockRemoteOperation(false, paths.remotePath(id)).execute(clients.nextcloudClient())
+            if (result.isSuccess) locked -= id
+        }
+            .onErrorComplete()
+            .subscribeOn(Schedulers.io())
+    }
+
     override fun saveDocument(id: String, folderId: String, uri: Uri): Observable<Int> {
         return Observable.create { emitter: ObservableEmitter<Int> ->
             val remotePath = paths.remotePath(id)
@@ -146,10 +200,7 @@ class NextcloudFileProvider(
                 result.throwIfFailed()
             }
             // The new version is the one the next save must replace
-            ReadFileRemoteOperation(remotePath).execute(clients.ownCloudClient())
-                .takeIf { it.isSuccess }
-                ?.data?.filterIsInstance<RemoteFile>()?.firstOrNull()?.etag
-                ?.let { etags[id] = it }
+            refreshEtag(id)
             emitter.onNext(TOTAL_PROGRESS)
             emitter.onComplete()
         }
@@ -175,6 +226,13 @@ class NextcloudFileProvider(
         addDataTransferProgressListener { _, sent, total, _ ->
             if (total > 0) emitter.onNext((sent * TOTAL_PROGRESS / total).toInt())
         }
+    }
+
+    private fun refreshEtag(id: String) {
+        ReadFileRemoteOperation(paths.remotePath(id)).execute(clients.ownCloudClient())
+            .takeIf { it.isSuccess }
+            ?.data?.filterIsInstance<RemoteFile>()?.firstOrNull()?.etag
+            ?.let { etags[id] = it }
     }
 
     /** "report (conflict 2026-12-08 141503).docx" next to "report.docx", like Nextcloud's clients */

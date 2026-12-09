@@ -1,24 +1,38 @@
 package app.documents.core.providers
 
 import android.content.Context
+import android.os.Environment
+import app.documents.core.network.common.contracts.ApiContract
 import app.documents.core.nextcloud.NextcloudClientFactory
 import app.documents.core.nextcloud.NextcloudPaths
-import app.documents.core.network.common.contracts.ApiContract
 import com.owncloud.android.lib.resources.files.ChunkedFileUploadRemoteOperation
 import com.owncloud.android.lib.resources.files.model.RemoteFile
 import io.mockk.every
 import io.mockk.mockk
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
-import org.junit.Rule
-import org.junit.Test
-import org.junit.rules.TemporaryFolder
+import io.mockk.mockkStatic
+import java.io.File
 import java.io.RandomAccessFile
 import java.util.Calendar
 import java.util.TimeZone
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.BeforeClass
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
 
 class NextcloudFileProviderTest {
+
+    companion object {
+        // WebDavFileProvider reads the storage directory when its class loads
+        @JvmStatic
+        @BeforeClass
+        fun mockStorage() {
+            mockkStatic(Environment::class)
+            every { Environment.getExternalStorageDirectory() } returns File("/")
+        }
+    }
 
     @get:Rule
     val temporaryFolder = TemporaryFolder()

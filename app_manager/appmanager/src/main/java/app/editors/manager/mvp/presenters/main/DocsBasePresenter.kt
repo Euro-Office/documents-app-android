@@ -1887,6 +1887,9 @@ abstract class DocsBasePresenter<V : DocsBaseView, FP : BaseFileProvider> : MvpP
     }
 
     @SuppressLint("MissingPermission")
+    /** The editor closed the opened file without changes to upload */
+    open fun onEditorClosed(id: String = itemClicked?.id.orEmpty()) = Unit
+
     open fun updateDocument(id: String = itemClicked?.id.orEmpty(), uri: Uri) {
         val provider = fileProvider as? BaseCloudFileProvider ?: return
         if (uri.path?.isEmpty() == true) return

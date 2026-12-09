@@ -307,7 +307,12 @@ class DocsWebDavPresenter : DocsBasePresenter<DocsWebDavView, WebDavFileProvider
                     refresh()
                     deleteTempFile()
                 }
+                .doFinally { onEditorClosed(id) }
                 .subscribe()
+    }
+
+    override fun onEditorClosed(id: String) {
+        disposable.add(fileProvider.release(id).subscribe())
     }
 
     private fun checkAuthException(e: Throwable) : Boolean {
