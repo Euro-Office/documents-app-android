@@ -21,6 +21,7 @@ import android.content.Context
 import app.documents.core.network.login.appUserAgent
 import app.documents.core.nextcloud.NextcloudClientFactory
 import app.documents.core.nextcloud.NextcloudPaths
+import app.documents.core.nextcloud.NextcloudTrust.trustKnownServers
 import app.documents.core.providers.NextcloudFileProvider
 import app.documents.core.providers.WebDavFileProvider
 import dagger.Module
@@ -78,9 +79,11 @@ class ManagerModule {
     fun provideWebDavService(
         cloudAccount: CloudAccount?,
         accountManager: AccountManager,
-        authenticator: OwnCloudTokenAuthenticator?
+        authenticator: OwnCloudTokenAuthenticator?,
+        context: Context
     ): WebDavService {
-        val isOwnCloud = (cloudAccount?.portal?.provider as? PortalProvider.Webdav)?.provider == WebdavProvider.OwnCloud
+        val provider = (cloudAccount?.portal?.provider as? PortalProvider.Webdav)?.provider
+        val isOwnCloud = provider == WebdavProvider.OwnCloud
         val okHttpClient = NetworkClient.getOkHttpBuilder(
             portalSettings = cloudAccount?.portal?.settings ?: PortalSettings(),
             authenticator = authenticator.takeIf { isOwnCloud },
@@ -89,7 +92,10 @@ class ManagerModule {
                 password = cloudAccount?.accountName?.let { accountManager.getPassword(it) },
                 accessTokenProvider = { accountManager.getToken(cloudAccount?.accountName.orEmpty()) }
             )
-        ).build()
+        )
+            // The certificate the user accepted when logging in
+            .apply { if (provider == WebdavProvider.NextCloud) trustKnownServers(context) }
+            .build()
 
         return Retrofit.Builder()
             .baseUrl(cloudAccount?.portal?.urlWithScheme ?: stubBaseUrl)

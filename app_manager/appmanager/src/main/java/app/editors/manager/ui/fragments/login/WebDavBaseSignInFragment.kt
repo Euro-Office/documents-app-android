@@ -6,6 +6,7 @@ import android.view.View
 import androidx.core.view.isVisible
 import app.documents.core.model.cloud.CloudAccount
 import app.documents.core.model.cloud.WebdavProvider
+import app.documents.core.nextcloud.NextcloudTrust
 import app.editors.manager.R
 import app.editors.manager.mvp.presenters.login.WebDavSignInPresenter
 import app.editors.manager.mvp.views.login.WebDavSignInView
@@ -14,6 +15,9 @@ import app.editors.manager.ui.activities.login.WebViewCloudLoginActivity
 import app.editors.manager.ui.activities.main.MainActivity
 import app.editors.manager.ui.fragments.base.WebDavBaseFragment
 import app.editors.manager.ui.interfaces.WebDavInterface
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import java.security.cert.X509Certificate
+import java.text.DateFormat
 import kotlinx.serialization.json.Json
 import lib.toolkit.base.managers.utils.getSerializableExt
 import lib.toolkit.base.ui.dialogs.common.CommonDialog
@@ -134,6 +138,30 @@ abstract class WebDavBaseSignInFragment : WebDavBaseFragment(), WebDavSignInView
             portal = url,
             provider = WebdavProvider.NextCloud.name
         )
+    }
+
+    override fun onUntrustedCertificate(certificate: X509Certificate) {
+        hideDialog()
+        val dates = DateFormat.getDateInstance(DateFormat.MEDIUM)
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.nextcloud_certificate_title)
+            .setMessage(
+                getString(
+                    R.string.nextcloud_certificate_message,
+                    certificate.subjectX500Principal.name,
+                    certificate.issuerX500Principal.name,
+                    dates.format(certificate.notBefore),
+                    dates.format(certificate.notAfter),
+                    NextcloudTrust.fingerprint(certificate)
+                )
+            )
+            .setPositiveButton(R.string.nextcloud_certificate_trust) { _, _ -> presenter.trustCertificate(certificate) }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    override fun onCertificateTrusted() {
+        connect()
     }
 
     override fun onUrlError() {

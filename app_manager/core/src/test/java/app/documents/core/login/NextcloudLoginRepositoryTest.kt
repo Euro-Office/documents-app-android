@@ -8,17 +8,22 @@ import app.documents.core.model.login.response.NextcloudLoginFlowResponse
 import app.documents.core.model.login.response.NextcloudStatusResponse
 import app.documents.core.model.login.response.NextcloudUserResponse
 import app.documents.core.network.login.NextcloudLoginDataSource
+import app.documents.core.nextcloud.UntrustedCertificateException
+import com.owncloud.android.lib.common.network.CertificateCombinedException
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
 import io.mockk.slot
+import java.net.ConnectException
+import java.security.cert.X509Certificate
+import javax.net.ssl.SSLHandshakeException
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
 import okhttp3.Credentials
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertThrows
 import org.junit.Test
-import java.net.ConnectException
 
 class NextcloudLoginRepositoryTest {
 
@@ -85,6 +90,22 @@ class NextcloudLoginRepositoryTest {
 
         assertThrows(NotNextcloudException::class.java) {
             kotlinx.coroutines.runBlocking { repository.checkServer("https://cloud.example") }
+        }
+    }
+
+    @Test
+    fun `checkServer reports a certificate the user may trust, other TLS errors as they are`() = runTest {
+        val certificate = mockk<X509Certificate>(relaxed = true)
+        coEvery { dataSource.status("https://self-signed.example") } throws
+            SSLHandshakeException("untrusted").apply { initCause(CertificateCombinedException(certificate)) }
+        coEvery { dataSource.status("https://broken.example") } throws SSLHandshakeException("no shared cipher")
+
+        val untrusted = assertThrows(UntrustedCertificateException::class.java) {
+            kotlinx.coroutines.runBlocking { repository.checkServer("https://self-signed.example") }
+        }
+        assertSame(certificate, untrusted.certificate)
+        assertThrows(SSLHandshakeException::class.java) {
+            kotlinx.coroutines.runBlocking { repository.checkServer("https://broken.example") }
         }
     }
 }

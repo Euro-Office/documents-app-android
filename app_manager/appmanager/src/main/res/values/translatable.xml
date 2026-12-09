@@ -742,6 +742,9 @@ In online mode, use real-time co-editing features of Euro-Office to work on docu
     <string name="nextcloud_login_waiting">Log in to your Nextcloud in the browser, then come back here.</string>
     <string name="nextcloud_login_open_browser">Open the browser again</string>
     <string name="nextcloud_save_conflict">The file was changed on the server in the meantime. Your version is saved as %1$s.</string>
+    <string name="nextcloud_certificate_title">Untrusted certificate</string>
+    <string name="nextcloud_certificate_message">The server\'s certificate could not be verified. Only trust it if you know it is your server\'s, for example by comparing the fingerprint with your administrator.\n\nIssued to: %1$s\nIssued by: %2$s\nValid: %3$s to %4$s\nSHA-256: %5$s</string>
+    <string name="nextcloud_certificate_trust">Trust</string>
     <string name="nextcloud_login_timeout">The login took too long. Try again.</string>
     <string name="cloud_eurooffice_description">Store documents in the cloud and collaborate on them</string>
     <string name="cloud_vpn_warning">For the best experience, try turning off VPN. Some server features may not work properly.</string>

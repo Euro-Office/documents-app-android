@@ -9,6 +9,8 @@ import app.documents.core.network.common.interceptors.BaseInterceptor
 import app.documents.core.network.common.interceptors.CookieInterceptor
 import app.documents.core.network.login.LoginInterceptor
 import app.documents.core.network.login.LoginOkHttpClient
+import app.documents.core.network.login.NextcloudOkHttpClient
+import app.documents.core.nextcloud.NextcloudTrust.trustKnownServers
 import app.documents.core.network.manager.models.explorer.PathPart
 import app.documents.core.network.manager.models.explorer.PathPartTypeAdapter
 import com.google.gson.GsonBuilder
@@ -70,6 +72,12 @@ object CoreModule {
                 cookieInterceptor
             )
             .build()
+    }
+
+    @Provides
+    @NextcloudOkHttpClient
+    fun provideNextcloudOkHttpClient(context: Context, @LoginOkHttpClient loginClient: OkHttpClient): OkHttpClient {
+        return loginClient.newBuilder().trustKnownServers(context).build()
     }
 
     @Provides
