@@ -32,6 +32,7 @@ import lib.compose.ui.theme.LocalUseTabletPadding
 import lib.compose.ui.views.AppScaffold
 import lib.compose.ui.views.AppTopBar
 import lib.compose.ui.views.PlaceholderView
+import lib.toolkit.base.managers.extensions.themeColorPrimary
 import lib.toolkit.base.managers.utils.EditorsContract
 import lib.toolkit.base.managers.utils.openSendTextActivity
 
@@ -67,7 +68,7 @@ class ShareActivity : BaseAppActivity() {
                 factory = ShareFileViewModel.Factory(fileId = itemId)
             )
             val state by viewModel.state.collectAsStateWithLifecycle()
-            val color = themeColor ?: Color(getColor(lib.toolkit.base.R.color.colorPrimary))
+            val color = themeColor ?: Color(themeColorPrimary)
 
             CompositionLocalProvider(LocalUseTabletPadding provides true) {
                 BaseAppTheme(primaryColor = color) {

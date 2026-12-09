@@ -23,6 +23,7 @@ import app.editors.manager.viewModels.main.AppSettingsViewModelFactory
 import app.editors.manager.viewModels.main.PasscodeViewModel
 import app.editors.manager.viewModels.main.PasscodeViewModelFactory
 import lib.compose.ui.theme.ManagerTheme
+import lib.toolkit.base.managers.extensions.themeColorPrimary
 import lib.toolkit.base.managers.tools.BaseEvent
 import lib.toolkit.base.managers.utils.FontPicker
 import lib.toolkit.base.managers.utils.UiUtils
@@ -73,18 +74,10 @@ class AppSettingsFragment : BaseFragment() {
         clearMenuItem = menu.findItem(R.id.clear_fonts)
         addMenuItem = menu.findItem(R.id.add_font)
         clearMenuItem?.let {
-            UiUtils.setMenuItemTint(
-                requireContext(),
-                it,
-                lib.toolkit.base.R.color.colorPrimary
-            )
+            UiUtils.setMenuItemTintColor(it, requireContext().themeColorPrimary)
         }
         addMenuItem?.let {
-            UiUtils.setMenuItemTint(
-                requireContext(),
-                it,
-                lib.toolkit.base.R.color.colorPrimary
-            )
+            UiUtils.setMenuItemTintColor(it, requireContext().themeColorPrimary)
         }
 
         suspendLaunchAfterResume {

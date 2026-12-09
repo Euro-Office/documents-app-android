@@ -63,13 +63,13 @@ import app.editors.manager.viewModels.main.CopyItems
 import app.editors.manager.viewModels.main.TemplateSettingsMode
 import app.editors.manager.viewModels.main.VersionViewer
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import lib.toolkit.base.managers.extensions.themeColorPrimary
 import lib.toolkit.base.managers.tools.FileExtensions
 import lib.toolkit.base.managers.utils.DialogUtils
 import lib.toolkit.base.managers.utils.EditType
 import lib.toolkit.base.managers.utils.EditorsContract
 import lib.toolkit.base.managers.utils.StringUtils
 import lib.toolkit.base.managers.utils.UiUtils
-import lib.toolkit.base.managers.utils.UiUtils.setMenuItemTint
 import lib.toolkit.base.managers.utils.contains
 import lib.toolkit.base.managers.utils.getSerializable
 import lib.toolkit.base.ui.activities.base.BaseActivity
@@ -182,7 +182,7 @@ open class DocsCloudFragment : DocsBaseFragment(), DocsCloudView {
                 menuInflater.inflate(R.menu.docs_select, menu)
                 deleteItem = menu.findItem(R.id.toolbar_selection_delete)
                     .setVisible(presenter.isContextItemEditable && presenter.areItemsRemovable).also {
-                        setMenuItemTint(requireContext(), it, lib.toolkit.base.R.color.colorPrimary)
+                        UiUtils.setMenuItemTintColor(it, requireContext().themeColorPrimary)
                     }
                 setAccountEnable(false)
             }

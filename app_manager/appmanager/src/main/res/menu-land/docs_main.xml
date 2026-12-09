@@ -42,7 +42,7 @@
     <item
         android:id="@+id/toolbar_item_main"
         android:icon="@drawable/ic_toolbar_menu"
-        android:iconTint="@color/colorPrimary"
+        android:iconTint="?attr/colorPrimary"
         android:orderInCategory="20"
         android:title="@string/toolbar_menu_main_options"
         app:showAsAction="always"

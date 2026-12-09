@@ -16,6 +16,7 @@ import app.editors.manager.ui.dialogs.ActionBottomDialog
 import app.editors.manager.ui.dialogs.explorer.ExplorerContextItem
 import app.editors.manager.ui.fragments.room.order.RoomOrderDialogFragment
 import app.editors.manager.ui.fragments.share.InviteUsersFragment
+import lib.toolkit.base.managers.extensions.themeColorPrimary
 import lib.toolkit.base.managers.utils.UiUtils
 import lib.toolkit.base.ui.activities.base.BaseActivity
 import lib.toolkit.base.ui.dialogs.common.CommonDialog
@@ -76,7 +77,7 @@ class DocsRoomFragment : DocsCloudFragment() {
             menuInflater?.inflate(R.menu.docs_select_room, menu)
             menu?.forEach { menuItem ->
                 menuItem.isVisible = true
-                UiUtils.setMenuItemTint(requireContext(), menuItem, lib.toolkit.base.R.color.colorPrimary)
+                UiUtils.setMenuItemTintColor(menuItem, requireContext().themeColorPrimary)
             }
             setAccountEnable(false)
         } else super.onStateMenuSelection()

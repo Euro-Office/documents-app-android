@@ -12,6 +12,7 @@ import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.Fragment
 import app.editors.manager.R
 import app.editors.manager.databinding.FragmentDialogBaseLayoutBinding
+import lib.toolkit.base.managers.extensions.themeColorPrimary
 import lib.toolkit.base.managers.utils.FragmentUtils
 import lib.toolkit.base.managers.utils.UiUtils
 import lib.toolkit.base.ui.activities.base.BaseActivity
@@ -126,7 +127,7 @@ abstract class BaseDialogFragment : DialogFragment(), BaseActivity.OnBackPressFr
             toolbar.inflateMenu(menu)
             toolbar.setNavigationIcon(lib.toolkit.base.R.drawable.ic_close)
             toolbar.setNavigationOnClickListener { onBackPressed() }
-            toolbar.setNavigationIconTint(requireContext().getColor(lib.toolkit.base.R.color.colorPrimary))
+            toolbar.setNavigationIconTint(requireContext().themeColorPrimary)
         }
     }
 

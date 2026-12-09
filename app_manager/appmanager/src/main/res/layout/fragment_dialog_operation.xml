@@ -18,7 +18,7 @@
             android:layout_height="?attr/actionBarSize"
             android:theme="@style/Widget.Common.Toolbar"
             app:navigationIcon="@drawable/ic_back"
-            app:navigationIconTint="@color/colorPrimary" />
+            app:navigationIconTint="?attr/colorPrimary" />
 
         <include android:id="@+id/infoLayout" layout="@layout/include_toolbar_info" />
 

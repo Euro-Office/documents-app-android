@@ -27,6 +27,7 @@ import app.editors.manager.managers.utils.GlideUtils.setRoomLogo
 import app.editors.manager.mvp.models.ui.AccessUI
 import com.bumptech.glide.Glide
 import com.google.android.material.imageview.ShapeableImageView
+import lib.toolkit.base.managers.extensions.themeColorPrimary
 import lib.toolkit.base.managers.tools.FileExtensionUtils
 import lib.toolkit.base.managers.tools.FileExtensions
 import lib.toolkit.base.managers.tools.FileGroup
@@ -155,7 +156,7 @@ object ManagerUiUtils {
         isGrid: Boolean,
     ) {
         val backgroundColor = room.logo?.color?.let { color -> "#$color".toColorInt() }
-            ?: context.getColor(lib.toolkit.base.R.color.colorPrimary)
+            ?: context.themeColorPrimary
 
         setIconCommon(
             item = room,

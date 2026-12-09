@@ -20,7 +20,7 @@
             android:layout_height="@dimen/image_default_size"
             android:layout_marginHorizontal="@dimen/default_margin_xlarge"
             app:srcCompat="@drawable/ic_drawer_menu_account"
-            app:tint="@color/colorPrimary"
+            app:tint="?attr/colorPrimary"
             tools:ignore="ContentDescription" />
 
         <com.google.android.material.textview.MaterialTextView
@@ -29,7 +29,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/login_accounts_select_add"
-            android:textColor="@color/colorPrimary" />
+            android:textColor="?attr/colorPrimary" />
 
     </LinearLayout>
 

@@ -32,6 +32,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
+import lib.toolkit.base.managers.extensions.themeColorSecondary
 import lib.toolkit.base.managers.tools.GlideTool
 import lib.toolkit.base.managers.utils.AccountUtils
 import lib.toolkit.base.managers.utils.ContentResolverUtils
@@ -177,7 +178,7 @@ class MediaAdapter(cellSize: Int, private val scope: CoroutineScope) : BaseAdapt
             setLayoutParams(imageLayout, cellSize, cellSize)
 
             imageView.isClickable = false
-            UiUtils.setColorFilter(progressBar.context, progressBar.indeterminateDrawable, lib.toolkit.base.R.color.colorSecondary)
+            UiUtils.setColorFilter(progressBar.context, progressBar.indeterminateDrawable, progressBar.context.themeColorSecondary)
 
             view.setOnClickListener { v: View? ->
                 mOnItemClickListener?.onItemClick(v, layoutPosition)

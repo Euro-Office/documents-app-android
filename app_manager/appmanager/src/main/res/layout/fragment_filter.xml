@@ -31,7 +31,7 @@
         android:clickable="true"
         android:focusable="true"
         android:foreground="?android:attr/selectableItemBackgroundBorderless"
-        app:cardBackgroundColor="@color/colorPrimary"
+        app:cardBackgroundColor="?attr/colorPrimary"
         app:cardCornerRadius="@dimen/default_corner_radius_button"
         app:cardElevation="0dp"
         app:layout_constraintBottom_toBottomOf="parent"

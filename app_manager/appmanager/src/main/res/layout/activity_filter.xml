@@ -16,7 +16,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="@dimen/default_toolbar_height"
-            app:navigationIconTint="@color/colorPrimary"
+            app:navigationIconTint="?attr/colorPrimary"
             app:titleTextColor="@color/colorOnSurface"
             android:theme="@style/Widget.Common.Toolbar">
 

@@ -32,7 +32,7 @@
         android:layout_marginStart="@dimen/default_margin_large"
         android:layout_marginEnd="@dimen/default_margin_medium"
         android:drawablePadding="4dp"
-        android:drawableTint="@color/colorSecondary"
+        android:drawableTint="?attr/colorSecondary"
         app:layout_constrainedWidth="true"
         app:layout_constraintBottom_toTopOf="@+id/subtitle"
         app:layout_constraintEnd_toStartOf="@id/statusLayout"
@@ -71,7 +71,7 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/default_margin_small"
             android:visibility="gone"
-            app:cardBackgroundColor="@color/colorSecondary"
+            app:cardBackgroundColor="?attr/colorSecondary"
             app:cardCornerRadius="4dp"
             app:cardElevation="4dp">
 
@@ -80,7 +80,7 @@
                 style="@style/Widget.Common.TextView.Micro"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:backgroundTint="@color/colorSecondary"
+                android:backgroundTint="?attr/colorSecondary"
                 android:includeFontPadding="false"
                 android:paddingHorizontal="3dp"
                 android:paddingVertical="1dp"
@@ -117,7 +117,7 @@
             android:layout_height="16dp"
             android:layout_marginEnd="@dimen/default_margin_medium"
             android:src="@drawable/ic_room_link"
-            app:tint="@color/colorPrimary"
+            app:tint="?attr/colorPrimary"
             android:visibility="gone"
             tools:ignore="ContentDescription" />
 
@@ -137,7 +137,7 @@
             android:layout_marginEnd="@dimen/default_margin_medium"
             android:src="@drawable/ic_favorites_fill"
             android:visibility="gone"
-            app:tint="@color/colorPrimary"
+            app:tint="?attr/colorPrimary"
             tools:ignore="ContentDescription" />
 
         <ImageView
@@ -147,7 +147,7 @@
             android:layout_marginEnd="@dimen/default_margin_medium"
             android:src="@drawable/ic_file_lock"
             android:visibility="gone"
-            app:tint="@color/colorPrimary"
+            app:tint="?attr/colorPrimary"
             tools:ignore="ContentDescription" />
 
         <ImageView
@@ -160,7 +160,7 @@
             android:visibility="gone"
             app:layout_constraintEnd_toStartOf="@id/image"
             app:layout_constraintTop_toBottomOf="@id/favorite"
-            app:tint="@color/colorPrimary" />
+            app:tint="?attr/colorPrimary" />
 
     </LinearLayout>
 

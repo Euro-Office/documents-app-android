@@ -99,7 +99,7 @@
             android:layout_marginEnd="@dimen/default_margin_medium"
             android:src="@drawable/ic_favorites_fill"
             android:visibility="gone"
-            app:tint="@color/colorPrimary"
+            app:tint="?attr/colorPrimary"
             tools:ignore="ContentDescription"
             tools:visibility="visible"/>
 
@@ -110,7 +110,7 @@
             android:layout_marginEnd="@dimen/default_margin_medium"
             android:src="@drawable/ic_room_link"
             android:visibility="gone"
-            app:tint="@color/colorPrimary"
+            app:tint="?attr/colorPrimary"
             tools:ignore="ContentDescription"
             tools:visibility="visible" />
 

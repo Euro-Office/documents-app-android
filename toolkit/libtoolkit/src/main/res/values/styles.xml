@@ -120,7 +120,7 @@
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>
         <item name="android:textAppearance">@style/TextAppearance.Common.Button</item>
-        <item name="android:textColor">@color/colorPrimary</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
         <item name="android:foreground">?attr/selectableItemBackground</item>
         <item name="android:maxLines">10</item>
     </style>
@@ -273,16 +273,15 @@
         <item name="android:background">@color/colorAppBar</item>
     </style>
 
-    <style name="ThemeOverlay.Common.AppBarLayout" parent="Theme.MaterialComponents.DayNight">
-        <item name="colorPrimary">@color/colorPrimary</item>
-    </style>
+    <!-- An overlay only: a whole theme here would replace the activity's colours (a server's) -->
+    <style name="ThemeOverlay.Common.AppBarLayout" parent="" />
 
     <style name="Widget.Common.BottomNavigationView" parent="Widget.MaterialComponents.BottomNavigationView">
         <item name="android:background">@color/colorSurface</item>
     </style>
 
     <style name="Widget.Common.Toolbar" parent="ThemeOverlay.MaterialComponents.Toolbar.Primary">
-        <item name="colorOnPrimary">@color/colorPrimary</item>
+        <item name="colorOnPrimary">?attr/colorPrimary</item>
         <item name="elevationOverlayEnabled">false</item>
     </style>
 
@@ -358,7 +357,7 @@
     </style>
 
     <style name="ThemeOverlay.Common.DateTimePicker" parent="android:ThemeOverlay.Material.Dialog">
-        <item name="colorAccent">@color/colorPrimary</item>
+        <item name="colorAccent">?attr/colorPrimary</item>
     </style>
 
     <!-- ======================================================================================= -->

@@ -32,6 +32,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import lib.toolkit.base.managers.extensions.themeColorPrimary
 import lib.toolkit.base.managers.utils.EditType
 import lib.toolkit.base.managers.utils.FileUtils.toByteArray
 import lib.toolkit.base.managers.utils.RequestPermissions
@@ -93,7 +94,7 @@ class DocsRecentFragment : DocsBaseFragment(), DocsRecentView {
             clearItem = menu.findItem(R.id.toolbar_item_empty_trash)
             clearItem?.isVisible = true
             clearItem?.let { item ->
-                UiUtils.setMenuItemTint(requireContext(), item, lib.toolkit.base.R.color.colorPrimary)
+                UiUtils.setMenuItemTintColor(item, requireContext().themeColorPrimary)
             }
         }
     }
@@ -118,7 +119,7 @@ class DocsRecentFragment : DocsBaseFragment(), DocsRecentView {
         setMenuSearchEnabled(true)
         mainItem?.isVisible = true
         clearItem?.let { item ->
-            UiUtils.setMenuItemTint(requireContext(), item, lib.toolkit.base.R.color.colorPrimary)
+            UiUtils.setMenuItemTintColor(item, requireContext().themeColorPrimary)
         }
     }
 
