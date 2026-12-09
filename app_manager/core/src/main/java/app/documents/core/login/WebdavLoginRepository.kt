@@ -42,7 +42,8 @@ interface WebdavLoginRepository {
 internal class WebdavLoginRepositoryImpl(
     private val accountRepository: AccountRepository,
     private val webdavLoginDataSource: WebdavLoginDataSource,
-    private val ownCloudLoginDataSource: OwnCloudLoginDataSource
+    private val ownCloudLoginDataSource: OwnCloudLoginDataSource,
+    private val nextcloudLoginRepository: NextcloudLoginRepository
 ) : WebdavLoginRepository {
 
     override suspend fun signIn(
@@ -59,8 +60,8 @@ internal class WebdavLoginRepositoryImpl(
                 }
             }
 
-            if (checkNextCloud(provider, url)) {
-                return@flow emit(WebdavLoginResult.NextCloudLogin(url))
+            if (provider is WebdavProvider.NextCloud) {
+                return@flow emit(WebdavLoginResult.NextCloudLogin(nextcloudLoginRepository.checkServer(url)))
             }
 
             val webUrl = URL(checkCapabilities(url, login, password, provider))
@@ -69,22 +70,6 @@ internal class WebdavLoginRepositoryImpl(
             return@flow emit(WebdavLoginResult.Success)
         }.flowOn(Dispatchers.IO)
             .catch { cause -> emit(WebdavLoginResult.Error(cause)) }
-    }
-
-    private suspend fun checkNextCloud(
-        provider: WebdavProvider,
-        url: String
-    ): Boolean {
-        if (provider is WebdavProvider.NextCloud) {
-            return try {
-                webdavLoginDataSource.capability(url)
-                true
-            } catch (_: ConnectException) {
-                webdavLoginDataSource.capability(url.replace(Scheme.Https.value, Scheme.Http.value))
-                true
-            }
-        }
-        return false
     }
 
     private suspend fun checkOwnCloud(url: String): OidcConfiguration? {

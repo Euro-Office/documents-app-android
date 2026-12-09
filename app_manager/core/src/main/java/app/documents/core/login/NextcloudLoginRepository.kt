@@ -1,0 +1,113 @@
+package app.documents.core.login
+
+import app.documents.core.account.AccountRepository
+import app.documents.core.model.cloud.CloudAccount
+import app.documents.core.model.cloud.CloudPortal
+import app.documents.core.model.cloud.PortalProvider
+import app.documents.core.model.cloud.Scheme
+import app.documents.core.model.cloud.WebdavProvider
+import app.documents.core.model.login.response.NextcloudAppPasswordResponse
+import app.documents.core.network.login.NextcloudLoginDataSource
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
+import okhttp3.Credentials
+import java.net.ConnectException
+import java.net.URL
+import java.util.UUID
+
+sealed class NextcloudLoginState {
+
+    /** The user logs in on this page in the browser, while the app waits for the result */
+    data class OpenBrowser(val loginUrl: String) : NextcloudLoginState()
+    data object Success : NextcloudLoginState()
+    data object Timeout : NextcloudLoginState()
+}
+
+class NotNextcloudException(url: String) : Exception("No Nextcloud server at $url")
+
+interface NextcloudLoginRepository {
+
+    /** The server's URL with the scheme that answers (https, else http); throws if it is no Nextcloud */
+    suspend fun checkServer(url: String): String
+
+    /** Login Flow v2: asks the browser to log in, polls for the app password, then adds the account */
+    fun login(serverUrl: String): Flow<NextcloudLoginState>
+}
+
+internal class NextcloudLoginRepositoryImpl(
+    private val accountRepository: AccountRepository,
+    private val dataSource: NextcloudLoginDataSource,
+    private val pollIntervalMillis: Long = POLL_INTERVAL_MILLIS,
+    private val timeoutMillis: Long = TIMEOUT_MILLIS
+) : NextcloudLoginRepository {
+
+    override suspend fun checkServer(url: String): String {
+        val (checkedUrl, status) = try {
+            url to dataSource.status(url)
+        } catch (_: ConnectException) {
+            val httpUrl = url.replace(Scheme.Https.value, Scheme.Http.value)
+            httpUrl to dataSource.status(httpUrl)
+        }
+        if (!status.installed || status.maintenance) throw NotNextcloudException(url)
+        return checkedUrl.removeSuffix("/")
+    }
+
+    override fun login(serverUrl: String): Flow<NextcloudLoginState> = flow {
+        val loginFlow = dataSource.startLoginFlow(serverUrl)
+        emit(NextcloudLoginState.OpenBrowser(loginFlow.login))
+
+        var waited = 0L
+        while (waited < timeoutMillis) {
+            delay(pollIntervalMillis)
+            waited += pollIntervalMillis
+            val result = dataSource.pollLoginFlow(loginFlow.poll.endpoint, loginFlow.poll.token)
+            if (result != null) {
+                addAccount(result)
+                emit(NextcloudLoginState.Success)
+                return@flow
+            }
+        }
+        emit(NextcloudLoginState.Timeout)
+    }
+
+    private suspend fun addAccount(result: NextcloudAppPasswordResponse) {
+        val server = result.server.removeSuffix("/")
+        val credentials = Credentials.basic(result.loginName, result.appPassword)
+        val user = dataSource.user(server, credentials).ocs.data
+        accountRepository.addAccount(
+            cloudAccount = createAccount(URL(server), result.loginName, user.id, user.displayname),
+            password = result.appPassword
+        )
+    }
+
+    companion object {
+
+        private const val POLL_INTERVAL_MILLIS = 2_000L
+
+        // Nextcloud keeps a login flow for 20 minutes
+        private const val TIMEOUT_MILLIS = 20 * 60_000L
+
+        /**
+         * The login name authenticates (with the app password); the user ID, which may differ
+         * (e.g. an e-mail address or LDAP name as login), names the WebDAV folder
+         */
+        fun createAccount(url: URL, loginName: String, userId: String, displayName: String?): CloudAccount {
+            val portal = url.toString().replace(".*://".toRegex(), "")
+            return CloudAccount(
+                id = UUID.nameUUIDFromBytes("$loginName@$portal".toByteArray()).toString(),
+                portalUrl = portal,
+                login = loginName,
+                name = displayName?.takeIf { it.isNotBlank() } ?: loginName,
+                portal = CloudPortal(
+                    url = portal,
+                    scheme = Scheme.Custom(url.protocol + "://"),
+                    provider = PortalProvider.Webdav(
+                        provider = WebdavProvider.NextCloud,
+                        path = url.path.orEmpty() + WebdavProvider.DEFAULT_NEXT_CLOUD_PATH + "$userId/"
+                    )
+                )
+            )
+        }
+    }
+}

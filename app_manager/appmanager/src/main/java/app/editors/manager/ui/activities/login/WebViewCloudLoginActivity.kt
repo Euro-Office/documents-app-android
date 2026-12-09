@@ -7,7 +7,7 @@ import androidx.appcompat.widget.Toolbar
 import app.documents.core.model.cloud.WebdavProvider
 import app.editors.manager.R
 import app.editors.manager.ui.activities.base.BaseAppActivity
-import app.editors.manager.ui.fragments.login.NextCloudWebLoginFragment
+import app.editors.manager.ui.fragments.login.NextcloudLoginFragment
 import app.editors.manager.ui.fragments.login.OwnCloudWebLoginFragment
 
 class WebViewCloudLoginActivity : BaseAppActivity() {
@@ -55,8 +55,8 @@ class WebViewCloudLoginActivity : BaseAppActivity() {
             )
         } else {
             showFragment(
-                NextCloudWebLoginFragment.newInstance(portal),
-                NextCloudWebLoginFragment.TAG
+                NextcloudLoginFragment.newInstance(portal),
+                NextcloudLoginFragment.TAG
             )
         }
 
