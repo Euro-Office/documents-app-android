@@ -110,4 +110,21 @@ class SsoTransportTest {
         assertFalse(transport.canLock)
         assertEquals(null, transport.previewServerUrl)
     }
+
+    @Test
+    fun `the server's colour comes from its capabilities`() {
+        answer = { request ->
+            response(request, 200, """{"ocs":{"data":{"capabilities":{"theming":{"color":"#4A7A2C","name":"Cloud"}}}}}""")
+        }
+        assertEquals("#4A7A2C", transport.themeColor())
+        assertEquals(
+            "https://cloud.example/nc/ocs/v2.php/cloud/capabilities?format=json",
+            requests.single().url.toString()
+        )
+
+        answer = { request -> response(request, 200, """{"ocs":{"data":{"capabilities":{}}}}""") }
+        assertEquals(null, transport.themeColor())
+        answer = { request -> response(request, 503, "") }
+        assertEquals(null, transport.themeColor())
+    }
 }
