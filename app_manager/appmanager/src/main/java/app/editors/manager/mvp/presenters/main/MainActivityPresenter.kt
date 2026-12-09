@@ -14,6 +14,7 @@ import app.documents.core.model.cloud.Recent
 import app.documents.core.model.cloud.Scheme
 import app.documents.core.model.cloud.isDocSpace
 import app.documents.core.network.common.NetworkResult
+import app.documents.core.nextcloud.NextcloudAccountName
 import app.documents.core.providers.FileOpenResult
 import app.editors.manager.BuildConfig
 import app.editors.manager.R
@@ -215,6 +216,26 @@ class MainActivityPresenter : BasePresenter<MainActivityView>() {
         if (!preferenceTool.onBoarding) {
             viewState.onShowOnBoarding()
         }
+    }
+
+    /** Another Nextcloud app opened this one with [accountName]: switch to our account for the same user */
+    fun openEcosystemAccount(accountName: String) {
+        presenterScope.launch(Dispatchers.Default) {
+            val account = NextcloudAccountName.find(accountName, cloudDataSource.getAccounts())
+            when {
+                account == null -> showError(R.string.nextcloud_ecosystem_no_account, accountName)
+                account.id == context.accountOnline?.id -> Unit
+                else -> when (val result = accountRepository.checkLogin(account.id)) {
+                    is CheckLoginResult.Success -> withContext(Dispatchers.Main) { viewState.restartActivity() }
+                    is CheckLoginResult.Error -> fetchError(result.exception)
+                    else -> showError(R.string.nextcloud_ecosystem_sign_in, accountName)
+                }
+            }
+        }
+    }
+
+    private suspend fun showError(message: Int, vararg args: Any) = withContext(Dispatchers.Main) {
+        viewState.onError(context.getString(message, *args))
     }
 
     fun openDeeplink(uri: Uri) {

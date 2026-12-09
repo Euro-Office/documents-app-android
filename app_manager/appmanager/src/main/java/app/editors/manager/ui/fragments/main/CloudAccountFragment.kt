@@ -36,6 +36,8 @@ import app.editors.manager.ui.fragments.base.BaseAppFragment
 import app.editors.manager.ui.fragments.base.StorageLoginFragment
 import app.editors.manager.ui.fragments.login.EnterprisePortalFragment
 import app.editors.manager.ui.popup.CloudAccountPopup
+import com.nextcloud.android.common.core.utils.ecosystem.EcosystemApp
+import com.nextcloud.android.common.core.utils.ecosystem.EcosystemManager
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import lib.toolkit.base.managers.utils.FragmentUtils
@@ -264,6 +266,12 @@ class CloudAccountFragment : BaseAppFragment(),
         }
     }
 
+    override fun onNextcloudAppClick(app: EcosystemApp) {
+        presenter.contextAccount?.let { account ->
+            EcosystemManager(requireActivity()).openApp(app, account.accountName)
+        }
+    }
+
     override fun onRemoveClick() {
         presenter.contextAccount?.let { account ->
             UiUtils.showQuestionDialog(
@@ -336,7 +344,7 @@ class CloudAccountFragment : BaseAppFragment(),
                 setAccount(account)
             }.show(view)
         } else {
-            AccountContextDialog.newInstance().show(parentFragmentManager, AccountContextDialog.TAG)
+            AccountContextDialog.newInstance(account.isNextcloud).show(parentFragmentManager, AccountContextDialog.TAG)
         }
     }
 

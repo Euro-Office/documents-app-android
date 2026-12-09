@@ -49,6 +49,18 @@
         android:label="@string/permission_account_read_label"
         android:protectionLevel="signature" />
 
+    <!-- The Nextcloud apps the account menu opens (EcosystemManager, EcosystemApp) -->
+    <queries>
+        <package android:name="com.nextcloud.client" />
+        <package android:name="com.nextcloud.android.beta" />
+        <package android:name="com.nextcloud.android.qa" />
+        <package android:name="com.nextcloud.talk2" />
+        <package android:name="com.nextcloud.talk2.qa" />
+        <package android:name="it.niedermann.owncloud.notes" />
+        <package android:name="it.niedermann.owncloud.notes.dev" />
+        <package android:name="it.niedermann.owncloud.notes.qa" />
+    </queries>
+
     <application
         android:name="app.editors.manager.app.App"
         android:allowBackup="true"
@@ -139,6 +151,12 @@
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Another Nextcloud app (Files, Talk, Notes) opens this one with its account -->
+            <intent-filter>
+                <action android:name="com.nextcloud.intent.OPEN_ECOSYSTEM_APP" />
+
+                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
             <meta-data
                 android:name="android.app.shortcuts"

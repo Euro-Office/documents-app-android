@@ -274,6 +274,7 @@ dependencies {
     // Google libs
     implementation(libs.google.material)
     implementation(libs.google.gson)
+    implementation(libs.nextcloud.common.core)
 
     // Androidx
     implementation(libs.appcompat)

@@ -13,6 +13,21 @@
         layout="@layout/account_context_item" />
 
     <include
+        android:id="@+id/nextcloudFilesItem"
+        layout="@layout/account_context_item"
+        android:visibility="gone" />
+
+    <include
+        android:id="@+id/nextcloudTalkItem"
+        layout="@layout/account_context_item"
+        android:visibility="gone" />
+
+    <include
+        android:id="@+id/nextcloudNotesItem"
+        layout="@layout/account_context_item"
+        android:visibility="gone" />
+
+    <include
         android:id="@+id/removeItem"
         layout="@layout/account_context_item" />
 
