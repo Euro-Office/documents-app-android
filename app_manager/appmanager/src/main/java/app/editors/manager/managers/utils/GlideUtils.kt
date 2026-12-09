@@ -13,6 +13,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import app.documents.core.model.cloud.CloudAccount
+import app.documents.core.model.cloud.PortalProvider
+import app.documents.core.nextcloud.NextcloudPaths
 import app.documents.core.network.common.contracts.ApiContract
 import app.documents.core.network.webdav.WebDavService
 import app.editors.manager.R
@@ -76,6 +78,33 @@ object GlideUtils {
             account,
             password
         )
+    }
+
+    /** An image from the account's server: WebDAV servers take the account's password, the others its token */
+    fun authorizedLoad(context: Context, account: CloudAccount, url: String): GlideUrl? {
+        if (!account.isWebDav) {
+            return getCorrectLoad(url, AccountUtils.getToken(context, account.accountName) ?: return null)
+        }
+        val password = AccountUtils.getPassword(context, account.accountName) ?: return null
+        return GlideUrl(
+            url,
+            LazyHeaders.Builder()
+                .addHeader(WebDavService.HEADER_AUTHORIZATION, Credentials.basic(account.login, password))
+                .build()
+        )
+    }
+
+    /** The user's avatar from their Nextcloud; the Nextcloud logo until it loads or if it does not */
+    fun ImageView.setNextcloudAvatar(account: CloudAccount) {
+        val provider = account.portal.provider as? PortalProvider.Webdav ?: return
+        val userId = NextcloudPaths(provider.path).userId
+        val url = NextcloudPaths.avatarUrl(account.portal.urlWithScheme.removeSuffix("/"), userId)
+        Glide.with(this)
+            .load(authorizedLoad(context, account, url))
+            .apply(avatarOptions)
+            .placeholder(R.drawable.ic_storage_nextcloud)
+            .error(R.drawable.ic_storage_nextcloud)
+            .into(this)
     }
 
     val avatarOptions: RequestOptions
@@ -171,8 +200,7 @@ object GlideUtils {
     fun ImageView.setFileThumbnailFromUrl(thumbnailUrl: String, ext: String) {
         val placeholderDrawable = getFileThumbnail(ext, isGrid = true)
         context.accountOnline?.let { account ->
-            val token = checkNotNull(AccountUtils.getToken(context, account.accountName))
-            val url = getCorrectLoad(thumbnailUrl, token)
+            val url = authorizedLoad(context, account, thumbnailUrl)
             val resources = context.resources
             val cornerRadius = resources.getDimension(R2.dimen.default_corner_radius_small).toInt()
             Glide.with(context)
@@ -191,6 +219,7 @@ object GlideUtils {
                         )
                     )
                 )
+                .placeholder(placeholderDrawable)
                 .error(placeholderDrawable)
                 .into(this)
         }

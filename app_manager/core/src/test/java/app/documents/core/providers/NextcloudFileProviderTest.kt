@@ -3,8 +3,10 @@ package app.documents.core.providers
 import android.content.Context
 import app.documents.core.nextcloud.NextcloudClientFactory
 import app.documents.core.nextcloud.NextcloudPaths
+import app.documents.core.network.common.contracts.ApiContract
 import com.owncloud.android.lib.resources.files.ChunkedFileUploadRemoteOperation
 import com.owncloud.android.lib.resources.files.model.RemoteFile
+import io.mockk.every
 import io.mockk.mockk
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -25,7 +27,7 @@ class NextcloudFileProviderTest {
         webDavService = mockk(relaxed = true),
         context = mockk<Context>(relaxed = true),
         paths = NextcloudPaths("/remote.php/dav/files/jane/"),
-        clients = mockk<NextcloudClientFactory>()
+        clients = mockk<NextcloudClientFactory> { every { serverUrl } returns "https://cloud.example/nc" }
     )
 
     private fun remote(path: String, block: RemoteFile.() -> Unit = {}) = RemoteFile(path).apply(block)
@@ -66,6 +68,28 @@ class NextcloudFileProviderTest {
         assertTrue(report.isFavorite)
         assertTrue(report.isCanEdit)
         assertFalse(explorer.files.first { it.title == "read-only.xlsx" }.isCanEdit)
+    }
+
+    @Test
+    fun `files with a server preview get its URL, the others keep their icon`() {
+        val explorer = provider.explorer(
+            listOf(
+                remote("/") { mimeType = "DIR" },
+                remote("/photo.png") { localId = 7; etag = "abc"; isHasPreview = true },
+                remote("/notes.txt") { localId = 8; etag = "def" }
+            ),
+            filter = null
+        )
+
+        val photo = explorer.files.first { it.title == "photo.png" }
+        assertEquals(ApiContract.ThumbnailStatus.CREATED, photo.thumbnailStatus)
+        assertEquals(
+            "https://cloud.example/nc/index.php/core/preview?fileId=7&x=256&y=256&a=1&c=abc",
+            photo.thumbnailUrl
+        )
+        val notes = explorer.files.first { it.title == "notes.txt" }
+        assertEquals(ApiContract.ThumbnailStatus.NOT_REQUIRED, notes.thumbnailStatus)
+        assertEquals("", notes.thumbnailUrl)
     }
 
     @Test

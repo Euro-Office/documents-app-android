@@ -12,9 +12,11 @@ import androidx.recyclerview.selection.SelectionTracker
 import androidx.recyclerview.widget.RecyclerView
 import app.documents.core.model.cloud.CloudAccount
 import app.documents.core.model.cloud.PortalProvider
+import app.documents.core.model.cloud.WebdavProvider
 import app.editors.manager.R
 import app.editors.manager.databinding.AccountListItemLayoutBinding
 import app.editors.manager.managers.utils.GlideUtils
+import app.editors.manager.managers.utils.GlideUtils.setNextcloudAvatar
 import app.editors.manager.managers.utils.ManagerUiUtils
 import app.editors.manager.managers.utils.ManagerUiUtils.setDropboxImage
 import app.editors.manager.managers.utils.ManagerUiUtils.setOneDriveImage
@@ -131,7 +133,12 @@ class CloudAccountViewHolder(val view: View) : RecyclerView.ViewHolder(view) {
                 account.isDropbox -> accountAvatar.setDropboxImage(account, token.orEmpty())
                 account.isWebDav -> {
                     accountItemName.text = account.login
-                    ManagerUiUtils.setWebDavImage(account.portal.provider as? PortalProvider.Webdav, accountAvatar)
+                    val provider = account.portal.provider as? PortalProvider.Webdav
+                    if (provider?.provider == WebdavProvider.NextCloud) {
+                        accountAvatar.setNextcloudAvatar(account)
+                    } else {
+                        ManagerUiUtils.setWebDavImage(provider, accountAvatar)
+                    }
                 }
                 else -> {
                     val url = with(account) {
