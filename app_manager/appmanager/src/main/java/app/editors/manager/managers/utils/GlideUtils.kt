@@ -94,13 +94,18 @@ object GlideUtils {
         )
     }
 
+    /** The user's avatar on their Nextcloud, with the account's credentials; null without them */
+    fun nextcloudAvatar(context: Context, account: CloudAccount, provider: PortalProvider.Webdav): GlideUrl? {
+        val userId = NextcloudPaths(provider.path).userId
+        val url = NextcloudPaths.avatarUrl(account.portal.urlWithScheme.removeSuffix("/"), userId)
+        return authorizedLoad(context, account, url)
+    }
+
     /** The user's avatar from their Nextcloud; the Nextcloud logo until it loads or if it does not */
     fun ImageView.setNextcloudAvatar(account: CloudAccount) {
         val provider = account.portal.provider as? PortalProvider.Webdav ?: return
-        val userId = NextcloudPaths(provider.path).userId
-        val url = NextcloudPaths.avatarUrl(account.portal.urlWithScheme.removeSuffix("/"), userId)
         Glide.with(this)
-            .load(authorizedLoad(context, account, url))
+            .load(nextcloudAvatar(context, account, provider))
             .apply(avatarOptions)
             .placeholder(R.drawable.ic_storage_nextcloud)
             .error(R.drawable.ic_storage_nextcloud)
