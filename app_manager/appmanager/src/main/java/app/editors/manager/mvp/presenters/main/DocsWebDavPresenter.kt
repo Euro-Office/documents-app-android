@@ -294,7 +294,13 @@ class DocsWebDavPresenter : DocsBasePresenter<DocsWebDavView, WebDavFileProvider
     override fun updateDocument(id: String, uri: Uri) {
         downloadDisposable =
             fileProvider.saveDocument(id, modelExplorerStack.currentId.orEmpty(), uri)
-                .doOnError { error ->
+                // Once, not for each progress step of the upload
+                .doOnComplete {
+                    refresh()
+                    deleteTempFile()
+                }
+                .doFinally { onEditorClosed(id) }
+                .subscribe({}) { error ->
                     if (error is NextcloudConflictException) {
                         viewState.onSnackBar(context.getString(R.string.nextcloud_save_conflict, error.savedAs))
                         refresh()
@@ -302,13 +308,6 @@ class DocsWebDavPresenter : DocsBasePresenter<DocsWebDavView, WebDavFileProvider
                         fetchError(error)
                     }
                 }
-                // Once, not for each progress step of the upload
-                .doOnComplete {
-                    refresh()
-                    deleteTempFile()
-                }
-                .doFinally { onEditorClosed(id) }
-                .subscribe()
     }
 
     override fun onEditorClosed(id: String) {
