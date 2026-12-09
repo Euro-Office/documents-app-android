@@ -4,6 +4,7 @@ import android.content.ContentResolver
 import android.content.Context
 import android.net.Uri
 import android.os.Environment
+import app.documents.core.nextcloud.LibraryTransport
 import app.documents.core.nextcloud.NextcloudClientFactory
 import app.documents.core.nextcloud.NextcloudPaths
 import app.documents.core.nextcloud.mockAndroidStubs
@@ -70,7 +71,9 @@ class NextcloudFileProviderRemoteTest {
             webDavService = mockk(relaxed = true),
             context = context,
             paths = NextcloudPaths("/remote.php/dav/files/jane/"),
-            clients = NextcloudClientFactory(context, "https://cloud.example", "jane", { "app-password" }, "jane", "test")
+            transport = LibraryTransport(
+                NextcloudClientFactory(context, "https://cloud.example", "jane", { "app-password" }, "jane", "test")
+            )
         )
         RxJavaPlugins.setIoSchedulerHandler { Schedulers.trampoline() }
         RxAndroidPlugins.setInitMainThreadSchedulerHandler { Schedulers.trampoline() }

@@ -3,6 +3,7 @@ package app.documents.core.providers
 import android.content.Context
 import android.os.Environment
 import app.documents.core.network.common.contracts.ApiContract
+import app.documents.core.nextcloud.LibraryTransport
 import app.documents.core.nextcloud.NextcloudClientFactory
 import app.documents.core.nextcloud.NextcloudPaths
 import com.owncloud.android.lib.resources.files.ChunkedFileUploadRemoteOperation
@@ -41,7 +42,7 @@ class NextcloudFileProviderTest {
         webDavService = mockk(relaxed = true),
         context = mockk<Context>(relaxed = true),
         paths = NextcloudPaths("/remote.php/dav/files/jane/"),
-        clients = mockk<NextcloudClientFactory> { every { serverUrl } returns "https://cloud.example/nc" }
+        transport = LibraryTransport(mockk<NextcloudClientFactory> { every { serverUrl } returns "https://cloud.example/nc" })
     )
 
     private fun remote(path: String, block: RemoteFile.() -> Unit = {}) = RemoteFile(path).apply(block)
@@ -128,9 +129,10 @@ class NextcloudFileProviderTest {
     fun `large documents are uploaded in chunks`() {
         val small = temporaryFolder.newFile("small.docx").apply { writeText("x") }
         val large = temporaryFolder.newFile("large.pptx")
-        RandomAccessFile(large, "rw").use { it.setLength(NextcloudFileProvider.CHUNKED_UPLOAD_THRESHOLD + 1) }
+        RandomAccessFile(large, "rw").use { it.setLength(LibraryTransport.CHUNKED_UPLOAD_THRESHOLD + 1) }
 
-        assertFalse(provider.uploadOperation(small, "/small.docx", "e1") is ChunkedFileUploadRemoteOperation)
-        assertTrue(provider.uploadOperation(large, "/large.pptx", "e1") is ChunkedFileUploadRemoteOperation)
+        val transport = LibraryTransport(mockk())
+        assertFalse(transport.uploadOperation(small, "/small.docx", "e1") is ChunkedFileUploadRemoteOperation)
+        assertTrue(transport.uploadOperation(large, "/large.pptx", "e1") is ChunkedFileUploadRemoteOperation)
     }
 }

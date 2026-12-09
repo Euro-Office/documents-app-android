@@ -109,6 +109,8 @@ dependencies {
         exclude(group = "commons-logging", module = "commons-logging")
     }
     implementation(libs.jackrabbit.webdav)
+    // Nextcloud accounts signed in through the Files app (single sign-on)
+    implementation(libs.nextcloud.sso)
     implementation(libs.retrofit)
     implementation(libs.retrofit.gson)
     implementation(libs.retrofit.xml)
