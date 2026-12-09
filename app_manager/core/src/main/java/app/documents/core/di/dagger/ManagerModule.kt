@@ -17,6 +17,12 @@ import app.documents.core.network.manager.ManagerService
 import app.documents.core.network.room.RoomService
 import app.documents.core.network.webdav.ConverterFactory
 import app.documents.core.network.webdav.WebDavService
+import android.content.Context
+import app.documents.core.network.login.appUserAgent
+import app.documents.core.nextcloud.NextcloudClientFactory
+import app.documents.core.nextcloud.NextcloudPaths
+import app.documents.core.providers.NextcloudFileProvider
+import app.documents.core.providers.WebDavFileProvider
 import dagger.Module
 import dagger.Provides
 import okhttp3.OkHttpClient
@@ -104,6 +110,34 @@ class ManagerModule {
             ownCloudTokenDataSource = ownCloudTokenDataSource,
             accountRepository = accountRepository,
             serverUrl = cloudAccount?.portal?.urlWithScheme.orEmpty()
+        )
+    }
+
+    /** Nextcloud accounts get the provider on Nextcloud's library, other WebDAV servers plain WebDAV */
+    @Provides
+    fun provideWebDavFileProvider(
+        cloudAccount: CloudAccount?,
+        accountManager: AccountManager,
+        webDavService: WebDavService,
+        context: Context
+    ): WebDavFileProvider {
+        val provider = cloudAccount?.portal?.provider as? PortalProvider.Webdav
+        if (cloudAccount == null || provider?.provider != WebdavProvider.NextCloud) {
+            return WebDavFileProvider(webDavService, context)
+        }
+        val paths = NextcloudPaths(provider.path)
+        return NextcloudFileProvider(
+            webDavService = webDavService,
+            context = context,
+            paths = paths,
+            clients = NextcloudClientFactory(
+                context = context,
+                serverUrl = cloudAccount.portal.urlWithScheme.removeSuffix("/"),
+                loginName = cloudAccount.login,
+                password = { accountManager.getPassword(cloudAccount.accountName) },
+                userId = paths.userId,
+                userAgent = appUserAgent(context)
+            )
         )
     }
 }

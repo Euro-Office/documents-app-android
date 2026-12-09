@@ -741,6 +741,7 @@ In online mode, use real-time co-editing features of Euro-Office to work on docu
     <string name="cloud_connect_nextcloud">Connect Nextcloud</string>
     <string name="nextcloud_login_waiting">Log in to your Nextcloud in the browser, then come back here.</string>
     <string name="nextcloud_login_open_browser">Open the browser again</string>
+    <string name="nextcloud_save_conflict">The file was changed on the server in the meantime. Your version is saved as %1$s.</string>
     <string name="nextcloud_login_timeout">The login took too long. Try again.</string>
     <string name="cloud_eurooffice_description">Store documents in the cloud and collaborate on them</string>
     <string name="cloud_vpn_warning">For the best experience, try turning off VPN. Some server features may not work properly.</string>

@@ -100,6 +100,15 @@ dependencies {
 
     // Retrofit
     implementation(libs.okhttp)
+    // Nextcloud's server API (WebDAV, OCS); xpp3 clashes with Android's XmlPullParser
+    implementation(libs.nextcloud.library) {
+        exclude(group = "org.ogce", module = "xpp3")
+    }
+    // Jackrabbit's jcl-over-slf4j provides the commons-logging API
+    implementation(libs.commons.httpclient) {
+        exclude(group = "commons-logging", module = "commons-logging")
+    }
+    implementation(libs.jackrabbit.webdav)
     implementation(libs.retrofit)
     implementation(libs.retrofit.gson)
     implementation(libs.retrofit.xml)

@@ -1,0 +1,98 @@
+package app.documents.core.providers
+
+import android.content.Context
+import app.documents.core.nextcloud.NextcloudClientFactory
+import app.documents.core.nextcloud.NextcloudPaths
+import com.owncloud.android.lib.resources.files.ChunkedFileUploadRemoteOperation
+import com.owncloud.android.lib.resources.files.model.RemoteFile
+import io.mockk.mockk
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import java.io.RandomAccessFile
+import java.util.Calendar
+import java.util.TimeZone
+
+class NextcloudFileProviderTest {
+
+    @get:Rule
+    val temporaryFolder = TemporaryFolder()
+
+    private val provider = NextcloudFileProvider(
+        webDavService = mockk(relaxed = true),
+        context = mockk<Context>(relaxed = true),
+        paths = NextcloudPaths("/remote.php/dav/files/jane/"),
+        clients = mockk<NextcloudClientFactory>()
+    )
+
+    private fun remote(path: String, block: RemoteFile.() -> Unit = {}) = RemoteFile(path).apply(block)
+
+    @Test
+    fun `the listing maps files and folders with ID, ETag, permissions and favourites`() {
+        val explorer = provider.explorer(
+            listOf(
+                remote("/Docs/") { mimeType = "DIR" },
+                remote("/Docs/Old/") { mimeType = "DIR"; permissions = "RGDNVCK"; etag = "f1" },
+                remote("/Docs/Report 1.docx") {
+                    mimeType = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                    length = 42
+                    etag = "e1"
+                    localId = 123
+                    permissions = "RGDNVW"
+                    isFavorite = true
+                    modifiedTimestamp = 1_000_000
+                },
+                remote("/Docs/read-only.xlsx") { mimeType = "application/xlsx"; permissions = "RG" }
+            ),
+            filter = null
+        )
+
+        assertEquals("/remote.php/dav/files/jane/Docs/", explorer.current.id)
+        assertEquals("Docs", explorer.current.title)
+        val folder = explorer.folders.single()
+        assertEquals("/remote.php/dav/files/jane/Docs/Old/", folder.id)
+        assertEquals("Old", folder.title)
+        assertTrue(folder.isCanEdit)
+        val report = explorer.files.first { it.title == "Report 1.docx" }
+        assertEquals("/remote.php/dav/files/jane/Docs/Report%201.docx", report.id)
+        assertEquals("/remote.php/dav/files/jane/Docs/", report.folderId)
+        assertEquals(42L, report.pureContentLength)
+        assertEquals(".docx", report.fileExst)
+        assertEquals("e1", report.etag)
+        assertEquals(1_000_000L, report.updated.time)
+        assertTrue(report.isFavorite)
+        assertTrue(report.isCanEdit)
+        assertFalse(explorer.files.first { it.title == "read-only.xlsx" }.isCanEdit)
+    }
+
+    @Test
+    fun `the search filter keeps matching items`() {
+        val explorer = provider.explorer(
+            listOf(remote("/") { mimeType = "DIR" }, remote("/a.docx"), remote("/b.docx")),
+            filter = mapOf("filterValue" to "A.")
+        )
+
+        assertEquals(listOf("a.docx"), explorer.files.map { it.title })
+    }
+
+    @Test
+    fun `a conflicting version is saved with the time in its name`() {
+        val date = Calendar.getInstance(TimeZone.getDefault()).apply { set(2026, Calendar.DECEMBER, 8, 14, 15, 3) }.time
+
+        assertEquals("/Docs/Report (conflict 2026-12-08 141503).docx", provider.conflictPath("/Docs/Report.docx", date))
+        assertEquals("/README (conflict 2026-12-08 141503)", provider.conflictPath("/README", date))
+    }
+
+    @Test
+    fun `large documents are uploaded in chunks`() {
+        val small = temporaryFolder.newFile("small.docx").apply { writeText("x") }
+        val large = temporaryFolder.newFile("large.pptx")
+        RandomAccessFile(large, "rw").use { it.setLength(NextcloudFileProvider.CHUNKED_UPLOAD_THRESHOLD + 1) }
+
+        assertFalse(provider.uploadOperation(small, "/small.docx", "e1") is ChunkedFileUploadRemoteOperation)
+        assertTrue(provider.uploadOperation(large, "/large.pptx", "e1") is ChunkedFileUploadRemoteOperation)
+    }
+}

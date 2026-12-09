@@ -10,15 +10,10 @@ import okhttp3.ResponseBody
 
 class LoginInterceptor(val context: Context) : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
-        val info = context.packageManager.getPackageInfo(context.packageName, 0)
         val request = chain.request()
 
         val newRequest = request.newBuilder()
-            .addHeader(HEADER_AGENT, "Android Euro-Office Documents (" +
-                    "id = ${context.packageName}, " +
-                    "SDK = ${Build.VERSION.SDK_INT}, " +
-                    "build = ${info.versionCode}, " +
-                    "appName = ${info.versionName}")
+            .addHeader(HEADER_AGENT, appUserAgent(context))
             .build()
 
         val startTime = System.currentTimeMillis()
@@ -38,4 +33,14 @@ class LoginInterceptor(val context: Context) : Interceptor {
             .body(ResponseBody.create(contentType, loggedResponseBody ?: ""))
             .build()
     }
+}
+
+/** The app's User-Agent; Nextcloud shows it in the user's list of devices */
+fun appUserAgent(context: Context): String {
+    val info = context.packageManager.getPackageInfo(context.packageName, 0)
+    return "Android Euro-Office Documents (" +
+        "id = ${context.packageName}, " +
+        "SDK = ${Build.VERSION.SDK_INT}, " +
+        "build = ${info.versionCode}, " +
+        "appName = ${info.versionName}"
 }
