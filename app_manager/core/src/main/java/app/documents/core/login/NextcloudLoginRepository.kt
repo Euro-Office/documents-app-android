@@ -8,13 +8,16 @@ import app.documents.core.model.cloud.Scheme
 import app.documents.core.model.cloud.WebdavProvider
 import app.documents.core.model.login.response.NextcloudAppPasswordResponse
 import app.documents.core.network.login.NextcloudLoginDataSource
+import app.documents.core.nextcloud.NextcloudTrust
+import app.documents.core.nextcloud.UntrustedCertificateException
+import java.net.ConnectException
+import java.net.URL
+import java.util.UUID
+import javax.net.ssl.SSLException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import okhttp3.Credentials
-import java.net.ConnectException
-import java.net.URL
-import java.util.UUID
 
 sealed class NextcloudLoginState {
 
@@ -48,6 +51,9 @@ internal class NextcloudLoginRepositoryImpl(
         } catch (_: ConnectException) {
             val httpUrl = url.replace(Scheme.Https.value, Scheme.Http.value)
             httpUrl to dataSource.status(httpUrl)
+        } catch (error: SSLException) {
+            // Self-signed, expired or another host's: the user may choose to trust it
+            throw NextcloudTrust.untrustedCertificate(error)?.let { UntrustedCertificateException(it, error) } ?: error
         }
         if (!status.installed || status.maintenance) throw NotNextcloudException(url)
         return checkedUrl.removeSuffix("/")

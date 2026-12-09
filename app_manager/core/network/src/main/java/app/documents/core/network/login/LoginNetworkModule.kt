@@ -12,6 +12,10 @@ import javax.inject.Qualifier
 @Qualifier
 annotation class LoginOkHttpClient
 
+/** The login client, also trusting the certificates the user accepted for a Nextcloud */
+@Qualifier
+annotation class NextcloudOkHttpClient
+
 @Module
 object LoginNetworkModule {
 
@@ -58,7 +62,7 @@ object LoginNetworkModule {
     @Provides
     fun provideNextcloudLoginDataSource(
         json: Json,
-        @LoginOkHttpClient okHttpClient: OkHttpClient
+        @NextcloudOkHttpClient okHttpClient: OkHttpClient
     ): NextcloudLoginDataSource {
         return NextcloudLoginDataSourceImpl(json, okHttpClient)
     }
