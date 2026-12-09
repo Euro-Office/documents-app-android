@@ -43,7 +43,12 @@ sealed class PortalProvider: java.io.Serializable {
     }
 
     @Serializable
-    data class Webdav(val provider: WebdavProvider, val path: String = "") : PortalProvider()
+    data class Webdav(
+        val provider: WebdavProvider,
+        val path: String = "",
+        /** For a Nextcloud account signed in through the Files app: its account there (requests go through it) */
+        val ssoAccount: String? = null
+    ) : PortalProvider()
 
     companion object {
 

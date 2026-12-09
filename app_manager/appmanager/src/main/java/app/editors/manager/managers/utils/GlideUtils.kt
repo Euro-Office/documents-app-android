@@ -82,6 +82,8 @@ object GlideUtils {
 
     /** An image from the account's server: WebDAV servers take the account's password, the others its token */
     fun authorizedLoad(context: Context, account: CloudAccount, url: String): GlideUrl? {
+        // Signed in through the Nextcloud Files app: requests need it, which Glide cannot use
+        if (account.ssoAccount != null) return null
         if (!account.isWebDav) {
             return getCorrectLoad(url, AccountUtils.getToken(context, account.accountName) ?: return null)
         }

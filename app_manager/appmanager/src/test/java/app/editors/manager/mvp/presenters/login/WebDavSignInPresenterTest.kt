@@ -4,9 +4,14 @@ import app.documents.core.login.WebdavLoginResult
 import app.documents.core.model.cloud.WebdavProvider
 import app.documents.core.nextcloud.NextcloudTrust
 import app.documents.core.nextcloud.UntrustedCertificateException
+import app.documents.core.nextcloud.sso.SsoApis
+import app.documents.core.nextcloud.sso.SsoCall
 import app.editors.manager.app.App
 import app.editors.manager.mvp.views.login.WebDavSignInView
+import com.nextcloud.android.sso.api.Response
+import com.nextcloud.android.sso.model.SingleSignOnAccount
 import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.just
 import io.mockk.mockk
@@ -14,6 +19,7 @@ import io.mockk.mockkObject
 import io.mockk.runs
 import io.mockk.unmockkAll
 import io.mockk.verify
+import java.net.UnknownHostException
 import java.security.cert.X509Certificate
 import javax.net.ssl.SSLHandshakeException
 import kotlinx.coroutines.Dispatchers
@@ -70,5 +76,30 @@ class WebDavSignInPresenterTest {
 
         verify(timeout = 5000) { view.onCertificateTrusted() }
         verify { NextcloudTrust.trust(any(), certificate) }
+    }
+
+    @Test
+    fun `an account of the Files app is added, with its display name if the Files app gives it`() {
+        val sso = SingleSignOnAccount("jane@cloud.test", "jane", "token", "https://cloud.test", "nextcloud")
+        mockkObject(SsoApis)
+        // An empty answer: no display name
+        every { SsoApis.call(any(), "jane@cloud.test") } returns SsoCall { Response("{}".byteInputStream(), arrayListOf()) }
+
+        presenter.signInWithFilesApp(sso)
+
+        verify(timeout = 5000) { view.onLogin() }
+        coVerify { app.loginComponent.nextcloudLoginRepository.addSsoAccount(sso, null) }
+    }
+
+    @Test
+    fun `an account the Files app can't add is an error`() {
+        val sso = SingleSignOnAccount("jane@cloud.test", "jane", "token", "https://cloud.test", "nextcloud")
+        coEvery { app.loginComponent.nextcloudLoginRepository.addSsoAccount(any(), any()) } throws UnknownHostException("cloud.test")
+
+        presenter.signInWithFilesApp(sso)
+
+        verify(timeout = 5000) { view.onError(any()) }
+        verify { view.onDialogClose() }
+        verify(exactly = 0) { view.onLogin() }
     }
 }

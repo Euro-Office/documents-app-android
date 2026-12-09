@@ -189,6 +189,8 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
+        // Android-SingleSignOn uses newer java.* APIs than minSdk has
+        isCoreLibraryDesugaringEnabled = true
     }
 
     bundle {
@@ -275,6 +277,8 @@ dependencies {
     implementation(libs.google.material)
     implementation(libs.google.gson)
     implementation(libs.nextcloud.common.core)
+    implementation(libs.nextcloud.sso)
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
 
     // Androidx
     implementation(libs.appcompat)

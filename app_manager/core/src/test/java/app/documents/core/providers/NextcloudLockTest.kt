@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Environment
 import android.util.Log
 import app.documents.core.network.manager.models.explorer.CloudFile
+import app.documents.core.nextcloud.LibraryTransport
 import app.documents.core.nextcloud.NextcloudClientFactory
 import app.documents.core.nextcloud.NextcloudPaths
 import com.nextcloud.android.lib.resources.files.ToggleFileLockRemoteOperation
@@ -38,6 +39,7 @@ class NextcloudLockTest {
             every { Environment.getExternalStorageDirectory() } returns File("/")
             mockkStatic(Log::class)
             every { Log.i(any(), any()) } returns 0
+            every { Log.w(any<String>(), any<String>()) } returns 0
         }
     }
 
@@ -49,7 +51,7 @@ class NextcloudLockTest {
         webDavService = mockk(relaxed = true),
         context = mockk<Context>(relaxed = true),
         paths = NextcloudPaths("/remote.php/dav/files/jane/"),
-        clients = clients
+        transport = LibraryTransport(clients)
     )
 
     private val file = CloudFile().apply {
@@ -127,7 +129,7 @@ class NextcloudLockTest {
             webDavService = mockk(relaxed = true),
             context = mockk<Context>(relaxed = true),
             paths = NextcloudPaths("/remote.php/dav/files/jane/"),
-            clients = mockk<NextcloudClientFactory> { every { nextcloudClient() } returns client }
+            transport = LibraryTransport(mockk<NextcloudClientFactory> { every { nextcloudClient() } returns client })
         )
         noLocks.reserveForEditing(file, EditType.Edit())
 

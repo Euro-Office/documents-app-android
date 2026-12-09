@@ -10,6 +10,8 @@ import app.documents.core.model.login.response.NextcloudAppPasswordResponse
 import app.documents.core.network.login.NextcloudLoginDataSource
 import app.documents.core.nextcloud.NextcloudTrust
 import app.documents.core.nextcloud.UntrustedCertificateException
+import app.documents.core.nextcloud.sso.SsoApis
+import com.nextcloud.android.sso.model.SingleSignOnAccount
 import java.net.ConnectException
 import java.net.URL
 import java.util.UUID
@@ -36,6 +38,12 @@ interface NextcloudLoginRepository {
 
     /** Login Flow v2: asks the browser to log in, polls for the app password, then adds the account */
     fun login(serverUrl: String): Flow<NextcloudLoginState>
+
+    /**
+     * Adds an account the Nextcloud Files app shares with this app (single sign-on): requests go
+     * through the Files app. It replaces an account for the same user that logged in with a password.
+     */
+    suspend fun addSsoAccount(account: SingleSignOnAccount, displayName: String?)
 }
 
 internal class NextcloudLoginRepositoryImpl(
@@ -77,6 +85,19 @@ internal class NextcloudLoginRepositoryImpl(
         emit(NextcloudLoginState.Timeout)
     }
 
+    override suspend fun addSsoAccount(account: SingleSignOnAccount, displayName: String?) {
+        SsoApis.close(account.name)
+        val cloudAccount = createAccount(
+            url = URL(account.url.removeSuffix("/")),
+            loginName = account.name.substringBeforeLast('@'),
+            userId = account.userId,
+            displayName = displayName,
+            ssoAccount = account.name
+        )
+        // The Files app's token for this app: only valid through the Files app
+        accountRepository.addAccount(cloudAccount = cloudAccount, password = account.token)
+    }
+
     private suspend fun addAccount(result: NextcloudAppPasswordResponse) {
         val server = result.server.removeSuffix("/")
         val credentials = Credentials.basic(result.loginName, result.appPassword)
@@ -98,7 +119,13 @@ internal class NextcloudLoginRepositoryImpl(
          * The login name authenticates (with the app password); the user ID, which may differ
          * (e.g. an e-mail address or LDAP name as login), names the WebDAV folder
          */
-        fun createAccount(url: URL, loginName: String, userId: String, displayName: String?): CloudAccount {
+        fun createAccount(
+            url: URL,
+            loginName: String,
+            userId: String,
+            displayName: String?,
+            ssoAccount: String? = null
+        ): CloudAccount {
             val portal = url.toString().replace(".*://".toRegex(), "")
             return CloudAccount(
                 id = UUID.nameUUIDFromBytes("$loginName@$portal".toByteArray()).toString(),
@@ -110,7 +137,8 @@ internal class NextcloudLoginRepositoryImpl(
                     scheme = Scheme.Custom(url.protocol + "://"),
                     provider = PortalProvider.Webdav(
                         provider = WebdavProvider.NextCloud,
-                        path = url.path.orEmpty() + WebdavProvider.DEFAULT_NEXT_CLOUD_PATH + "$userId/"
+                        path = url.path.orEmpty() + WebdavProvider.DEFAULT_NEXT_CLOUD_PATH + "$userId/",
+                        ssoAccount = ssoAccount
                     )
                 )
             )

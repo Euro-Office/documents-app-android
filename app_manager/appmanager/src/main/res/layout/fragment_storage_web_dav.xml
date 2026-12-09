@@ -117,6 +117,14 @@
             android:layout_marginTop="@dimen/default_margin_xlarge"
             android:enabled="false"
             android:text="@string/storage_connect_button" />
+
+        <!-- Nextcloud only, when the Files app is installed: sign in through it (single sign-on) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/nextcloudAppButton"
+            style="@style/Widget.Common.Button.TextButton"
+            android:layout_marginTop="@dimen/default_margin_medium"
+            android:text="@string/nextcloud_sign_in_files_app"
+            android:visibility="gone" />
     </LinearLayout>
 
 </FrameLayout>

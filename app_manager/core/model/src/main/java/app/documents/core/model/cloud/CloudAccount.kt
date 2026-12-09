@@ -35,6 +35,10 @@ data class CloudAccount(
     val isNextcloud: Boolean
         get() = (portal.provider as? PortalProvider.Webdav)?.provider == WebdavProvider.NextCloud
 
+    /** The Files app account a Nextcloud account signed in through (single sign-on), if it did */
+    val ssoAccount: String?
+        get() = (portal.provider as? PortalProvider.Webdav)?.ssoAccount
+
     val accountName: String
         get() = "$login@${portal.url}"
 

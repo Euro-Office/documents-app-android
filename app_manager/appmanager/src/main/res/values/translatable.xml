@@ -745,6 +745,7 @@ In online mode, use real-time co-editing features of Euro-Office to work on docu
     <string name="nextcloud_certificate_title">Untrusted certificate</string>
     <string name="nextcloud_certificate_message">The server\'s certificate could not be verified. Only trust it if you know it is your server\'s, for example by comparing the fingerprint with your administrator.\n\nIssued to: %1$s\nIssued by: %2$s\nValid: %3$s to %4$s\nSHA-256: %5$s</string>
     <string name="nextcloud_certificate_trust">Trust</string>
+    <string name="nextcloud_sign_in_files_app">Sign in with the Nextcloud app</string>
     <string name="nextcloud_open_files">Open in Nextcloud Files</string>
     <string name="nextcloud_open_talk">Open in Nextcloud Talk</string>
     <string name="nextcloud_open_notes">Open in Nextcloud Notes</string>

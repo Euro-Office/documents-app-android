@@ -16,6 +16,8 @@ import app.editors.manager.ui.activities.main.MainActivity
 import app.editors.manager.ui.fragments.base.WebDavBaseFragment
 import app.editors.manager.ui.interfaces.WebDavInterface
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.nextcloud.android.common.core.utils.ecosystem.EcosystemApp
+import com.nextcloud.android.sso.ImportSsoAccount
 import java.security.cert.X509Certificate
 import java.text.DateFormat
 import kotlinx.serialization.json.Json
@@ -36,6 +38,11 @@ abstract class WebDavBaseSignInFragment : WebDavBaseFragment(), WebDavSignInView
     lateinit var presenter: WebDavSignInPresenter
 
     abstract val showOnlyServer: Boolean
+
+    // The Nextcloud Files app's account picker: the account it shares with this app (single sign-on)
+    private val importSsoAccount = registerForActivityResult(ImportSsoAccount()) { account ->
+        account?.let(presenter::signInWithFilesApp)
+    }
 
     protected val cloudAccount: CloudAccount? by lazy {
         Json.decodeFromString(arguments?.getString(WebDavLoginActivity.KEY_ACCOUNT) ?: return@lazy null)
@@ -93,6 +100,10 @@ abstract class WebDavBaseSignInFragment : WebDavBaseFragment(), WebDavSignInView
         initFields()
         viewBinding?.storageWebDavTitleLayout?.isVisible = false
         viewBinding?.connectButton?.setOnClickListener { connect() }
+        viewBinding?.nextcloudAppButton?.let { button ->
+            button.isVisible = webDavProvider == WebdavProvider.NextCloud && isFilesAppInstalled()
+            button.setOnClickListener { importSsoAccount.launch(null) }
+        }
         super.initViews(showOnlyServer)
 
         cloudAccount?.apply {
@@ -103,6 +114,11 @@ abstract class WebDavBaseSignInFragment : WebDavBaseFragment(), WebDavSignInView
                 viewBinding?.storageWebDavLoginEdit?.setText(login)
             }
         }
+    }
+
+    private fun isFilesAppInstalled(): Boolean {
+        val packageManager = requireContext().packageManager
+        return EcosystemApp.FILES.packageNames.any { packageManager.getLaunchIntentForPackage(it) != null }
     }
 
     protected fun connect() {

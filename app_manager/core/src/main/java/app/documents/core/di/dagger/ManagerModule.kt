@@ -19,9 +19,13 @@ import app.documents.core.network.webdav.ConverterFactory
 import app.documents.core.network.webdav.WebDavService
 import android.content.Context
 import app.documents.core.network.login.appUserAgent
+import app.documents.core.nextcloud.LibraryTransport
 import app.documents.core.nextcloud.NextcloudClientFactory
 import app.documents.core.nextcloud.NextcloudPaths
 import app.documents.core.nextcloud.NextcloudTrust.trustKnownServers
+import app.documents.core.nextcloud.sso.SsoApis
+import app.documents.core.nextcloud.sso.SsoInterceptor
+import app.documents.core.nextcloud.sso.SsoTransport
 import app.documents.core.providers.NextcloudFileProvider
 import app.documents.core.providers.WebDavFileProvider
 import dagger.Module
@@ -84,18 +88,23 @@ class ManagerModule {
     ): WebDavService {
         val provider = (cloudAccount?.portal?.provider as? PortalProvider.Webdav)?.provider
         val isOwnCloud = provider == WebdavProvider.OwnCloud
-        val okHttpClient = NetworkClient.getOkHttpBuilder(
-            portalSettings = cloudAccount?.portal?.settings ?: PortalSettings(),
-            authenticator = authenticator.takeIf { isOwnCloud },
-            WebDavInterceptor(
-                login = cloudAccount?.login.orEmpty(),
-                password = cloudAccount?.accountName?.let { accountManager.getPassword(it) },
-                accessTokenProvider = { accountManager.getToken(cloudAccount?.accountName.orEmpty()) }
+        val ssoAccount = cloudAccount?.ssoAccount
+        val okHttpClient = if (cloudAccount != null && ssoAccount != null) {
+            ssoClient(context, cloudAccount, ssoAccount)
+        } else {
+            NetworkClient.getOkHttpBuilder(
+                portalSettings = cloudAccount?.portal?.settings ?: PortalSettings(),
+                authenticator = authenticator.takeIf { isOwnCloud },
+                WebDavInterceptor(
+                    login = cloudAccount?.login.orEmpty(),
+                    password = cloudAccount?.accountName?.let { accountManager.getPassword(it) },
+                    accessTokenProvider = { accountManager.getToken(cloudAccount?.accountName.orEmpty()) }
+                )
             )
-        )
-            // The certificate the user accepted when logging in
-            .apply { if (provider == WebdavProvider.NextCloud) trustKnownServers(context) }
-            .build()
+                // The certificate the user accepted when logging in
+                .apply { if (provider == WebdavProvider.NextCloud) trustKnownServers(context) }
+                .build()
+        }
 
         return Retrofit.Builder()
             .baseUrl(cloudAccount?.portal?.urlWithScheme ?: stubBaseUrl)
@@ -132,18 +141,35 @@ class ManagerModule {
             return WebDavFileProvider(webDavService, context)
         }
         val paths = NextcloudPaths(provider.path)
-        return NextcloudFileProvider(
-            webDavService = webDavService,
-            context = context,
-            paths = paths,
-            clients = NextcloudClientFactory(
-                context = context,
-                serverUrl = cloudAccount.portal.urlWithScheme.removeSuffix("/"),
-                loginName = cloudAccount.login,
-                password = { accountManager.getPassword(cloudAccount.accountName) },
-                userId = paths.userId,
-                userAgent = appUserAgent(context)
+        val serverUrl = cloudAccount.portal.urlWithScheme.removeSuffix("/")
+        val ssoAccount = provider.ssoAccount
+        val transport = if (ssoAccount != null) {
+            SsoTransport(ssoClient(context, cloudAccount, ssoAccount), serverUrl, paths.userId)
+        } else {
+            LibraryTransport(
+                NextcloudClientFactory(
+                    context = context,
+                    serverUrl = serverUrl,
+                    loginName = cloudAccount.login,
+                    password = { accountManager.getPassword(cloudAccount.accountName) },
+                    userId = paths.userId,
+                    userAgent = appUserAgent(context)
+                )
             )
-        )
+        }
+        return NextcloudFileProvider(webDavService = webDavService, context = context, paths = paths, transport = transport)
+    }
+
+    /** Requests of an account signed in through the Nextcloud Files app go through it, not the network */
+    private fun ssoClient(context: Context, cloudAccount: CloudAccount, ssoAccount: String): OkHttpClient {
+        return OkHttpClient.Builder()
+            .addInterceptor(
+                SsoInterceptor(
+                    serverUrl = cloudAccount.portal.urlWithScheme,
+                    call = SsoApis.call(context, ssoAccount),
+                    cacheDir = context.cacheDir
+                )
+            )
+            .build()
     }
 }
