@@ -13,6 +13,27 @@
         android:layout_height="@dimen/item_one_line_height" />
 
     <include
+        android:id="@+id/nextcloudFilesItem"
+        layout="@layout/account_context_item"
+        android:layout_width="@dimen/context_popup_width"
+        android:layout_height="@dimen/item_one_line_height"
+        android:visibility="gone" />
+
+    <include
+        android:id="@+id/nextcloudTalkItem"
+        layout="@layout/account_context_item"
+        android:layout_width="@dimen/context_popup_width"
+        android:layout_height="@dimen/item_one_line_height"
+        android:visibility="gone" />
+
+    <include
+        android:id="@+id/nextcloudNotesItem"
+        layout="@layout/account_context_item"
+        android:layout_width="@dimen/context_popup_width"
+        android:layout_height="@dimen/item_one_line_height"
+        android:visibility="gone" />
+
+    <include
         android:id="@+id/removeItem"
         layout="@layout/account_context_item"
         android:layout_width="@dimen/context_popup_width"

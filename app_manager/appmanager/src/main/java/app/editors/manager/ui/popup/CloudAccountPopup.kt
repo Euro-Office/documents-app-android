@@ -3,9 +3,11 @@ package app.editors.manager.ui.popup
 import android.content.Context
 import android.view.View
 import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
 import app.documents.core.model.cloud.CloudAccount
 import app.editors.manager.R
 import app.editors.manager.databinding.CloudAccountPopupLayoutBinding
+import app.editors.manager.ui.dialogs.AccountContextDialog
 import app.editors.manager.ui.dialogs.AccountContextDialog.OnAccountContextClickListener
 import lib.toolkit.base.managers.utils.UiUtils.setImageTint
 import lib.toolkit.base.ui.popup.BasePopup
@@ -37,6 +39,7 @@ class CloudAccountPopup(context: Context) : BasePopup(context, R.layout.cloud_ac
     fun setAccount(account: CloudAccount?) {
         this.account = account
         initProfileItem()
+        initNextcloudItems()
         initRemoveItem()
     }
 
@@ -49,6 +52,22 @@ class CloudAccountPopup(context: Context) : BasePopup(context, R.layout.cloud_ac
             clickListener?.onProfileClick()
             hide()
         }
+    }
+
+    private fun initNextcloudItems() {
+        val binding = viewBinding ?: return
+        val isNextcloud = account?.isNextcloud == true
+        listOf(binding.nextcloudFilesItem, binding.nextcloudTalkItem, binding.nextcloudNotesItem)
+            .zip(AccountContextDialog.NEXTCLOUD_APPS)
+            .forEach { (item, app) ->
+                item.root.isVisible = isNextcloud
+                item.itemImage.setImageDrawable(ContextCompat.getDrawable(context, R.drawable.ic_storage_nextcloud))
+                item.itemText.text = context.getString(app.second)
+                item.root.setOnClickListener {
+                    clickListener?.onNextcloudAppClick(app.first)
+                    hide()
+                }
+            }
     }
 
     private fun initRemoveItem() {

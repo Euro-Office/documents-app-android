@@ -1,5 +1,7 @@
 package app.editors.manager.ui.activities.main
 
+import com.nextcloud.android.common.core.utils.ecosystem.AccountReceiverCallback
+import com.nextcloud.android.common.core.utils.ecosystem.EcosystemManager
 import lib.toolkit.base.managers.utils.CrashLog
 import android.Manifest
 import android.annotation.SuppressLint
@@ -115,6 +117,9 @@ class MainActivity : BaseAppActivity(), MainActivityView, BaseBottomDialog.OnBot
         private const val ACCOUNT_KEY = "ACCOUNT_KEY"
         private const val FRAGMENT_KEY = "FRAGMENT_KEY"
         private const val URL_KEY = "url"
+
+        /** How the Nextcloud apps open each other, with an account (see [EcosystemManager]) */
+        private const val ACTION_OPEN_ECOSYSTEM_APP = "com.nextcloud.intent.OPEN_ECOSYSTEM_APP"
         private const val STARTED_FROM_SHOW_KEY = "STARTED_FROM_SHOW"
 
         fun show(context: Context, deepLink: Uri? = null) {
@@ -165,6 +170,10 @@ class MainActivity : BaseAppActivity(), MainActivityView, BaseBottomDialog.OnBot
             if (action == Intent.ACTION_VIEW) {
                 onActionView(intent)
                 this.intent = intent
+            }
+            if (action == ACTION_OPEN_ECOSYSTEM_APP) {
+                onOpenEcosystemApp(intent)
+                return
             }
 
             intent.extras?.let extras@{ extras ->
@@ -257,6 +266,18 @@ class MainActivity : BaseAppActivity(), MainActivityView, BaseBottomDialog.OnBot
         if (intent.action == Intent.ACTION_VIEW) {
             onActionView()
         }
+        if (intent.action == ACTION_OPEN_ECOSYSTEM_APP && savedInstanceState == null) {
+            onOpenEcosystemApp(intent)
+        }
+    }
+
+    private fun onOpenEcosystemApp(intent: Intent) {
+        EcosystemManager(this).receiveAccount(intent, object : AccountReceiverCallback {
+            override fun onAccountReceived(accountName: String) = presenter.openEcosystemAccount(accountName)
+            override fun onAccountError(reason: String) {
+                showSnackBar(reason)
+            }
+        })
     }
 
     private fun initViews() {

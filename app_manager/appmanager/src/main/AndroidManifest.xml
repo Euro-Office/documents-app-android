@@ -49,6 +49,18 @@
         android:label="@string/permission_account_read_label"
         android:protectionLevel="signature" />
 
+    <!-- The Nextcloud apps the account menu opens (EcosystemManager, EcosystemApp) -->
+    <queries>
+        <package android:name="com.nextcloud.client" />
+        <package android:name="com.nextcloud.android.beta" />
+        <package android:name="com.nextcloud.android.qa" />
+        <package android:name="com.nextcloud.talk2" />
+        <package android:name="com.nextcloud.talk2.qa" />
+        <package android:name="it.niedermann.owncloud.notes" />
+        <package android:name="it.niedermann.owncloud.notes.dev" />
+        <package android:name="it.niedermann.owncloud.notes.qa" />
+    </queries>
+
     <application
         android:name="app.editors.manager.app.App"
         android:allowBackup="true"
@@ -140,9 +152,40 @@
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- Another Nextcloud app (Files, Talk, Notes) opens this one with its account -->
+            <intent-filter>
+                <action android:name="com.nextcloud.intent.OPEN_ECOSYSTEM_APP" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
             <meta-data
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcut" />
+        </activity>
+        <!-- "Open with" from other apps, e.g. Nextcloud Files: edits the document in place -->
+        <activity
+            android:name="app.editors.manager.ui.activities.main.OpenDocumentActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <action android:name="android.intent.action.EDIT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.presentationml.presentation" />
+                <data android:mimeType="application/vnd.oasis.opendocument.text" />
+                <data android:mimeType="application/vnd.oasis.opendocument.spreadsheet" />
+                <data android:mimeType="application/vnd.oasis.opendocument.presentation" />
+                <data android:mimeType="application/msword" />
+                <data android:mimeType="application/vnd.ms-excel" />
+                <data android:mimeType="application/vnd.ms-powerpoint" />
+                <data android:mimeType="application/rtf" />
+                <data android:mimeType="text/rtf" />
+                <data android:mimeType="text/csv" />
+                <data android:mimeType="application/pdf" />
+            </intent-filter>
         </activity>
         <activity
             android:name="app.editors.manager.ui.activities.main.ShareActivity"

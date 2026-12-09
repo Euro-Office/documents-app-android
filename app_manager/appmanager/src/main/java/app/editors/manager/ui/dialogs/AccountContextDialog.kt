@@ -5,8 +5,11 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat.getColor
+import androidx.core.os.bundleOf
+import androidx.core.view.isVisible
 import app.editors.manager.R
 import app.editors.manager.databinding.AccountContextLayoutBinding
+import com.nextcloud.android.common.core.utils.ecosystem.EcosystemApp
 import lib.toolkit.base.managers.utils.UiUtils.setImageTint
 import lib.toolkit.base.ui.dialogs.base.BaseBottomDialog
 
@@ -15,13 +18,23 @@ class AccountContextDialog : BaseBottomDialog() {
     interface OnAccountContextClickListener {
         fun onProfileClick()
         fun onRemoveClick()
+        fun onNextcloudAppClick(app: EcosystemApp)
     }
 
     companion object {
         val TAG: String = AccountContextDialog::class.java.simpleName
 
-        fun newInstance(): AccountContextDialog {
-            return AccountContextDialog()
+        private const val KEY_NEXTCLOUD = "KEY_NEXTCLOUD"
+
+        /** The other Nextcloud apps a Nextcloud account's menu opens, with their menu texts */
+        val NEXTCLOUD_APPS = listOf(
+            EcosystemApp.FILES to R.string.nextcloud_open_files,
+            EcosystemApp.TALK to R.string.nextcloud_open_talk,
+            EcosystemApp.NOTES to R.string.nextcloud_open_notes
+        )
+
+        fun newInstance(isNextcloud: Boolean = false): AccountContextDialog {
+            return AccountContextDialog().apply { arguments = bundleOf(KEY_NEXTCLOUD to isNextcloud) }
         }
     }
 
@@ -52,6 +65,7 @@ class AccountContextDialog : BaseBottomDialog() {
         super.onViewCreated(view, savedInstanceState)
         initListener()
         initProfileItem()
+        initNextcloudItems()
         initRemoveItem()
     }
 
@@ -71,6 +85,22 @@ class AccountContextDialog : BaseBottomDialog() {
                 dismiss()
             }
         }
+    }
+
+    private fun initNextcloudItems() {
+        if (arguments?.getBoolean(KEY_NEXTCLOUD) != true) return
+        val binding = viewBinding ?: return
+        listOf(binding.nextcloudFilesItem, binding.nextcloudTalkItem, binding.nextcloudNotesItem)
+            .zip(NEXTCLOUD_APPS)
+            .forEach { (item, app) ->
+                item.root.isVisible = true
+                item.itemImage.setImageResource(R.drawable.ic_storage_nextcloud)
+                item.itemText.setText(app.second)
+                item.itemLayout.setOnClickListener {
+                    mClickListener?.onNextcloudAppClick(app.first)
+                    dismiss()
+                }
+            }
     }
 
     private fun initRemoveItem() {
