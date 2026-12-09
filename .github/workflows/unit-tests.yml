@@ -4,8 +4,9 @@
 # Runs the app's unit tests (core, appmanager, libtoolkit) on the JVM and checks how much of a PR's
 # changed lines they cover. appmanager builds only with the editors (libsnapshot comes with them),
 # so editors-android is checked out next to this repository, as in MobileEditors: its branch of the
-# same name when there is one, so that a change across both repositories is tested together, else
-# main. Without -PwithNativeCore their engine is a stub: no core and no NDK are needed.
+# same name when there is one, so that a change across both repositories is tested together; for a
+# PR stacked on others, that of the nearest PR below it that has one; else main. Without
+# -PwithNativeCore their engine is a stub: no core and no NDK are needed.
 #
 # The screens (ui/) are left out of the coverage check: unit tests can't reach them,
 # MobileEditors' UI tests run the app on an emulator. Modules without tests (libcompose,
@@ -21,6 +22,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 concurrency:
   group: unit-tests-${{ github.ref }}
@@ -38,12 +40,26 @@ jobs:
       - name: Check out editors-android
         env:
           BRANCH: ${{ github.head_ref || github.ref_name }}
+          BASE: ${{ github.base_ref }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           url=https://github.com/Euro-Office/editors-android.git
-          # a failing ls-remote fails the job instead of falling back to main
-          heads=$(git ls-remote --heads "$url" "refs/heads/$BRANCH")
+          # a failing ls-remote or API call fails the job instead of falling back to main
+          has_branch() {
+            local heads
+            heads=$(git ls-remote --heads "$url" "refs/heads/$1") || exit 1
+            [[ -n "$heads" ]]
+          }
           ref=main
-          if [[ -n "$heads" ]]; then ref=$BRANCH; fi
+          branch=$BRANCH
+          base=$BASE
+          for _ in {1..20}; do
+            if has_branch "$branch"; then ref=$branch; break; fi
+            if [[ -z "$base" || "$base" == main ]]; then break; fi
+            branch=$base
+            base=$(gh api "repos/$GITHUB_REPOSITORY/pulls?head=$GITHUB_REPOSITORY_OWNER:$branch&state=open" \
+              --jq '.[0].base.ref // empty')
+          done
           echo "editors-android: $ref"
           git clone --quiet --depth 1 --branch "$ref" "$url" ../editors-android
 
