@@ -9,6 +9,7 @@ import app.documents.core.model.login.response.NextcloudStatusResponse
 import app.documents.core.model.login.response.NextcloudUserResponse
 import app.documents.core.network.login.NextcloudLoginDataSource
 import app.documents.core.nextcloud.UntrustedCertificateException
+import com.nextcloud.android.sso.model.SingleSignOnAccount
 import com.owncloud.android.lib.common.network.CertificateCombinedException
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -107,5 +108,19 @@ class NextcloudLoginRepositoryTest {
         assertThrows(SSLHandshakeException::class.java) {
             kotlinx.coroutines.runBlocking { repository.checkServer("https://broken.example") }
         }
+    }
+
+    @Test
+    fun `an account from the Files app is added with its token, by user ID`() = runTest {
+        val sso = SingleSignOnAccount("jane@example.org@cloud.example", "jane", "sso-token", "https://cloud.example/nc/", "nextcloud")
+        val account = slot<CloudAccount>()
+
+        repository.addSsoAccount(sso, "Jane Doe")
+
+        coVerify { accountRepository.addAccount(capture(account), "sso-token", any<suspend (CloudAccount) -> Unit>()) }
+        assertEquals("jane@example.org", account.captured.login)
+        assertEquals("Jane Doe", account.captured.name)
+        assertEquals("jane@example.org@cloud.example", account.captured.ssoAccount)
+        assertEquals("/nc/remote.php/dav/files/jane/", (account.captured.portal.provider as PortalProvider.Webdav).path)
     }
 }
