@@ -203,4 +203,9 @@
     <string name="login_create_signin_first_name_hint">Eesnimi</string>
     <string name="login_create_signin_last_name_hint">Perenimi</string>
     <string name="login_create_portal_next_button">EDASI</string>
+    <string name="dialogs_edit_feedback_rate_accept">SAADA</string>
+    <string name="operation_share_send_link">SAADA</string>
+    <string name="toolbar_menu_sort_type">Tüüp</string>
+    <string name="filter_title_type">Tüüp</string>
+    <string name="share_popup_access_remove">Eemalda</string>
 </resources>
