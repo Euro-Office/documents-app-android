@@ -22,6 +22,6 @@ class DocsGoogleDriveOperationFragment : BaseStorageOperationsFragment(), DocsGo
     }
 
     @InjectPresenter
-    override lateinit var storagePresenter: DocsGoogleDrivePresenter
+    public override lateinit var storagePresenter: DocsGoogleDrivePresenter
 
 }

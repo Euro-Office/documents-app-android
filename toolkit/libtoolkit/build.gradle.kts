@@ -1,7 +1,6 @@
 plugins {
     id("com.android.library")
-    kotlin("android")
-    kotlin("kapt")
+    alias(libs.plugins.android.legacy.kapt)
     alias(libs.plugins.kotlin.ksp)
     alias(libs.plugins.kotlin.serialization.plugin)
 }
@@ -24,7 +23,7 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
-            proguardFiles(getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro")
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
         debug {
             isJniDebuggable = true
@@ -40,12 +39,8 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    kotlinOptions {
-        jvmTarget = "17"
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
     }
 
     // auth_strings.xml is decrypted from app_manager/auth_strings.xml.gpg in release CI
@@ -79,6 +74,7 @@ dependencies {
     implementation(libs.constraint)
 
     // Retrofit
+    implementation(libs.okhttp)
     implementation(libs.retrofit)
     implementation(libs.retrofit.gson)
     implementation(libs.retrofit.xml)

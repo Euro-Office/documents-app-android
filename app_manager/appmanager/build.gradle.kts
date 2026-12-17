@@ -1,6 +1,7 @@
 @file:Suppress("UnstableApiUsage")
 
-import com.android.build.gradle.internal.api.BaseVariantOutputImpl
+import com.android.build.api.variant.FilterConfiguration
+import com.android.build.api.variant.impl.VariantOutputImpl
 import java.io.FileInputStream
 import java.io.FileWriter
 import java.util.Properties
@@ -8,8 +9,7 @@ import java.util.Properties
 plugins {
     id("com.android.application")
     id("kotlinx-serialization")
-    kotlin("android")
-    kotlin("kapt")
+    alias(libs.plugins.android.legacy.kapt)
     alias(libs.plugins.kotlin.ksp)
     alias(libs.plugins.kotlin.compose)
 //    id("org.owasp.dependencycheck")
@@ -68,7 +68,6 @@ android {
         // Releases pass the version: -PappVersionName=0.1.0-alpha.1 -PappVersionCode=10001
         versionCode = providers.gradleProperty("appVersionCode").orNull?.toInt() ?: 707
         versionName = providers.gradleProperty("appVersionName").orNull ?: "9.3.1"
-        multiDexEnabled = true
         applicationId = "eu.eurooffice.documents"
 
         vectorDrawables {
@@ -146,7 +145,7 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            proguardFiles(getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro")
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
 
             signingConfig = signingConfigs.getByName("eurooffice")
             ndk {
@@ -168,19 +167,6 @@ android {
             }
         }
 
-        applicationVariants.all {
-            val variant = this
-            variant.outputs
-                .map { it as BaseVariantOutputImpl }
-                .forEach { output ->
-                    // The same name for each build of a variant, so a new build replaces the last one
-                    val buildAbi = output.filters.find { it.filterType == "ABI" }?.identifier ?: "universal"
-                    val buildType = if (buildType.isDebuggable) "debug" else "release"
-                    val flavor = flavorName.takeIf { it.isNotEmpty() }?.let { "-$it" }.orEmpty()
-                    output.outputFileName = "${appName}-${versionName}${flavor}-${buildAbi}-${buildType}.apk"
-                }
-        }
-
     }
 
     tasks.preBuild {
@@ -188,7 +174,6 @@ android {
             delete(fileTree(mapOf("dir" to "build", "include" to listOf("**/*.apk"))))
         }
     }
-
 
     lint {
         checkReleaseBuilds = false
@@ -202,12 +187,8 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    kotlinOptions {
-        jvmTarget = "17"
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
     }
 
     bundle {
@@ -235,8 +216,20 @@ android {
             }
         }
     }
-    composeOptions {
-        kotlinCompilerExtensionVersion = libs.versions.composeCompiler.get()
+}
+
+androidComponents {
+    onVariants { variant ->
+        variant.outputs
+            .filterIsInstance<VariantOutputImpl>()
+            .forEach { output ->
+                // The same name for each build of a variant, so a new build replaces the last one
+                val buildAbi = output.filters
+                    .find { it.filterType == FilterConfiguration.FilterType.ABI }?.identifier ?: "universal"
+                val buildType = variant.buildType ?: "debug"
+                val flavor = variant.flavorName?.takeIf { it.isNotEmpty() }?.let { "-$it" }.orEmpty()
+                output.outputFileName.set(output.versionName.map { "${appName}-${it}${flavor}-${buildAbi}-${buildType}.apk" })
+            }
     }
 }
 
@@ -297,6 +290,7 @@ dependencies {
     ksp(libs.dagger.compiler)
 
     // Retrofit
+    implementation(libs.okhttp)
     implementation(libs.retrofit)
     implementation(libs.retrofit.gson)
     implementation(libs.retrofit.xml) { exclude(group="xpp3", module= "xpp3" )}

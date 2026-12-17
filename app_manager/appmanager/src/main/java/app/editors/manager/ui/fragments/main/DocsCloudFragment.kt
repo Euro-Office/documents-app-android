@@ -87,7 +87,7 @@ sealed interface ToolbarState {
 open class DocsCloudFragment : DocsBaseFragment(), DocsCloudView {
 
     @InjectPresenter
-    override lateinit var presenter: DocsCloudPresenter
+    public override lateinit var presenter: DocsCloudPresenter
 
     @ProvidePresenter
     fun providePresenter(): DocsCloudPresenter {

@@ -4,11 +4,13 @@
 # Runs the app's unit tests (core, appmanager, libtoolkit) on the JVM and checks how much of a PR's
 # changed lines they cover. appmanager builds only with the editors (libsnapshot comes with them),
 # so editors-android is checked out next to this repository, as in MobileEditors: its branch of the
-# same name when there is one, so that a change across both repositories is tested together, else
-# main. Without -PwithNativeCore their engine is a stub: no core and no NDK are needed.
+# same name when there is one, so that a change across both repositories is tested together; for a
+# PR stacked on others, that of the nearest PR below it that has one; else main. Without
+# -PwithNativeCore their engine is a stub: no core and no NDK are needed.
 #
 # The screens (ui/) are left out of the coverage check: unit tests can't reach them,
-# MobileEditors' UI tests run the app on an emulator. Modules without tests (libcompose,
+# MobileEditors' UI tests run the app on an emulator. Neither are the Dagger modules (di/): they
+# only wire up the app, which those UI tests start. Modules without tests (libcompose,
 # core:network, ...) write no coverage report, so their changes are not checked.
 
 name: Unit tests
@@ -21,6 +23,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 concurrency:
   group: unit-tests-${{ github.ref }}
@@ -38,19 +41,33 @@ jobs:
       - name: Check out editors-android
         env:
           BRANCH: ${{ github.head_ref || github.ref_name }}
+          BASE: ${{ github.base_ref }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           url=https://github.com/Euro-Office/editors-android.git
-          # a failing ls-remote fails the job instead of falling back to main
-          heads=$(git ls-remote --heads "$url" "refs/heads/$BRANCH")
+          # a failing ls-remote or API call fails the job instead of falling back to main
+          has_branch() {
+            local heads
+            heads=$(git ls-remote --heads "$url" "refs/heads/$1") || exit 1
+            [[ -n "$heads" ]]
+          }
           ref=main
-          if [[ -n "$heads" ]]; then ref=$BRANCH; fi
+          branch=$BRANCH
+          base=$BASE
+          for _ in {1..20}; do
+            if has_branch "$branch"; then ref=$branch; break; fi
+            if [[ -z "$base" || "$base" == main ]]; then break; fi
+            branch=$base
+            base=$(gh api "repos/$GITHUB_REPOSITORY/pulls?head=$GITHUB_REPOSITORY_OWNER:$branch&state=open" \
+              --jq '.[0].base.ref // empty')
+          done
           echo "editors-android: $ref"
           git clone --quiet --depth 1 --branch "$ref" "$url" ../editors-android
 
       - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
 
       - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
 
@@ -66,7 +83,7 @@ jobs:
         with:
           reports: app_manager/core/build/reports/coverage/test/debug/report.xml app_manager/appmanager/build/reports/coverage/test/debug/report.xml toolkit/libtoolkit/build/reports/coverage/test/debug/report.xml
           fail-under: 80
-          args: --src-roots app_manager/core/src/main/java app_manager/appmanager/src/main/java toolkit/libtoolkit/src/main/java --exclude '*/ui/*'
+          args: --src-roots app_manager/core/src/main/java app_manager/appmanager/src/main/java toolkit/libtoolkit/src/main/java --exclude '*/ui/*' '*/di/*'
 
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

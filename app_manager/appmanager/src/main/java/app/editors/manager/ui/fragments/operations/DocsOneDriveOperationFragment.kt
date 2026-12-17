@@ -21,6 +21,6 @@ class DocsOneDriveOperationFragment : BaseStorageOperationsFragment() {
     }
 
     @InjectPresenter
-    override lateinit var storagePresenter: DocsOneDrivePresenter
+    public override lateinit var storagePresenter: DocsOneDrivePresenter
 
 }

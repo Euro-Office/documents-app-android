@@ -1,6 +1,14 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
 rootProject.name = "app_manager"
 
-val withEditors: String? by settings  // parameter -PincludeEditors=true/false
+val withEditors: String? = providers.gradleProperty("withEditors").orNull  // parameter -PincludeEditors=true/false
 
 fun shouldIncludeEditors(): Boolean? {
     return withEditors?.toBoolean() ?: true
@@ -29,7 +37,7 @@ fun includeEditorModule(path: String, projectPath: String) {
 }
 
 // Native core libraries for Android (built by AndroidEditors/build); libx2t only links once they exist
-val withNativeCore: String? by settings  // parameter -PwithNativeCore=true
+val withNativeCore: String? = providers.gradleProperty("withNativeCore").orNull  // parameter -PwithNativeCore=true
 
 if (shouldIncludeEditors() == true) {
     if (withNativeCore?.toBoolean() == true) {
