@@ -1,0 +1,67 @@
+# SPDX-FileCopyrightText: 2026 Euro-Office contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+
+# Static analysis of the Kotlin code with detekt (https://detekt.dev), configured by detekt.yml.
+# It runs the standalone detekt CLI, so it needs no Gradle build and no editors-android checkout.
+# Findings in the existing code are in detekt-baseline.xml and don't fail the check; to update it
+# after fixing some of them, run the same command with --create-baseline.
+# Results go to code scanning (Security > Code scanning), except for PRs from forks, which
+# can't upload them.
+name: Detekt
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: detekt-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DETEKT_VERSION: 1.23.8
+  DETEKT_SHA256: 3afe89a11120303c73c9bdda3d8fe558dd9070a6937d27819ddc04b275381245
+
+jobs:
+  detekt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Download detekt
+        run: |
+          jar="$RUNNER_TEMP/detekt-cli.jar"
+          curl -fsSLo "$jar" "https://repo1.maven.org/maven2/io/gitlab/arturbosch/detekt/detekt-cli/$DETEKT_VERSION/detekt-cli-$DETEKT_VERSION-all.jar"
+          echo "$DETEKT_SHA256  $jar" | sha256sum --check --strict
+
+      - name: Detekt
+        run: |
+          java -jar "$RUNNER_TEMP/detekt-cli.jar" \
+            --build-upon-default-config --config detekt.yml --baseline detekt-baseline.xml \
+            --input . --excludes '**/build/**,**/.gradle/**' --base-path "$GITHUB_WORKSPACE" \
+            --report sarif:detekt.sarif
+
+      - name: Upload to code scanning
+        if: >-
+          !cancelled() && hashFiles('detekt.sarif') != '' && (
+            github.event_name != 'pull_request' ||
+            github.event.pull_request.head.repo.full_name == github.repository)
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: detekt.sarif
+          category: detekt
