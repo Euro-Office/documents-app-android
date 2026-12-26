@@ -662,7 +662,7 @@
     <string name="rooms_share_lifetime_days_7">7 dias</string>
     <string name="rooms_share_lifetime_unlimited">Ilimitado</string>
     <string name="rooms_share_lifetime_custom">Personalizado</string>
-    <string name="rooms_share_shared_to_docsspace_users">Somente usuários do DoсSpace</string>
+    <string name="rooms_share_shared_to_docsspace_users">Somente usuários do DocSpace</string>
     <string name="rooms_share_shared_to_anyone">Qualquer pessoa com o link</string>
     <string name="rooms_share_expires_after">Expira após %s</string>
     <string name="rooms_share_valid_unlimited">O link é válido por tempo ilimitado</string>
@@ -795,7 +795,7 @@
     <string name="rooms_vdr_watermark_image_rotate">Girar</string>
     <string name="rooms_vdr_watermark_image_desc">Essa visualização de imagem mostra aproximadamente como a marca d\'água será exibida em seus arquivos.</string>
     <string name="rooms_vdr_lifetime_info">A vida útil do arquivo está definida como %1$d %2$s nesta sala</string>
-    <string name="trash_toolbar_info">Os itens na Lixeira são excluídos automaticamente após 30 dias</string>
+    <string name="trash_toolbar_info">Os itens na Lixeira são excluídos automaticamente após 30 dias</string>
     <string name="rooms_expire_context_info">O arquivo será excluído em %s</string>
     <string name="rooms_index_subtitle">Índice %s</string>
     <string name="rooms_index_edit">Editar índice</string>
@@ -1024,4 +1024,12 @@
     <string name="room_placeholder_creator_subtitle">Crie ou carregue novos arquivos para começar.</string>
     <string name="room_placeholder_collab_room_creator_title">Bem-vindo(a) à sala de colaboração</string>
     <string name="room_placeholder_custom_room_creator_title">Bem-vindo à Sala Personalizada</string>
+    <string name="dialogs_question_delete_dictionary">Remover o dicionário de %1$s?</string>
+    <string name="dialogs_question_delete_dictionary_message">Ele será baixado novamente quando você editar um documento neste idioma.</string>
+    <string name="settings_dictionaries">Dicionários ortográficos</string>
+    <string name="settings_dictionaries_remove">Remover dicionário</string>
+    <string name="placeholder_no_dictionaries">Nenhum dicionário baixado</string>
+    <string name="placeholder_no_dictionaries_desc">O inglês já vem com o aplicativo. Os editores baixam outros idiomas quando um documento precisa deles.</string>
+    <string name="cloud_nextcloud_description">Abra, edite e coedite os documentos no seu Nextcloud</string>
+    <string name="cloud_connect_nextcloud">Conectar Nextcloud</string>
 </resources>
