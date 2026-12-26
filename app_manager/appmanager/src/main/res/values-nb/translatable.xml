@@ -900,7 +900,7 @@
     <string name="rooms_vdr_watermark_image_rotate">Roter</string>
     <string name="rooms_vdr_watermark_image_desc">Forhåndsvisningen viser omtrent hvordan vannmerket blir seende ut i filene dine.</string>
     <string name="rooms_vdr_lifetime_info">Levetiden for filer er satt til %1$d %2$s i dette rommet</string>
-    <string name="trash_toolbar_info">Elementer i papirkurven slettes automatisk etter 30 dager</string>
+    <string name="trash_toolbar_info">Elementer i papirkurven slettes automatisk etter 30 dager</string>
     <string name="rooms_expire_context_info">Filen blir slettet %s</string>
     <string name="rooms_index_subtitle">Indeks %s</string>
     <string name="rooms_index_edit">Rediger indeks</string>
