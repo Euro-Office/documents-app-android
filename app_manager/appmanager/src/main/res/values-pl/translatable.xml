@@ -103,7 +103,7 @@
     <string name="errors_path_url">Nieprawidłowy URL</string>
     <string name="errors_redirect_error">Nieznany błąd przekierowywania kod:\u0020</string>
     <string name="errors_server_auth_error">Błąd uwierzytelniania</string>
-    <string name="errors_server_error">Nieznany błąd serwera kod:\ u0020</string>
+    <string name="errors_server_error">"Nieznany błąd serwera kod: "</string>
     <string name="errors_sign_in_account_already_use">Korzystasz już z tego konta</string>
     <string name="errors_sign_in_account_error">Błąd logowania</string>
     <string name="errors_sign_in_splash_error">Nie udało się uzyskać dostęp do portalu</string>
@@ -622,7 +622,7 @@
     <string name="rooms_info_file_rectrict_desc">Włącz to ustawienie, aby uniemożliwić pobieranie plików i katalogów z tego pokoju udostępnionych za pośrednictwem linku</string>
     <string name="rooms_info_time_limit_title">Limit czasu</string>
     <string name="rooms_info_time_limit">Włącz limit czasu</string>
-    <string name="rooms_info_valid_through">Termin ważności:</string>
+    <string name="rooms_info_valid_through">Termin ważności</string>
     <string name="rooms_info_save_link_title">Zapisz link</string>
     <string name="rooms_info_save_link_question">Czy na pewno chcesz zapisać i wyjść?</string>
     <string name="rooms_info_save_button">Zapisz</string>
