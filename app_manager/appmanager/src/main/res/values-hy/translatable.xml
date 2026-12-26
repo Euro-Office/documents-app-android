@@ -2,14 +2,12 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">ՓԱՍՏԱԹՂԹԵՐ</string>
     <string name="app_name_full">Euro-Office Documents</string>
-
     <!-- ======================================================================================= -->
     <!-- Permissions -->
     <string name="permission_account_write_label" translatable="false">Հաշվի գրելու թույլտվության պիտակ</string>
     <string name="permission_account_write_description" translatable="false">Հաշվի գրելու թույլտվության նկարագրություն</string>
     <string name="permission_account_read_label" translatable="false">Հաշվի գրելու թույլտվության պիտակ</string>
     <string name="permission_account_read_description" translatable="false">Հաշվի գրելու թույլտվության նկարագրություն</string>
-
     <!-- ======================================================================================= -->
     <!-- Versions -->
     <string name="app_versions_title">Թողարկվել է 3.0 տարբերակը</string>
@@ -26,12 +24,10 @@
     <string name="app_versions_actual_release_info">
         Շնորհակալություն բետա փորձարկման համար: Euro-Office Documents 3.0-ն այժմ թողարկված է, և բետա տարբերակն այլևս չի աջակցվում: Խնդրում ենք անցնել պաշտոնական հավելվածին:
     </string>
-
     <!-- ======================================================================================= -->
     <!-- Snackbar common -->
     <string name="snackbar_copied">Պատճենվել է</string>
     <string name="snackbar_undo">ՀԵՏԱՐԿԵԼ</string>
-
     <!-- ======================================================================================= -->
     <!-- About -->
     <string name="about_title">Մասին</string>
@@ -40,7 +36,6 @@
     <string name="about_policy">Գաղտնիության քաղաքականություն</string>
     <string name="about_license">Լիցենզային պայմանագիր</string>
     <string name="about_website">Euro-Office կայք</string>
-
     <!-- ======================================================================================= -->
     <!-- Common errors -->
     <string name="errors_unknown_error">Միացման սխալ։ Փորձեք ավելի ուշ:</string>
@@ -69,12 +64,10 @@
     <string name="errors_webdav_sign_in">Սխալ սերվեր, օգտանուն կամ գաղտնաբառ</string>
     <string name="errors_webdav_username_password">Սխալ օգտանուն կամ գաղտնաբառ</string>
     <string name="errors_webdav_server">Սխալ սերվեր</string>
-
     <!-- SignIn -->
     <string name="errors_sign_in_splash_error">Չհաջողվեց մուտք գործել պորտալ</string>
     <string name="errors_sign_in_account_error">Մուտքը ձախողվեց</string>
     <string name="errors_sign_in_account_already_use">Դուք արդեն օգտագործում եք այս հաշիվը</string>
-
     <!-- ======================================================================================= -->
     <!-- Login -->
     <string name="login_api_init_error">Ինիթ սխալ</string>
@@ -82,19 +75,14 @@
     <string name="login_api_portal_name">Պորտալի սխալ անվանումը։ Օրինակ՝ cloud.example.com</string>
     <string name="login_api_portal_name_length">Պորտալի անվանումը պետք է բաղկացած լինի առնվազն 6 նիշից</string>
     <string name="login_api_portal_name_content">Պորտալի անվանումը պետք է բաղկացած լինի A–Z, a–z, 0–9</string>
-
-
     <string name="login_retry">Նորից փորձեք միանալ</string>
-
     <!-- Accounts -->
     <string name="login_accounts_select_title">Ընտրել հաշիվ</string>
     <string name="login_accounts_select_add">Ավելացնել հաշիվ</string>
-
     <!-- Portal pager -->
     <string name="login_pager_enterprise">ՊՈՐՏԱԼ</string>
     <string name="login_pager_personal">ԱՆՁՆԱԿԱՆ</string>
     <string name="login_pager_title">Միացնել Euro-Office ամպը</string>
-
     <!-- Portal enterprise-->
     <string name="login_enterprise_edit_hint">Պորտալի հասցե</string>
     <string name="login_enterprise_button_next">ՀԱՋՈՐԴ</string>
@@ -132,7 +120,6 @@
         Միացրեք Euro-Office Personal-ը՝ ֆայլերт ամպում պահելու համար
     </string>
     <string name="login_web_dav_title">Միացեք %1$s-ին</string>
-
     <!-- Portal create-->
     <string name="login_create_portal_title">Ստեղծել պորտալ կազմակերպության համար</string>
     <string name="login_create_portal_address_hint">Պորտալի հասցե</string>
@@ -140,7 +127,6 @@
     <string name="login_create_signin_first_name_hint">Անուն</string>
     <string name="login_create_signin_last_name_hint">Ազգանուն</string>
     <string name="login_create_portal_next_button">ՀԱՋՈՐԴ</string>
-
     <!-- Portal create sign in -->
     <string name="login_create_signin_title">Սահմանել գաղտնաբառ</string>
     <string name="login_create_signin_password">Գաղտնաբառ</string>
@@ -151,7 +137,6 @@
     <string name="login_create_signin_info">
         Սեղմելով այս կոճակը, դուք ընդունում եք մեր ծառայության պայմանները
     </string>
-
     <!-- Portal SMS -->
     <string name="login_sms_code_label">Մենք ուղարկել ենք կոդով տեքստային հաղորդագրություն համարին</string>
     <string name="login_sms_send_again">ՈՒՂԱՐԿԵԼ ԿՐԿԻՆ</string>
@@ -165,10 +150,8 @@
     <string name="login_sms_phone_error_format">Սխալ ֆորմատ</string>
     <string name="login_sms_phone_send_code">Մենք հաստատման կոդը կուղարկենք տեքստային հաղորդագրության միջոցով</string>
     <string name="login_sms_resend_ok">Տեքստային հաղորդագրության կոդը ուղարկվել է</string>
-
     <!-- Countries codes -->
     <string name="countries_codes_title">Ընտրել երկիր</string>
-
     <!-- ======================================================================================= -->
     <!-- Dialogs -->
     <string name="bottom_sheet_portal_title">Պորտալ</string>
@@ -180,18 +163,15 @@
     <string name="dialog_move_copy_copy">Ստեղծեք ֆայլի պատճեն</string>
     <string name="dialog_move_copy_skip">Բաց թողնել</string>
     <string name="dialog_move_copy_title">Նույն անունով ֆայլ</string>
-
     <!-- Common -->
     <string name="dialogs_common_ok_button">ԸՆԴՈՒՆԵԼ</string>
     <string name="dialogs_common_cancel_button" tools:ignore="ButtonCase">ՉԵՂԱՐԿԵԼ</string>
     <string name="dialogs_check_portal_header_text">Ստուգել պորտալի հնարավորությունները</string>
     <string name="dialogs_sign_in_portal_header_text">Մուտք գործել պորտալ</string>
     <string name="dialogs_sign_in_register_portal">Գրանցման պորտալ</string>
-
     <!-- Waiting -->
     <string name="dialogs_wait_title">Գործողությունն ընթացքի մեջ է…</string>
     <string name="dialogs_wait_title_storage">Պահեստի միացում…</string>
-
     <!-- Question -->
     <string name="dialogs_question_accept_yes">ԱՅՈ</string>
     <string name="dialogs_question_accept_no">ՈՉ</string>
@@ -215,22 +195,18 @@
     <string name="dialogs_question_rate_first_info">Ձեզ դու՞ր է գալիս Euro-Office Documents-ի օգտագործումը:</string>
     <string name="dialogs_question_rate_second_info">Դեմ չե՞ք լինի գնահատել հավելվածը Google Play-ում:</string>
     <string name="dialogs_question_delete_all_title">Ջնջե՞լ բոլոր տարրերը։</string>
-
     <plurals name="dialogs_question_message_delete">
         <item quantity="one">Այն անդառնալիորեն կջնջվի:\Այս գործողությունն անշրջելի է:</item>
         <item quantity="other">Դրանք անդառնալիորեն կջնջվեն:\Այս գործողությունն անշրջելի է:</item>
     </plurals>
-
     <plurals name="dialogs_question_message_to_trash">
         <item quantity="one">Այն կտեղափոխվի աղբարկղ:</item>
         <item quantity="other">Դրանք կտեղափոխվեն աղբարկղ:</item>
     </plurals>
-
     <plurals name="dialogs_question_delete_title">
         <item quantity="one">Ջնջե՞լ այս տարրը:</item>
         <item quantity="other">Ջնջե՞լ %1$d տարր:</item>
     </plurals>
-
     <!-- Edit -->
     <string name="dialogs_edit_rename_title">Վերանվանել</string>
     <string name="dialogs_edit_hint">Մուտքագրել վերնագիրը</string>
@@ -245,11 +221,9 @@
     <string name="dialogs_edit_feedback_rate_title">Դեմ չե՞ք լինի մեզ հետադարձ կապ ուղարկել:</string>
     <string name="dialogs_edit_feedback_rate_hint">Ասեք մեզ, ինչ կցանկանաք բարելավենք</string>
     <string name="dialogs_edit_feedback_rate_accept">ՈՒՂԱՐԿԵԼ</string>
-
     <!-- ======================================================================================= -->
     <!-- Activity chooser -->
     <string name="chooser_web_browser">Ընտրեք բրաուզեր…</string>
-
     <!-- ======================================================================================= -->
     <!-- Main -->
     <!-- Title -->
@@ -262,11 +236,9 @@
     <string name="fragment_recent_title">Վերջերս</string>
     <string name="fragment_on_device_title">Սարքի վրա</string>
     <string name="fragment_profile_title">Պրոֆիլ</string>
-
     <!-- Drawer -->
     <string name="navigation_drawer_open">Բացել նավիգացիոն վահանակը</string>
     <string name="navigation_drawer_close">Փակել նավիգացիոն վահանակը</string>
-
     <!-- Main drawer menu-->
     <string name="navigation_drawer_menu_shared">Կիսվել են ինձ հետ</string>
     <string name="navigation_drawer_menu_common">Ընդհանուր փաստաթղթեր</string>
@@ -282,7 +254,6 @@
     <string name="setting_wifi">Վերբեռնեք ֆայլերը միայն օգտագործելով Wi-Fi</string>
     <string name="setting_title_wifi">Wi-Fi</string>
     <string name="setting_cache_cleared">Քեշը մաքրվեց</string>
-
     <!-- Main toolbar menu -->
     <string name="toolbar_menu_search_result">Որոնման արդյունք</string>
     <string name="toolbar_menu_search_hint">Որոնում…</string>
@@ -309,7 +280,6 @@
     <string name="toolbar_menu_main_download">Ներբեռնել</string>
     <string name="toolbar_menu_main_open">Բացել</string>
     <string name="toolbar_menu_main_filter">Զտել</string>
-
     <!-- List context menu -->
     <string name="list_context_folder_name">Թղթապանակի անվանում</string>
     <string name="list_context_folder_title">Թղթապանակի վերնագիր</string>
@@ -332,7 +302,6 @@
     <string name="list_context_leave_room">Դուրս գալ սենյակից</string>
     <string name="list_context_copy_general_link">Պատճենել ընդհանուր հղումը</string>
     <string name="list_context_edit_room">Խմբագրել սենյակը</string>
-
     <!-- List action menu -->
     <string name="list_action_sheet">Աղյուսակ</string>
     <string name="list_action_presentation">Ներկայացում</string>
@@ -355,7 +324,6 @@
     <string name="main_pager_docs_favorites">Ընտրվածներ</string>
     <string name="main_pager_docs_virtual_room">Իմ սենյակները</string>
     <string name="main_pager_docs_archive_room">Իմ արխիվը</string>
-
     <!-- Placeholder -->
     <string name="placeholder_connection">Միացման սխալ</string>
     <string name="placeholder_empty">Դատարկ թղթապանակ</string>
@@ -372,7 +340,6 @@
     <string name="placeholder_loading_users">Օգտատերերը բեռնվում են…</string>
     <string name="placeholder_loading_groups">Խմբերը բեռնվում են…</string>
     <string name="placeholder_other_accounts">Այլ հաշիվներ այստեղ դեռ չկան</string>
-
     <!-- Time marks-->
     <string name="list_headers_folder">Թղթապանակներ</string>
     <string name="list_headers_files">Ֆայլեր</string>
@@ -383,21 +350,18 @@
     <string name="list_headers_month">Այս ամիս</string>
     <string name="list_headers_year">Այս տարի</string>
     <string name="list_headers_more_year">Ավելի քան մեկ տարի</string>
-
     <!-- ======================================================================================= -->
     <!-- Share -->
     <string name="share_title_main">Կիսվել կարգավորումներով</string>
     <string name="share_title_add">Ավելացնել մարդկանց</string>
     <string name="share_invite_user">Հրավիրել օգտատերերի</string>
     <string name="share_title_search">Որոնել մարդկանց</string>
-
     <string name="share_goal_user">Օգտատերեր</string>
     <string name="share_goal_group">Խմբեր</string>
     <string name="share_main_external_access">Արտաքին մուտքը հղումով</string>
     <string name="share_main_external_access_info">Մուտք տրամադրեք բոլորին, ովքեր ունեն հղումը</string>
     <string name="share_main_external_copy_button">ՊԱՏՃԱՆԵԼ ՀՂՈՒՄԸ</string>
     <string name="list_context_get_external_link">Ստանալ հղում արտաքին մուտքի համար</string>
-
     <string name="share_popup_access_full">Ամբողջական մուտք</string>
     <string name="share_popup_access_review">Վերանայում</string>
     <string name="share_popup_access_read_only">Միայն կարդալ</string>
@@ -406,28 +370,22 @@
     <string name="share_popup_access_fill_forms">Լրացնել ձևերը</string>
     <string name="share_popup_access_comment">Մեկնաբանություն</string>
     <string name="share_popup_access_custom_filter">Հատուկ զտիչ</string>
-
     <string name="share_snackbar_remove_user">Օգտատերը հեռացված է</string>
-
     <!-- External link -->
     <string name="share_access_success">Արտաքին մուտքը հաջողվեց</string>
     <string name="share_access_denied">Արտաքին մուտքն արգելված է</string>
     <string name="share_clipboard_external_copied">Գաղտնի հղումը պատճենվեց սեղմատախտակին</string>
     <string name="share_clipboard_internal_copied">Հղում պորտալի օգտատերերի համար, որոնք պատճենվել են սեղմատախտակին</string>
     <string name="share_clipboard_external_link_label">Արտաքին հղում</string>
-
     <!-- Tabs -->
     <string name="share_tab_users">ՕԳՏԱՏԵՐԵՐ</string>
     <string name="share_tab_groups">ԽՄԲԵՐ</string>
-
     <!-- List headers -->
     <string name="share_add_common_header_users">Օգտատերեր</string>
     <string name="share_add_common_header_groups">Խմբեր</string>
-
     <!-- Panel -->
     <string name="share_panel_message_notification">Մուտքագրեք հաղորդագրություն ծանուցման համար</string>
     <string name="share_panel_button_add">ԱՎԵԼԱՑՆԵԼ</string>
-
     <!-- ======================================================================================= -->
     <!-- Storage -->
     <string name="storage_select_title">Ընտրել ծառայություն</string>
@@ -443,27 +401,22 @@
     <string name="kdrive_info_title">Այս ծառայությունից օգտվելու համար դուք պետք է ունենաք փլեյերի վճարովի տարբերակ:</string>
     <string name="storage_email_connection">Էլ․փոստի միացում</string>
     <string name="storage_select_web_dav">Այլ WebDAV պահեստավորում</string>
-
     <string name="storage_connect_title">Թղթապանակի կարգավորումներ</string>
     <string name="storage_connect_folder_name">Թղթապանակի անվանում</string>
     <string name="storage_connect_save_button">ՊԱՀՊԱՆԵԼ</string>
     <string name="storage_connect_empty_title">Մուտքագրման պահեստի անվանում</string>
-
     <string name="storage_web_title">Միացնել ծառայությունը </string>
     <string name="storage_connect_button">ՄԻԱՑՆԵԼ</string>
-
     <string name="storage_web_dav_settings_login">Մուտք գործել</string>
     <string name="storage_web_dav_settings_password">Գաղտնաբառ</string>
     <string name="storage_web_dav_settings_title">Ծառայության համար մուտքագրված անվանում</string>
     <string name="storage_web_dav_settings_hint" tools:ignore="MissingTranslation">https://cloud.yourdomain.com</string>
     <string name="storage_web_dav_settings_server">Սերվեր</string>
     <string name="storage_web_dav_settings_required">Պահանջվում է</string>
-
     <string name="storage_onedrive_error_opened">Ֆայլը պորտալում բացված է </string>
     <string name="storage_onedrive_error_exist">Նույն անունով ֆայլ արդեն գոյություն ունի այս թղթապանակում</string>
     <string name="storage_google_drive_copy_folder_error">Թղթապանակները չեն կարող պատճենվել</string>
     <string name="storage_dropbox_email_not_verified_error">Էլ․փոստը հաստատված չէ</string>
-
     <!-- ======================================================================================= -->
     <!-- Operations -->
     <string name="operation_title">Ընտրել թղթապանակ</string>
@@ -483,17 +436,14 @@
     <string name="operation_share_send_link">ՈՒՂԱՐԿԵԼ</string>
     <string name="operation_add_to_favorites">Ավելացվեց ընտրյալների մեջ</string>
     <string name="operation_remove_from_favorites">Հեռացված է ընտրյալներից</string>
-
     <plurals name="operation_moved_to_trash">
         <item quantity="one">Տարրը տեղափոխվեց աղբարկղ</item>
         <item quantity="other">Տարրերը տեղափոխվեցին աղբարկղ</item>
     </plurals>
-
     <plurals name="operation_delete_irretrievably">
         <item quantity="one">Տարրն անդառնալիորեն ջնջված է</item>
         <item quantity="other">Տարրերն անդառնալիորեն ջնջված են</item>
     </plurals>
-
     <!-- ======================================================================================= -->
     <!-- Trash -->
     <string name="trash_dialog_empty_title">Դատարկել աղբը</string>
@@ -501,7 +451,6 @@
     <string name="trash_snackbar_move_button">ՎԵՐԱԿԱՆԳՆԵԼ</string>
     <string name="trash_popup_move">Վերականգնել՝</string>
     <string name="trash_popup_delete">Ջնջել ընդմիշտ</string>
-
     <!-- ======================================================================================= -->
     <!-- Managers load -->
     <string name="download_manager_title">Euro-Office ներբեռնումներ</string>
@@ -520,7 +469,6 @@
     <string name="download_manager_select_files">Ընտրել ֆայլեր</string>
     <string name="download_manager_exceed_size_100">Գերազանցում է ֆայլի առավելագույն չափը (100MB)</string>
     <string name="download_manager_exceed_size_25">Գերազանցում է ֆայլի առավելագույն չափը (25MB)</string>
-
     <string name="upload_manager_file_picker_title">Ընտրել ֆայլ՝ վերբեռնելու համար</string>
     <string name="upload_manager_progress_title">Վերբեռնումն ընթացքի մեջ է</string>
     <string name="upload_manager_error">Վերբեռնման սխալ</string>
@@ -534,7 +482,6 @@
     <string name="upload_manager_notification_cancel_upload">Չեղարկել վերբեռնումը</string>
     <string name="upload_manager_waiting_title">Սպասում է վերբեռնմանը</string>
     <string name="upload_error_wifi">Դուք կարող եք վերբեռնել միայն այն դեպքում, երբ Wi-Fi-ը միացված է</string>
-
     <!-- ======================================================================================= -->
     <!-- Socials -->
     <string name="socials_twitter_failed_auth">Չհաջողվեց մուտք գործել Twitter-ով</string>
@@ -542,19 +489,16 @@
     <string name="socials_facebook_failed_auth">Չհաջողվեց մուտք գործել Facebook-ով</string>
     <string name="socials_google_failed_auth">Չհաջողվեց մուտք գործել Google-ով</string>
     <string name="socials_google_cancel_auth">Չեղարկել մուտքը Google-ի միջոցով</string>
-
     <!-- ======================================================================================= -->
     <!-- On boarding -->
     <string name="on_boarding_skip_button">ԲԱՑ ԹՈՂՆԵԼ</string>
     <string name="on_boarding_back_button">ՀԵՏ</string>
     <string name="on_boarding_next_button">ՀԱՋՈՐԴ</string>
-
     <!-- ======================================================================================= -->
     <!-- Media -->
     <string name="media_image_share_chooser">Ընտրեք հավելված՝ համօգտագործելու համար</string>
     <string name="media_image_list_info">Մեդիա ֆայլեր՝ %1$s</string>
     <string name="media_video_error">Նվագարկչի անհայտ սխալ՝ %1$s</string>
-
     <string name="auth_header_screen_1">Ստեղծել երկգործոն նույնականացում</string>
     <string name="auth_info_screen_1">Տեղադրեք վավերացնող հավելված՝ մուտքի կոդեր ստեղծելու համար (օրինակ՝ Google Authenticator, Authy), որպեսզի շարունակեք աշխատել ձեր պորտալի հետ։</string>
     <string name="auth_header_screen_2">Գործարկեք նույնականացնող հավելվածը</string>
@@ -568,7 +512,6 @@
     <string name="auth_confirm_button">Հաստատեր</string>
     <string name="auth_clipboard_key_copied">Բանալին պատճենվել է սեղմատախտակին</string>
     <string name="auth_edit_hint">Կոդ</string>
-
     <string name="rename_file_exist">Նույն անունով ֆայլ գոյություն ունի:</string>
     <string name="device_path_file_error">Այս ֆայլը գոյություն չունի:</string>
     <string name="device_trash_files_restore">Վերականգնել</string>
@@ -581,10 +524,8 @@
     <string name="this_device">Այս սարքը</string>
     <string name="dialog_clear_cache">Մաքրե՞լ քեշը:\nԱյս գործողությունը ձեր սարքում տարածք կազատի՝ ջնջելով ժամանակավոր ֆայլերը: Ձեր անցանց ֆայլերը և անձնական տվյալները չեն հեռացվի:
     </string>
-
     <string name="error_unsupported_path">Չաջակցվող ուղի</string>
     <string name="error_unsupported_format">Չաջակցվող ձևաչափ</string>
-
     <string name="cloud_account_description">Համագործակցեք անվտանգ միջավայրում և միացրեք երրորդ կողմի պահեստները</string>
     <string name="cloud_account_start_button">Սկսել</string>
     <string name="cloud_account_other_storages_button">Այլ պահեստներ</string>
@@ -605,7 +546,6 @@
     <string name="profile_type_visitor">Հյուր</string>
     <string name="profile_type_user">Օգտատեր</string>
     <string name="profile_thirdparty_title">Միացված ծառայություններ</string>
-
     <string name="app_settings_analytic_title">Օգնել բարելավել պրոդուկտը</string>
     <string name="app_settings_analytic">Կիսվեք հավելվածի վերլուծությամբ</string>
     <string name="app_manage_files_title">Ֆայլերի կառավարման հասանելիություն</string>
@@ -628,7 +568,6 @@
     <string name="app_settings_passcode_change_disable_error">Մուտքագրվել է սխալ ծածկագիր</string>
     <string name="app_settings_passcode_description"> - սա այն կոդը է, որը պահանջվել է հավելվածի սկզբում:\n\Ուշադրություն դարձրեք: Եթե ​​մոռանում եք ծածկագիրը, դուք պետք է հեռացնեք կամ տեղադրեք հավելվածը: Սարքի բոլոր փաստաթղթերը կկորչեն: </string>
     <string name="app_settings_passcode_fingerprint_title">Փաստաթղթերի հասանելիություն</string>
-
     <string name="app_internal_error">Ներքին սխալ</string>
     <string name="app_fragment_crash_error">Փակեք այս հավելվածը և փորձեք կրկին</string>
     <string name="item_owner_self">Ես</string>
@@ -644,7 +583,6 @@
     <string name="app_settings_follow_the_system">Նույնը, ինչ համակարգը</string>
     <string name="app_settings_light_theme">Բաց ոճ</string>
     <string name="app_settings_dark_theme">Մուգ ոճ</string>
-
     <string name="filter_toolbar_title">Ֆիլտրեր</string>
     <string name="filter_toolbar_users_title">Ընտրել օգտատեր</string>
     <string name="filter_toolbar_groups_title">Ընտրել խումբ</string>
@@ -661,22 +599,18 @@
     <string name="filter_exclude_subfolders">Բացառել ենթաթղթապանակները</string>
     <string name="filter_show_results">Ցույց տալ %1$s արդյունքները</string>
     <string name="filter_button_reset">ՎԵՐԱԿԱՆԳՆԵԼ</string>
-
     <string name="context_room_move_to_archive">Տեղափոխել արխիվ</string>
     <string name="context_room_archive_message">Սենյակը տեղափոխվեց արխիվ</string>
     <string name="context_rooms_archive_message">Սենյակները տեղափոխվեցին արխիվ</string>
-
     <plurals name="context_rooms_unarchive_message">
         <item quantity="one">Սենյակը հաջողությամբ վերականգնվեց</item>
         <item quantity="other">Սենյակները հաջողությամբ վերականգնվեցին</item>
     </plurals>
-
     <string name="list_context_pin_to_top">Ամրացնել վերևում</string>
     <string name="list_rooms_title">Սենյակներ</string>
     <string name="list_context_unpin">Ապամրացնել</string>
     <string name="list_context_info">Ինֆո․</string>
     <string name="list_context_add_users">Ավելացնել օգտատերերի</string>
-
     <string name="rooms_add_collaboration">Համագործակցության սենյակ</string>
     <string name="rooms_add_collaboration_des">Համագործակցեք մեկ կամ մի քանի փաստաթղթերի վրա ձեր թիմի հետ</string>
     <string name="rooms_add_public_room">Հանրային սենյակ</string>
@@ -697,20 +631,16 @@
     <string name="room_set_owner_title">Փոխել Սենյակի սեփականատիրոջը</string>
     <string name="room_search_not_found">Ոչ մի օգտատեր չի գտնվել</string>
     <string name="room_search_not_found_desc">Այստեղ կհայտնվի նախկինում DocSpace կամ առանձին սենյակներ հրավիրված օգտատերերի ցանկը:</string>
-
     <plurals name="rooms_restore_title">
         <item quantity="one">Վերականգնե՞լ սենյակը:</item>
         <item quantity="other">Վերականգնե՞լ սենյակները:</item>
     </plurals>
-
     <plurals name="rooms_restore_desc">
         <item quantity="one">Սենյակի բոլոր ընդհանուր հղումները կակտիվանան, և դրա բովանդակությունը հասանելի կլինի բոլորին, ովքեր ունեն հղումը: Ցանկանու՞մ եք վերականգնել սենյակը:</item>
         <item quantity="other">Սենյակների բոլոր ընդհանուր հղումները կակտիվանան, և դրա բովանդակությունը հասանելի կլինի բոլորին, ովքեր ունեն հղումը: Ցանկանու՞մ եք վերականգնել սենյակները:</item>
     </plurals>
-
     <string name="rooms_move_to_public_title">Տեղափոխել հանրային սենյակ</string>
     <string name="rooms_move_to_public_title_desc">Այս սենյակը և դրա ողջ բովանդակությունը հասանելի են բոլորին, ովքեր ունեն հղումը: Ցանկանու՞մ եք շարունակել։</string>
-
     <string name="rooms_info_general_link">Ընդհանուր հղում</string>
     <string name="rooms_info_additional_link">Հավելյալ հղում</string>
     <string name="rooms_info_additional_links">"Հավելյալ հղումներ (%1$d/%2$d)"</string>
@@ -743,7 +673,6 @@
     <string name="rooms_info_save_link_question">Իսկապե՞ս ուզում եք պահել և դուրս գալ:</string>
     <string name="rooms_info_save_button">Պահպանել</string>
     <string name="rooms_info_dont_save_button">Մի պահպանեք</string>
-
     <string name="rooms_filter_type_filling_forms">Ձևի լրացում</string>
     <string name="rooms_filter_type_collaboration">Համագործակցություն</string>
     <string name="rooms_filter_type_review">Վերանայում</string>
@@ -752,7 +681,6 @@
     <string name="rooms_filter_type_custom">Հատուկ</string>
     <string name="rooms_filter_author_other_users">Այլ օգտվողներ…</string>
     <string name="rooms_filter_third_party_title">Երրորդ կողմի ռեսուրս</string>
-
     <string name="dialog_create_room">Ստեղծել սենյակ</string>
     <string name="dialog_create_room_value">Նոր սենյակ</string>
     <string name="invite_by_email">Հրավիրել օգտվողներին էլ․փոստով</string>
@@ -782,15 +710,12 @@
     </string>
     <string name="settings_language_confirmation_accept">Լավ</string>
     <string name="settings_language_continue_using_app_language">Շարունակել օգտագործել %1$s-ը</string>
-
-
     <!-- For example  -->
     <string name="conversion_dialog_title">Փոխակերպել և բացել փաստաթուղթը</string>
     <string name="conversion_dialog_message">Ձեր բացած փաստաթուղթը OOXML (Office Open XML) ֆայլ չէ: Փոխակերպեք այն OOXML ձևաչափի՝ ավելի արագ դիտելու և խմբագրելու համար:</string>
     <string name="conversion_dialog_open_in_view_mode">Բացել դիտման ռեժիմում</string>
     <string name="conversion_dialog_convert_to">Փոխարկել %1s</string>
     <string name="conversion_dialog_converting_to">Փոխակերպվում է %1s-ի</string>
-
     <string name="errors_sign_in_ldap_checkbox">Մուտք գործեl որպես LDAP Օգտատեր</string>
     <string name="placeholder_no_users_found">Ոչ մի օգտատեր չի գտնվել</string>
     <string name="placeholder_no_users_found_desc">Ոչ մի օգտատեր չի համապատասխանում ձեր որոնմանը: Խնդրում ենք կարգավորել ձեր որոնման պարամետրերը կամ մաքրել որոնման դաշտը՝ օգտատերերի ամբողջական ցանկը դիտելու համար</string>
@@ -821,7 +746,7 @@
     <string name="rooms_share_lifetime_days_7">7 օր</string>
     <string name="rooms_share_lifetime_unlimited">Անսահմանափակ</string>
     <string name="rooms_share_lifetime_custom">Հարմարեցված</string>
-    <string name="rooms_share_shared_to_docsspace_users">Միայն DosSpace օգտատերերը</string>
+    <string name="rooms_share_shared_to_docsspace_users">Միայն DocSpace օգտատերերը</string>
     <string name="rooms_share_shared_to_anyone">Ցանկացած ոք, ով ունի հղումը</string>
     <string name="rooms_share_expires_after">Սպառվում է %s-ից հետո</string>
     <string name="rooms_share_valid_unlimited">Հղումը անսահմանափակ է</string>
@@ -948,7 +873,7 @@
     <string name="rooms_vdr_watermark_image_rotate">Պտտել</string>
     <string name="rooms_vdr_watermark_image_desc">Այս պատկերի նախադիտումը մոտավորապես ցույց է տալիս, թե ինչպես է ջրի մակարդակի նշագիծը կցուցադրվի ձեր ֆայլերում:</string>
     <string name="rooms_vdr_lifetime_info">Այս սենյակում ֆայլի ժամկետը սահմանվել է %1$d %2$s</string>
-    <string name="trash_toolbar_info">Աղբարկղում գտնվող տարրերն ավտոմատ կերպով ջնջվում են 30 օր հետո</string>
+    <string name="trash_toolbar_info">Աղբարկղում գտնվող տարրերն ավտոմատ կերպով ջնջվում են 30 օր հետո</string>
     <string name="rooms_expire_context_info">Ֆայլը կջնջվի %s-ում</string>
     <string name="rooms_index_subtitle">Ինդեքս %s</string>
     <string name="rooms_index_edit">Խմբագրել ինդեքսը</string>
@@ -975,7 +900,6 @@
     <string name="whats_new_3_desc">Գտեք տեքստն ավելի արագ փաստաթղթերում, աղյուսակներում և ներկայացումներում՝ նորացված խմբագրի ներսում որոնման միջոցով։</string>
     <string name="whats_new_4">Թարմացված ինտերֆեյս</string>
     <string name="whats_new_4_desc">Վայելեք թարմացված խմբագրի պատկերակները և մշակված համատեքստային մենյուն՝ ավելի պարզ տեսքի և հիմնական գործողություններին արագ հասանելիության ունենալու համար։</string>
-
     <!-- Newly added translations (v9.0.0 - 2025-06-09) -->
     <string name="cloud_create_account">Ստեղծել անվճար հաշիվ</string>
     <string name="context_menu_desc">Ավելին</string>
@@ -1095,7 +1019,6 @@
     <string name="version_restore_loading">Տարբերակը վերականգնվում է</string>
     <string name="version_restore_subtitle">Ընթացիկ ֆայլը կպահվի տարբերակների պատմության մեջ։</string>
     <string name="version_restore_title">Վերականգնե՞լ այս տարբերակը։</string>
-
     <!-- Newly added translations (v9.0.2 - 2025-06-25) -->
     <plurals name="dialogs_question_message_template">
         <item quantity="one">Իսկապե՞ս ցանկանում եք ջնջել «%s» սենյակի ձևանմուշը։ Ձևանմուշը չի կարող վերականգնվել։</item>
@@ -1105,7 +1028,6 @@
         <item quantity="one">Ջնջել ձևանմուշը</item>
         <item quantity="other">Ջնջել ձևանմուշները</item>
     </plurals>
-
     <!-- Newly added translations (v9.1.0 - 2025-10-24) -->
     <string name="dev_mode_system_logs">Համակարգի մուտքեր</string>
     <string name="dev_mode_network_requests">Ցանցային հարցումներ</string>
@@ -1116,7 +1038,6 @@
     <string name="start_filling_ready_for_filling">Ձևը պատրաստ է լրացնելու սենյակում</string>
     <string name="start_filling_ready_for_filling_desc">Առաջին դերի օգտատիրոջն արդեն ուղարկվել է ծանուցում, որը հորդորում է լրացնել ձևը։ Կարող եք անցնել սենյակ կամ կիսվել լրացման հղումով մասնակիցների հետ։</string>
     <string name="list_context_reset_filling">Վերականգնել և սկսել լրացնելը</string>
-
     <!-- Newly added translations (v9.2.0 - 2025-11-25) -->
     <string name="upload_manager_duplicate_title">Պահանջվող գործողություն</string>
     <string name="upload_manager_duplicate_text">Նպատակակետն արդեն պարունակում է «%s» անունով ֆայլ։ Խնդրում ենք ընտրել գործողությունը՝</string>
@@ -1141,7 +1062,6 @@
     <string name="rooms_info_fill_form_desc">Այս սենյակը հասանելի է հղում ունեցող յուրաքանչյուրի համար: Արտաքին օգտատերերը կունենան ձևաթղթերի լրացման թույլտվություն բոլոր ֆայլերի համար:</string>
     <string name="share_popup_access_editing">Խմբագրում</string>
     <string name="share_popup_access_remove">Հեռացնել</string>
-
     <!-- Newly added translations (v9.3.0 - 2026-02-24) -->
     <string name="placeholder_empty_folder">Այստեղ դեռևս ֆայլեր չկան</string>
     <string name="placeholder_empty_folder_common">Այստեղ դեռևս փաստաթղթեր չկան</string>
