@@ -28,7 +28,7 @@
     <string name="chooser_activity_not_found">Nie znaleziono aplikacji dla danej akcji…</string>
     <string name="chooser_web_browser">Wybierz przeglądarkę…</string>
     <string name="countries_codes_title">Wybierz kraj</string>
-    <string name="device_path_file_error">Dany plik nie istnieje</string>
+    <string name="device_path_file_error">Dany plik nie istnieje.</string>
     <string name="device_trash_files_restore">Przywróć</string>
     <string name="dialog_clear_cache">Wyczyścić pamięć podręczną?\nTa operacja zwolni miejsce na urządzeniu poprzez usunięcie plików tymczasowych. Twoje pliki dostępne w trybie offline oraz dane osobowe nie zostaną usunięte.</string>
     <string name="dialog_move_copy_copy">Utwórz kopię pliku</string>
@@ -229,7 +229,7 @@
     <string name="operation_empty_lists_data">Wybierz elementy do operacji</string>
     <string name="operation_error_move_to_same">Nie można przenieść do tego samego folderu</string>
     <string name="operation_error_move_to_same_subfolder">Nie można przenieść do tego samego podfolderu</string>
-    <string name="operation_move_file_existing">Plik %1$s istnieje już w katalogu docelowym</string>
+    <string name="operation_move_file_existing">Plik %1$s istnieje już w katalogu docelowym.</string>
     <string name="operation_panel_cancel_button">Anuluj</string>
     <string name="operation_panel_copy_button">Kopiuj tutaj</string>
     <string name="operation_panel_move_button">Przenieś tutaj</string>
@@ -249,7 +249,7 @@
     <string name="placeholder_search">Nic nie znaleziono</string>
     <string name="placeholder_share">Nie udostępniono</string>
     <string name="placeholder_try_again">Spróbuj ponownie</string>
-    <string name="rename_file_exist">Plik o tej samej nazwie już istnieje</string>
+    <string name="rename_file_exist">Plik o tej samej nazwie już istnieje.</string>
     <string name="setting_cache_cleared">Wyczyszczono pamięć podręczną</string>
     <string name="setting_title_wifi">Wi-Fi</string>
     <string name="setting_wifi">Wysyłaj pliki tylko poprzez Wi-Fi</string>
@@ -779,9 +779,9 @@ Aplikacja korzysta teraz z języka angielskiego, ponieważ zmieniono język syst
     <string name="file_lifetime_action_move_to_trash">Przenieś do kosza</string>
     <string name="file_lifetime_time_period">Okres</string>
     <string name="file_lifetime_period_days">Dn.</string>
-    <string name="file_lifetime_period_months">Mies.</string>
-    <string name="file_lifetime_period_years">L.</string>
-    <string name="rooms_vdr_file_restrict_desc">Włącz dane ustawienie, aby uniemożliwić użytkownikom o roli „Przeglądający” pobieranie, drukowanie i kopiowanie zawartości.</string>
+    <string name="file_lifetime_period_months">Miesiące</string>
+    <string name="file_lifetime_period_years">Lata</string>
+    <string name="rooms_vdr_file_restrict_desc">Włącz dane ustawienie, aby uniemożliwić użytkownikom o roli „Przeglądający” pobieranie, drukowanie i kopiowanie zawartości</string>
     <string name="rooms_vdr_watermark_title">Dodaj znaki wodne do dokumentów</string>
     <string name="rooms_vdr_watermark_desc">Zabezpiecz wszystkie dokumenty w tym pokoju znakami wodnymi. Jeśli dokument już go zawiera, nie zostanie on zastąpiony.</string>
     <string name="rooms_vdr_indexing_title">Automatyczne indeksowanie</string>
@@ -945,13 +945,13 @@ Aplikacja korzysta teraz z języka angielskiego, ponieważ zmieniono język syst
     <string name="version_restore_subtitle">Bieżący plik zostanie zapisany w historii wersji.</string>
     <string name="version_restore_title">Przywrócić tę wersję?</string>
     <string name="whats_new_1">Ulepszona integracja z DocSpace v3.0</string>
-    <string name="whats_new_1_desc">Współpracuj nad dokumentami dzięki najnowszym aktualizacjom i ulepszeniom Euro-Office DocSpace v3.0.</string>
+    <string name="whats_new_1_desc">Oznaczaj członków zespołu w komentarzach, aby ich powiadomić i usprawnić współpracę</string>
     <string name="whats_new_2">Interfejs z zakładkami dla tabletów i komputerów stacjonarnych</string>
-    <string name="whats_new_2_desc">Uprość nawigację i edycję za pomocą paska narzędzi z zakładkami na tabletach i urządzeniach stacjonarnych.</string>
+    <string name="whats_new_2_desc">Uprość nawigację i edycję za pomocą paska narzędzi z zakładkami na tabletach i urządzeniach stacjonarnych</string>
     <string name="whats_new_3">Nowe typy wykresów</string>
-    <string name="whats_new_3_desc">Dodaj nowe typy wykresów, aby wizualizować dane na potrzeby szczegółowych prezentacji i analiz.</string>
+    <string name="whats_new_3_desc">Dodaj nowe typy wykresów, aby wizualizować dane na potrzeby szczegółowych prezentacji i analiz</string>
     <string name="whats_new_4">Zaktualizowany interfejs</string>
-    <string name="whats_new_4_desc">Otwieranie i wyświetlanie dokumentów w formatach Apple Pages i Hangul Word.</string>
+    <string name="whats_new_4_desc">Ciesz się odświeżonymi ikonami w edytorze oraz przeprojektowanym menu kontekstowym, które zapewniają bardziej przejrzysty wygląd i szybszy dostęp do najważniejszych działań</string>
     <!-- Newly added translations (v9.0.2 - 2025-06-25) -->
     <plurals name="dialogs_question_message_template">
         <item quantity="one">Czy na pewno chcesz usunąć szablon pokoju «%s»? Szablon nie może zostać przywrócony.</item>
@@ -992,7 +992,7 @@ Aplikacja korzysta teraz z języka angielskiego, ponieważ zmieniono język syst
     <string name="share_link_file_restrict_warning_ok">OK</string>
     <string name="rooms_user_type_members">Członkowie</string>
     <string name="share_goal_everyone">Wszyscy</string>
-    <string name="placeholder_no_shared_items">Nie ma tu jeszcze żadnych udostępnionych plików.</string>
+    <string name="placeholder_no_shared_items">Nie ma tu jeszcze żadnych udostępnionych plików</string>
     <string name="placeholder_no_shared_items_desc">Tutaj znajdziesz pliki i katalogi udostępnione Ci przez innych członków DocSpace. Twoje własne pliki i zawartość pokoju nie są tu wyświetlane.</string>
     <string name="rooms_share_shared_folder_desc">Zapewnij dostęp do katalogu i skonfiguruj poziomy uprawnień.</string>
     <string name="rooms_info_folder_desc">Dany katalog jest dostępny za pośrednictwem linku udostępnionego z katalogu nadrzędnego, ale możesz utworzyć niestandardowy link zewnętrzny z określonymi uprawnieniami.</string>
@@ -1018,7 +1018,7 @@ Aplikacja korzysta teraz z języka angielskiego, ponieważ zmieniono język syst
     <string name="placeholder_empty_trash">Nie ma tu jeszcze żadnych pozycji</string>
     <string name="placeholder_empty_trash_desc">Usunięte pliki i katalogi są przenoszone do Kosza, skąd można je przywrócić lub trwale usunąć. Pozycje są usuwane automatycznie po 30 dniach i nie mogą zostać przywrócone po usunięciu z Kosza.</string>
     <string name="placeholder_no_rooms_desc">Utwórz swój pierwszy pokój, aby rozpocząć.</string>
-    <string name="placeholder_no_rooms_visitor">Nie ma tu jeszcze żadnych pokoi.</string>
+    <string name="placeholder_no_rooms_visitor">Nie ma tu jeszcze żadnych pokoi</string>
     <string name="placeholder_no_rooms_visitor_desc">Pokoje współdzielone pojawią się tutaj.</string>
     <string name="placeholder_empty_archive_desc">Archiwizuj nieużywane pokoje i przywracaj je lub trwale usuwaj z DocSpace w dowolnej chwili. Zarchiwizowane pokoje pojawią się tutaj.</string>
     <string name="placeholder_empty_archive_visitor_desc">Zarchiwizowane pokoje pojawią się tutaj.</string>
