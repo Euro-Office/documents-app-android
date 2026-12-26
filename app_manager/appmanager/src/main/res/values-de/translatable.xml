@@ -665,7 +665,7 @@
     <string name="rooms_share_lifetime_days_7">7 Tage</string>
     <string name="rooms_share_lifetime_unlimited">Unbegrenzt</string>
     <string name="rooms_share_lifetime_custom">Benutzerdefiniert</string>
-    <string name="rooms_share_shared_to_docsspace_users">Nur DoсSpace-Benutzer</string>
+    <string name="rooms_share_shared_to_docsspace_users">Nur DocSpace-Benutzer</string>
     <string name="rooms_share_shared_to_anyone">Jeder mit dem Link</string>
     <string name="rooms_share_expires_after">Läuft ab nach %s</string>
     <string name="rooms_share_valid_unlimited">Der Link ist unbegrenzt gültig</string>
@@ -797,7 +797,7 @@ Wir empfehlen Ihnen, auf die kostenlose Euro-Office DocSpace Cloud umzusteigen.<
     <string name="rooms_vdr_watermark_image_rotate">Drehen</string>
     <string name="rooms_vdr_watermark_image_desc">Diese Bildvorschau zeigt grob, wie das Wasserzeichen in Ihren Dateien angezeigt wird.</string>
     <string name="rooms_vdr_lifetime_info">Die Dateilebensdauer ist in diesem Raum auf %1$d %2$s festgelegt</string>
-    <string name="trash_toolbar_info">Elemente im Papierkorb werden nach 30 Tagen automatisch gelöscht</string>
+    <string name="trash_toolbar_info">Elemente im Papierkorb werden nach 30 Tagen automatisch gelöscht</string>
     <string name="rooms_expire_context_info">Die Datei wird am %s gelöscht</string>
     <string name="rooms_index_subtitle">Index %s</string>
     <string name="rooms_index_edit">Index bearbeiten</string>
