@@ -1024,10 +1024,10 @@ Wir empfehlen Ihnen, auf die kostenlose Euro-Office DocSpace Cloud umzusteigen.<
     <string name="room_placeholder_creator_subtitle">Erstellen oder laden Sie neue Dateien hoch, um loszulegen.</string>
     <string name="room_placeholder_collab_room_creator_title">Willkommen im Raum für Zusammenarbeit</string>
     <string name="room_placeholder_custom_room_creator_title">Willkommen im benutzerdefinierten Raum</string>
-    <string name="cloud_nextcloud_description">Dokumente in Ihrer Nextcloud öffnen, bearbeiten und gemeinsam bearbeiten</string>
+    <string name="cloud_nextcloud_description">Dokumente in Nextcloud öffnen, bearbeiten und gemeinsam bearbeiten</string>
     <string name="cloud_connect_nextcloud">Nextcloud verbinden</string>
     <string name="dialogs_question_delete_dictionary">Das Wörterbuch für %1$s entfernen?</string>
-    <string name="dialogs_question_delete_dictionary_message">Es wird erneut heruntergeladen, wenn Sie ein Dokument in dieser Sprache bearbeiten.</string>
+    <string name="dialogs_question_delete_dictionary_message">Es wird beim Bearbeiten eines Dokuments in dieser Sprache erneut heruntergeladen.</string>
     <string name="settings_dictionaries">Rechtschreibwörterbücher</string>
     <string name="settings_dictionaries_remove">Wörterbuch entfernen</string>
     <string name="placeholder_no_dictionaries">Keine heruntergeladenen Wörterbücher</string>
