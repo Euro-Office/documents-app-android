@@ -667,7 +667,7 @@
     <string name="rooms_info_link_expired_full">De link is verlopen en is uitgeschakeld</string>
     <string name="rooms_info_link_name">Link naam</string>
     <string name="rooms_info_password_access">Toegang met wachtwoord</string>
-    <string name="rooms_info_password_allowed_symbols">Toegestane tekens: a–z, A–Z, 0–9, !"#%&amp;'()*+,-./:;\u003C=>?@[]^_`{|}</string>
+    <string name="rooms_info_password_allowed_symbols">Toegestane tekens: a–z, A–Z, 0–9, !"#%&amp;'()*+,-./:;\u003C=&gt;?@[]^_`{|}</string>
     <string name="rooms_info_password_minimum_length">Minimale lengte: 8 tekens</string>
     <string name="rooms_info_file_rectrict">Beperk het kopiëren, downloaden en afdrukken van bestandsinhoud</string>
     <string name="rooms_info_file_rectrict_desc">Schakel deze instelling in om het downloaden van bestanden en mappen uit deze ruimte die via een link zijn gedeeld, uit te schakelen</string>
@@ -686,7 +686,7 @@
     <string name="rooms_share_lifetime_days_7">7 dagen</string>
     <string name="rooms_share_lifetime_unlimited">Ongelimiteerd</string>
     <string name="rooms_share_lifetime_custom">Aangepast</string>
-    <string name="rooms_share_shared_to_docsspace_users">Alleen DoсSpace gebruikers</string>
+    <string name="rooms_share_shared_to_docsspace_users">Alleen DocSpace gebruikers</string>
     <string name="rooms_share_shared_to_anyone">Iedereen met de link</string>
     <string name="rooms_share_expires_after">Verloopt na %s</string>
     <string name="rooms_share_valid_unlimited">De link is onbeperkt geldig</string>
@@ -824,7 +824,7 @@
     <string name="rooms_vdr_watermark_image_rotate">Roteer</string>
     <string name="rooms_vdr_watermark_image_desc">Deze voorbeeldafbeelding geeft globaal weer hoe het watermerk in uw bestanden wordt weergegeven.</string>
     <string name="rooms_vdr_lifetime_info">De levensduur van het bestand is in deze kamer ingesteld op %1d %2s</string>
-    <string name="trash_toolbar_info">Items in de Prullenbak worden na 30 dagen automatisch verwijderd</string>
+    <string name="trash_toolbar_info">Items in de Prullenbak worden na 30 dagen automatisch verwijderd</string>
     <string name="rooms_expire_context_info">Het bestand wordt verwijderd op %s</string>
     <string name="rooms_index_subtitle">Index %s</string>
     <string name="rooms_index_edit">Bewerk index</string>
@@ -981,7 +981,6 @@
         Alle gedeelde links in ruimtes worden actief en de inhoud ervan is beschikbaar voor iedereen met de link. Wilt u ruimtes herstellen?
         </item>
     </plurals>
-
     <!-- Newly added translations (v9.1.0 - 2025-10-24) -->
     <string name="list_context_upload_to_cloud">Uploaden naar cloud</string>
     <string name="share_clipboard_external_custom_filter_copied">De link naar het bestand met het ingeschakelde Aangepaste filter is met succes naar het klembord gekopieerd.</string>
@@ -993,7 +992,6 @@
     <string name="start_filling_ready_for_filling">Het formulier is klaar om in te vullen in de kamer</string>
     <string name="start_filling_ready_for_filling_desc">Er is al een melding verzonden naar de gebruiker in de eerste rol, met het verzoek om het formulier in te vullen. U kunt naar de kamer navigeren of de link naar het vullen met de deelnemers delen.</string>
     <string name="list_context_reset_filling">Opnieuw instellen en beginnen met invullen</string>
-
     <!-- Newly added translations (v9.2.0 - 2025-11-26) -->
     <string name="upload_manager_duplicate_title">Actie vereist</string>
     <string name="upload_manager_duplicate_text">De bestemming bevat al een bestand met de naam «%s». Kies de gewenste actie:</string>
@@ -1018,7 +1016,6 @@
     <string name="rooms_info_fill_form_desc">Deze kamer is voor iedereen met de link beschikbaar. Externe gebruikers hebben rechten voor het invullen van formulieren voor alle bestanden.</string>
     <string name="share_popup_access_editing">Bewerken</string>
     <string name="share_popup_access_remove">Verwijder</string>
-
     <!-- Newly added translations (v9.3.0 - 2026-02-24) -->
     <string name="placeholder_empty_folder_common">Er zijn hier nog geen documenten</string>
     <string name="placeholder_empty_folder_desc_creator">Nieuwe bestanden aanmaken of uploaden</string>
@@ -1051,4 +1048,12 @@
     <string name="room_placeholder_creator_subtitle">Maak of upload nieuwe bestanden om te beginnen.</string>
     <string name="room_placeholder_collab_room_creator_title">Welkom in de Samenwerkingskamer</string>
     <string name="room_placeholder_custom_room_creator_title">Welkom in de Aangepaste kamer</string>
+    <string name="dialogs_question_delete_dictionary">Het woordenboek voor %1$s verwijderen?</string>
+    <string name="dialogs_question_delete_dictionary_message">Het wordt opnieuw gedownload wanneer u een document in deze taal bewerkt.</string>
+    <string name="settings_dictionaries">Spellingwoordenboeken</string>
+    <string name="settings_dictionaries_remove">Woordenboek verwijderen</string>
+    <string name="placeholder_no_dictionaries">Geen gedownloade woordenboeken</string>
+    <string name="placeholder_no_dictionaries_desc">Engels wordt met de app meegeleverd. De editors downloaden andere talen wanneer een document ze nodig heeft.</string>
+    <string name="cloud_nextcloud_description">Open, bewerk en bewerk samen de documenten in uw Nextcloud</string>
+    <string name="cloud_connect_nextcloud">Nextcloud verbinden</string>
 </resources>
