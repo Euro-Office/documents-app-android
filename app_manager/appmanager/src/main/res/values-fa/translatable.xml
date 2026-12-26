@@ -999,5 +999,5 @@
     <string name="rooms_info_password_allowed_symbols">نویسه‌های مجاز: a–z, A–Z, 0–9, !\"#%&amp;\'()*+,-./:;&lt;=&gt;?@[]^_`{|}</string>
     <string name="personal_portal_end_text">Euro-Office Personal در ۱ سپتامبر ۲۰۲۴ متوقف می‌شود.\nپیشنهاد می‌کنیم به Euro-Office DocSpace Cloud رایگان مهاجرت کنید.</string>
     <string name="rooms_index_exit_no_saving">بدون ذخیره خارج می‌شوید؟\nدر نمایه تغییراتی ایجاد کرده‌اید. اگر بدون ذخیره ادامه دهید، این تغییرات اعمال نمی‌شوند.</string>
-    <string name="trash_toolbar_info">موارد موجود در سطل زباله پس از 30 روز به‌طور خودکار حذف می‌شوند</string>
+    <string name="trash_toolbar_info">موارد موجود در سطل زباله پس از 30 روز به‌طور خودکار حذف می‌شوند</string>
 </resources>
