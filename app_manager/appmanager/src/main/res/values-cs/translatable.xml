@@ -745,7 +745,7 @@
     <string name="rooms_share_lifetime_days_7">7 dní</string>
     <string name="rooms_share_lifetime_unlimited">Neomezeně</string>
     <string name="rooms_share_lifetime_custom">Vlastní</string>
-    <string name="rooms_share_shared_to_docsspace_users">Pouze pro uživatele DoсSpace</string>
+    <string name="rooms_share_shared_to_docsspace_users">Pouze pro uživatele DocSpace</string>
     <string name="rooms_share_shared_to_anyone">Kdokoli s odkazem</string>
     <string name="rooms_share_expires_after">Platnost vyprší po %s</string>
     <string name="rooms_share_valid_unlimited">Odkaz je platný pro neomezený počet</string>
@@ -880,7 +880,7 @@
     <string name="rooms_vdr_watermark_image_rotate">Otáčení</string>
     <string name="rooms_vdr_watermark_image_desc">Tento náhled obrázku zhruba ukazuje, jak se vodoznak zobrazí ve vašich souborech.</string>
     <string name="rooms_vdr_lifetime_info">Životnost souboru je v této místnosti nastavena na %1$d %2$s</string>
-    <string name="trash_toolbar_info">Položky v koši se automaticky odstraní po 30 dnech</string>
+    <string name="trash_toolbar_info">Položky v koši se automaticky odstraní po 30 dnech</string>
     <string name="rooms_expire_context_info">Soubor bude odstraněn dne %s</string>
     <string name="rooms_index_subtitle">Index %s</string>
     <string name="rooms_index_edit">Upravit index</string>
@@ -1111,4 +1111,12 @@
     <string name="room_placeholder_creator_subtitle">Vytvořte nebo nahrajte nové soubory a můžete začít.</string>
     <string name="room_placeholder_collab_room_creator_title">Vítejte v místnosti pro spolupráci</string>
     <string name="room_placeholder_custom_room_creator_title">Vítejte v místnosti pro vlastní použití</string>
+    <string name="dialogs_question_delete_dictionary">Odebrat slovník pro %1$s?</string>
+    <string name="dialogs_question_delete_dictionary_message">Znovu se stáhne, až budete upravovat dokument v tomto jazyce.</string>
+    <string name="settings_dictionaries">Slovníky pro kontrolu pravopisu</string>
+    <string name="settings_dictionaries_remove">Odebrat slovník</string>
+    <string name="placeholder_no_dictionaries">Žádné stažené slovníky</string>
+    <string name="placeholder_no_dictionaries_desc">Angličtina je součástí aplikace. Editory stahují další jazyky, když je dokument potřebuje.</string>
+    <string name="cloud_nextcloud_description">Otevírejte, upravujte a společně upravujte dokumenty ve svém Nextcloudu</string>
+    <string name="cloud_connect_nextcloud">Připojit Nextcloud</string>
 </resources>
