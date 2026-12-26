@@ -747,7 +747,7 @@
     <string name="rooms_share_lifetime_days_7">7 أيام</string>
     <string name="rooms_share_lifetime_unlimited">غير محدود</string>
     <string name="rooms_share_lifetime_custom">مخصص</string>
-    <string name="rooms_share_shared_to_docsspace_users">مستخدمين DoсSpace فقط</string>
+    <string name="rooms_share_shared_to_docsspace_users">مستخدمين DocSpace فقط</string>
     <string name="rooms_share_shared_to_anyone">أي شخص لديه الرابط</string>
     <string name="rooms_share_expires_after">تنتهي الصلاحية بعد %s</string>
     <string name="rooms_share_valid_unlimited">الرابط متاح لعدد غير محدود</string>
@@ -992,7 +992,7 @@
     <string name="title_create_from_template">من قالب</string>
     <string name="title_edit_template">تعديل القالب</string>
     <string name="title_save_template">حفظ كقالب</string>
-    <string name="trash_toolbar_info">يتم حذف العناصر الموجودة في المهملات تلقائيًا بعد 30 يومًا</string>
+    <string name="trash_toolbar_info">يتم حذف العناصر الموجودة في المهملات تلقائيًا بعد 30 يومًا</string>
     <string name="version_delete_confirm">حذف</string>
     <string name="version_delete_done">تم حذف الإصدار</string>
     <string name="version_delete_loading">جارٍ الحذف</string>
