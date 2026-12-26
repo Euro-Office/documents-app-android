@@ -30,7 +30,7 @@
     <string name="countries_codes_title">Wybierz kraj</string>
     <string name="device_path_file_error">Dany plik nie istnieje</string>
     <string name="device_trash_files_restore">Przywróć</string>
-    <string name="dialog_clear_cache">Wyczyścić pamięć podręczną?</string>
+    <string name="dialog_clear_cache">Wyczyścić pamięć podręczną?\nTa operacja zwolni miejsce na urządzeniu poprzez usunięcie plików tymczasowych. Twoje pliki dostępne w trybie offline oraz dane osobowe nie zostaną usunięte.</string>
     <string name="dialog_move_copy_copy">Utwórz kopię pliku</string>
     <string name="dialog_move_copy_overwrite">Nadpisz z aktualizacją wersji</string>
     <string name="dialog_move_copy_skip">Pomiń</string>
@@ -335,7 +335,7 @@
     <string name="upload_manager_cancel">Anulowano przesyłanie</string>
     <string name="upload_manager_complete">Wgrywanie zakończone</string>
     <string name="upload_manager_error">Błąd przesyłania</string>
-    <string name="upload_manager_error_file_size">Plik nie może/może być większy niż 100 megabajtów</string>
+    <string name="upload_manager_error_file_size">Rozmiar pliku nie może przekraczać 100 megabajtów</string>
     <string name="upload_manager_error_number_files">Nie można wysłać więcej niż 20 plików jednocześnie</string>
     <string name="upload_manager_error_url">Błąd składni URL</string>
     <string name="upload_manager_file_picker_title">Wybierz plik do przesłania</string>
@@ -815,7 +815,7 @@ Aplikacja korzysta teraz z języka angielskiego, ponieważ zmieniono język syst
     <string name="rooms_index_title">Indeks sortowania</string>
     <string name="rooms_index_reorder">Uporządkuj</string>
     <string name="rooms_index_apply">Zastosuj</string>
-    <string name="rooms_index_exit_no_saving">Wyjść bez zapisywania?\ nWprowadzono zmiany w indeksie. Jeśli przejdziesz dalej bez zapisywania, zmiany nie zostaną zastosowane.</string>
+    <string name="rooms_index_exit_no_saving">Wyjść bez zapisywania?\nW indeksie wprowadzono zmiany. Jeśli wyjdziesz bez zapisywania, zmiany te nie zostaną wprowadzone.</string>
     <string name="rooms_index_reorder_desc">Działanie Uporządkuj usunie spacje w indeksach. Pliki zostaną ponownie zindeksowane zgodnie z offsetem, aby uzupełnić brakujące indeksy.</string>
     <string name="rooms_index_reorder_complete_title">Plik został wyeksportowany</string>
     <string name="rooms_index_reorder_complete_desc">Plik %s został wyeksportowany do Dokumentów</string>
@@ -823,7 +823,7 @@ Aplikacja korzysta teraz z języka angielskiego, ponieważ zmieniono język syst
     <string name="rooms_protected_room">Pokój chroniony</string>
     <string name="rooms_invalid_password">Nieprawidłowe hasło</string>
     <string name="rooms_invite_access_description">Nie można przypisać roli menedżera pokoju gościom, użytkownikom ani grupom. Tylko administratorzy pokoi i DocSpace mogą pełnić daną funkcję.</string>
-    <string name="whats_new_title">Co nowego?</string>
+    <string name="whats_new_title">Co nowego</string>
     <string name="whats_new_next">Rozpocznij</string>
     <!-- Newly added translations (v9.0.0 - 2025-06-09) -->
     <string name="cloud_create_account">Załóż darmowe konto</string>
@@ -950,7 +950,7 @@ Aplikacja korzysta teraz z języka angielskiego, ponieważ zmieniono język syst
     <string name="whats_new_2_desc">Uprość nawigację i edycję za pomocą paska narzędzi z zakładkami na tabletach i urządzeniach stacjonarnych.</string>
     <string name="whats_new_3">Nowe typy wykresów</string>
     <string name="whats_new_3_desc">Dodaj nowe typy wykresów, aby wizualizować dane na potrzeby szczegółowych prezentacji i analiz.</string>
-    <string name="whats_new_4">Wyświetlanie plików Apple Pages i HWP</string>
+    <string name="whats_new_4">Zaktualizowany interfejs</string>
     <string name="whats_new_4_desc">Otwieranie i wyświetlanie dokumentów w formatach Apple Pages i Hangul Word.</string>
     <!-- Newly added translations (v9.0.2 - 2025-06-25) -->
     <plurals name="dialogs_question_message_template">
@@ -1041,8 +1041,9 @@ Aplikacja korzysta teraz z języka angielskiego, ponieważ zmieniono język syst
     <string name="dialogs_question_delete_dictionary">Usunąć słownik dla %1$s?</string>
     <string name="dialogs_question_delete_dictionary_message">Jest pobierane ponownie gdy zedytujesz dokument w tym języku.</string>
     <string name="settings_dictionaries_remove">Usuń słownik</string>
-    <string name="placeholder_no_dictionaries">Brak pobranych słowników.</string>
+    <string name="placeholder_no_dictionaries">Brak pobranych słowników</string>
     <string name="placeholder_no_dictionaries_desc">Język angielski jest w aplikacji. Edytory pobierają inne języki gdy dokument ich potrzebuje.</string>
-    <string name="cloud_nextcloud_description">Otwieraj, edytuj i współpracuj nad dokumentami w Nextcloud.</string>
+    <string name="cloud_nextcloud_description">Otwieraj, edytuj i współpracuj nad dokumentami w Nextcloud</string>
     <string name="cloud_connect_nextcloud">Połącz z Nextcloud</string>
+    <string name="settings_dictionaries">Słowniki ortograficzne</string>
 </resources>
