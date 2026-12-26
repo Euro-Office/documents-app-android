@@ -877,7 +877,7 @@
     <string name="rooms_vdr_watermark_image_rotate">Putar</string>
     <string name="rooms_vdr_watermark_image_desc">Pratinjau gambar ini menunjukkan perkiraan tampilan tanda air pada file Anda.</string>
     <string name="rooms_vdr_lifetime_info">Masa simpan file di ruang ini ditetapkan selama %1$d %2$s</string>
-    <string name="trash_toolbar_info">Item di Sampah dihapus secara otomatis setelah 30 hari</string>
+    <string name="trash_toolbar_info">Item di Sampah dihapus secara otomatis setelah 30 hari</string>
     <string name="rooms_expire_context_info">File akan dihapus pada %s</string>
     <string name="rooms_index_subtitle">Indeks %s</string>
     <string name="rooms_index_edit">Edit indeks</string>
@@ -991,4 +991,10 @@
     <string name="share_popup_access_editing">Pengeditan</string>
     <string name="share_popup_access_remove">Keluarkan</string>
     <string name="app_name">Dokumen</string>
+    <string name="dialogs_question_delete_dictionary">Hapus kamus untuk %1$s?</string>
+    <string name="dialogs_question_delete_dictionary_message">Kamus akan diunduh lagi saat Anda mengedit dokumen dalam bahasa ini.</string>
+    <string name="settings_dictionaries">Kamus ejaan</string>
+    <string name="settings_dictionaries_remove">Hapus kamus</string>
+    <string name="placeholder_no_dictionaries">Tidak ada kamus yang diunduh</string>
+    <string name="placeholder_no_dictionaries_desc">Bahasa Inggris sudah disertakan dalam aplikasi. Editor mengunduh bahasa lain saat dokumen membutuhkannya.</string>
 </resources>
