@@ -672,7 +672,7 @@ Aplikacja korzysta teraz z języka angielskiego, ponieważ zmieniono język syst
     <string name="rooms_share_lifetime_days_7">7 dni</string>
     <string name="rooms_share_lifetime_unlimited">Nieograniczony</string>
     <string name="rooms_share_lifetime_custom">Niestandardowy</string>
-    <string name="rooms_share_shared_to_docsspace_users">Tylko użytkownicy DoсSpace</string>
+    <string name="rooms_share_shared_to_docsspace_users">Tylko użytkownicy DocSpace</string>
     <string name="rooms_share_shared_to_anyone">Każdy, kto ma link</string>
     <string name="rooms_share_expires_after">Okres ważności: %s</string>
     <string name="rooms_share_valid_unlimited">Link jest ważny przez nieograniczony czas</string>
@@ -807,7 +807,7 @@ Aplikacja korzysta teraz z języka angielskiego, ponieważ zmieniono język syst
     <string name="rooms_vdr_watermark_image_rotate">Obróć</string>
     <string name="rooms_vdr_watermark_image_desc">Niniejszy podgląd obrazu pokazuje mniej więcej, jak znak wodny będzie wyświetlany w Twoich plikach.</string>
     <string name="rooms_vdr_lifetime_info">Okres ważności plików w tym pokoju jest ustawiony na %1$d %2$s</string>
-    <string name="trash_toolbar_info">Pozycje w Koszu są automatycznie usuwane po 30 dniach</string>
+    <string name="trash_toolbar_info">Pozycje w Koszu są automatycznie usuwane po 30 dniach</string>
     <string name="rooms_expire_context_info">Plik zostanie usunięty %s</string>
     <string name="rooms_index_subtitle">Indeks %s</string>
     <string name="rooms_index_edit">Edytuj indeks</string>
