@@ -317,7 +317,7 @@
     <string name="toolbar_menu_main_remove_from_list">Usuń z listy</string>
     <string name="toolbar_menu_main_rename">Zmień nazwę</string>
     <string name="toolbar_menu_main_select">Zaznacz…</string>
-    <string name="toolbar_menu_main_select_all">Zaznacz wszystko</string>
+    <string name="toolbar_menu_main_select_all">Wybierz wszystko</string>
     <string name="toolbar_menu_main_share">Udostępnij</string>
     <string name="toolbar_menu_search_hint">Szukaj…</string>
     <string name="toolbar_menu_search_result">Wyniki wyszukiwania</string>
