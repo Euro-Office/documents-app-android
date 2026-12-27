@@ -122,7 +122,7 @@
     <string name="list_action_folder">Folder</string>
     <string name="list_action_photo">Zrób Zdjęcie</string>
     <string name="list_action_presentation">Prezentacja</string>
-    <string name="list_action_sheet">Arkusz Kalkulacyjny</string>
+    <string name="list_action_sheet">Arkusz kalkulacyjny</string>
     <string name="list_action_storage">Podłącz pamięć stron trzecich</string>
     <string name="list_action_upload">Wgraj plik</string>
     <string name="list_context_create_copy">Kopiuj</string>
