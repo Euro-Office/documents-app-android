@@ -1,0 +1,43 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    ":gitSignOff"
+  ],
+  "timezone": "Europe/Berlin",
+  "labels": ["dependencies"],
+  "semanticCommits": "enabled",
+  "minimumReleaseAge": "3 days",
+  "packageRules": [
+    {
+      "groupName": "Kotlin",
+      "matchPackageNames": [
+        "org.jetbrains.kotlin:**",
+        "org.jetbrains.kotlin.**",
+        "com.google.devtools.ksp",
+        "com.google.devtools.ksp:**"
+      ]
+    },
+    {
+      "groupName": "Kotlin coroutines",
+      "matchPackageNames": ["org.jetbrains.kotlinx:kotlinx-coroutines-**"]
+    },
+    {
+      "groupName": "Compose",
+      "matchPackageNames": ["androidx.compose.**"]
+    },
+    {
+      "groupName": "AndroidX",
+      "matchPackageNames": ["androidx.**", "!androidx.compose.**"]
+    },
+    {
+      "groupName": "Android Gradle Plugin",
+      "matchPackageNames": ["com.android.tools.build:**", "com.android.application", "com.android.library"]
+    },
+    {
+      "groupName": "GitHub Actions",
+      "matchManagers": ["github-actions"]
+    }
+  ]
+}
