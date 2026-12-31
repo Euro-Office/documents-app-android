@@ -47,7 +47,7 @@ import java.util.Locale
 class DocsOnDeviceFragment : DocsBaseFragment(), DocsOnDeviceView, ActionButtonFragment {
 
     @InjectPresenter
-    override lateinit var presenter: DocsOnDevicePresenter
+    public override lateinit var presenter: DocsOnDevicePresenter
     private var activity: IMainActivity? = null
     private var preferenceTool: PreferenceTool? = null
 

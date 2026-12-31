@@ -73,7 +73,7 @@ tasks.register("updateOriginalsFromSource") {
     description = "Updates original string files in modules from original-strings.xml"
 
     doLast {
-        val sourceFile = file("${project.buildDir}/../../translations/original-strings.xml")
+        val sourceFile = file("${project.layout.buildDirectory.get().asFile}/../../translations/original-strings.xml")
         if (!sourceFile.exists()) {
             println("Source of truth file not found: ${sourceFile.path}")
             println("Run './gradlew extractTranslations' first to generate it.")
@@ -200,7 +200,7 @@ tasks.register("extractTranslations") {
     doLast {
         println("Extracting untranslated strings. Fill with original text: $fillWithOriginals")
 
-        val outputDir = "${project.buildDir}/../../translations"
+        val outputDir = "${project.layout.buildDirectory.get().asFile}/../../translations"
         file(outputDir).mkdirs()
 
         val missingTranslations = mutableMapOf<String, MutableMap<String, MutableMap<String, String>>>()
@@ -361,7 +361,7 @@ tasks.register("importXmlTranslations") {
 //    dependsOn(tasks.named("updateOriginalsFromSource"))
 
     doLast {
-        val inputDir = "${project.buildDir}/../../translations"
+        val inputDir = "${project.layout.buildDirectory.get().asFile}/../../translations"
         val translationsDir = file(inputDir)
 
         if (!translationsDir.exists()) {

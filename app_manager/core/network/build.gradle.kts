@@ -4,7 +4,6 @@ import java.util.Properties
 plugins {
     id("com.android.library")
     id("kotlinx-serialization")
-    kotlin("android")
     alias(libs.plugins.kotlin.ksp)
 }
 
@@ -72,11 +71,8 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-    kotlinOptions {
-        jvmTarget = "17"
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
     }
     buildFeatures {
         buildConfig = true
@@ -93,6 +89,7 @@ dependencies {
     ksp(libs.dagger.compiler)
 
     // Retrofit
+    implementation(libs.okhttp)
     implementation(libs.retrofit)
     implementation(libs.retrofit.kotlin.serialization)
 }

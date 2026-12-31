@@ -27,7 +27,7 @@ open class DocsWebDavFragment : DocsBaseFragment(), DocsWebDavView, ActionButton
     protected var provider: WebdavProvider? = null
 
     @InjectPresenter
-    override lateinit var presenter: DocsWebDavPresenter
+    public override lateinit var presenter: DocsWebDavPresenter
 
     private var mainActivity: IMainActivity? = null
 
