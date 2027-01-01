@@ -68,12 +68,10 @@
     <string name="room_set_owner_title">කාමරයේ හිමිකරු වෙනස් කරන්න</string>
     <string name="room_search_not_found">පරිශ්‍රීලකයින් හමු නොවුණි</string>
     <string name="room_search_not_found_desc">DocSpace හෝ වෙනම කාමර වෙත කලින් ආරාධිත පරිශ්‍රීලකයින්ගේ ලැයිස්තුව මෙහි දිස් වනු ඇත.</string>
-
     <plurals name="rooms_restore_title">
         <item quantity="one" tools:ignore="ImpliedQuantity">කාමරය ප්‍රත්‍යර්පණය කරන්නද?</item>
         <item quantity="other">කාමර ප්‍රත්‍යර්පණය කරන්නද?</item>
     </plurals>
-
     <plurals name="rooms_restore_desc">
         <item quantity="one" tools:ignore="ImpliedQuantity">මෙම කාමරය සඳහා වන සියලුම බෙදාගත් සබැඳි සක්‍රිය වනු ඇත. සබැඳියක් සතු සැමට අන්තර්ගත වෙත ප්‍රවේශ වීමට හැකිය. ඔබට කාමරය ප්‍රත්‍යර්පණයට වුවමනා ද?</item>
         <item quantity="other">කාමර සඳහා වන සියලුම බෙදාගත් සබැඳි සක්‍රිය වනු ඇත. සබැඳියක් සතු සැමට අන්තර්ගත වෙත ප්‍රවේශ වීමට හැකිය. ඔබට කාමර ප්‍රත්‍යර්පණයට වුවමනා ද?</item>
@@ -125,7 +123,6 @@
     <string name="personal_portal_end_title">Euro-Office Personal අවසන් වෙමින් පවතී</string>
     <string name="personal_portal_end_text">Euro-Office Personal 2024 සැප්තැම්බර් 1 වැනි දින නවත්වනු ඇත.\nඅපි ඔබට නොමිලේ ලබා දෙන Euro-Office DocSpace Cloud වෙත යාම නිර්දේශ කරනවා.</string>
     <string name="list_action_delete_image">රූපය මකන්න</string>
-
     <!-- Newly added translations (v9.0.0 - 2025-06-09) -->
     <string name="about_app_version">අනුවාදය %1$s, ගොඩනැගීම %2$s, SDK %3$s</string>
     <string name="about_license">බලපත්‍ර ගිවිසුම</string>
@@ -656,7 +653,7 @@
     <string name="rooms_info_edit_link">සබැඳිය සංස්කරණය කරන්න</string>
     <string name="rooms_info_groups_title">කණ්ඩායම් (%1d)</string>
     <string name="rooms_info_guests_title">අමුත්තන් (%1d)</string>
-    <string name="rooms_info_password_allowed_symbols">අවසර ලත් අක්ෂර: a–z, A–Z, 0–9, !\"#%&amp;\'()*+,-./:;\u003C=>?@[]^_`{|}</string>
+    <string name="rooms_info_password_allowed_symbols">අවසර ලත් අක්ෂර: a–z, A–Z, 0–9, !\"#%&amp;\'()*+,-./:;\u003C=&gt;?@[]^_`{|}</string>
     <string name="rooms_info_password_minimum_length">අවම දිග: අක්ෂර 8</string>
     <string name="rooms_info_revoke_link_desc">කාමරයේ ඇති සියලුම ගොනු වෙත සබැඳි නැවත ජනනය කෙරේ. කාමර ගොනු සහ කාවැද්දූ ලේඛන වෙත පෙර සබැඳි ලබා ගත නොහැකි වනු ඇත.\n\nමෙම ක්‍රියාව අහෝසි කළ නොහැක. ඔබට ඉදිරියට යාමට අවශ්‍ය බව විශ්වාසද?</string>
     <string name="rooms_invalid_password">අවලංගු මුරපදය</string>
@@ -680,7 +677,7 @@
     <string name="rooms_share_shared_link_title">බෙදාගත් සබැඳිය</string>
     <string name="rooms_share_shared_links">බෙදාගත් සබැඳි</string>
     <string name="rooms_share_shared_to_anyone">සබැඳිය ඇති ඕනෑම අයෙකු</string>
-    <string name="rooms_share_shared_to_docsspace_users">DoсSpace පරිශීලකයින්ට පමණි</string>
+    <string name="rooms_share_shared_to_docsspace_users">DocSpace පරිශීලකයින්ට පමණි</string>
     <string name="rooms_share_valid_unlimited">සබැඳිය අසීමිත සඳහා වලංගු වේ</string>
     <string name="rooms_upload_pdf_from_device">උපාංගයෙන් PDF පෝරමය උඩුගත කරන්න</string>
     <string name="rooms_upload_pdf_from_docspace">DocSpace වෙතින් PDF පෝරමය උඩුගත කරන්න</string>
@@ -844,7 +841,7 @@
     <string name="trash_popup_move">ප්‍රතිස්ථාපනය කරන්න</string>
     <string name="trash_snackbar_move_button">ප්‍රතිසාධනය කරන්න</string>
     <string name="trash_snackbar_move_text">ඔබට කුණු කූඩයේ වෙතින් ගොනු ප්‍රතිසාධනය කළ හැක</string>
-    <string name="trash_toolbar_info">කුණු කූඩයේ ඇති අයිතම දින 30කට පසු ස්වයංක්‍රීයව මකා දමනු ලැබේ</string>
+    <string name="trash_toolbar_info">කුණු කූඩයේ ඇති අයිතම දින 30කට පසු ස්වයංක්‍රීයව මකා දමනු ලැබේ</string>
     <string name="upload_error_wifi">Wi-Fi සක්‍රිය කළ විට පමණක් ඔබට උඩුගත කළ හැක</string>
     <string name="upload_manager_cancel">උඩුගත කිරීම අවලංගු කරන ලදී</string>
     <string name="upload_manager_complete">උඩුගත කිරීම සම්පූර්ණයි</string>
@@ -884,7 +881,6 @@
     <string name="whats_new_4_desc">Apple පිටු සහ Hangul Word ආකෘතිවලින් ලේඛන විවෘත කර බලන්න.</string>
     <string name="whats_new_next">ආරම්භ කරන්න</string>
     <string name="whats_new_title">අලුත් දේවල් මොනවාද</string>
-
     <!-- Newly added translations (v9.0.2 - 2025-06-25) -->
     <string name="dialogs_common_cancel_button">අවලංගු කරන්න</string>
     <string name="dialogs_wait_title_storage">ගබඩාව සම්බන්ධ කරමින්...</string>
@@ -937,7 +933,6 @@
         <item quantity="one">උත්සාහයන් වැඩියි.\nමිනිත්තු %d කින් නැවත උත්සාහ කරන්න</item>
         <item quantity="other">උත්සාහයන් වැඩියි.\nමිනිත්තු %d කින් නැවත උත්සාහ කරන්න</item>
     </plurals>
-
     <!-- Newly added translations (v9.1.0 - 2025-10-24) -->
     <string name="dev_mode_system_logs">පද්ධති ලොග</string>
     <string name="dev_mode_network_requests">ජාල ඉල්ලීම්</string>
@@ -949,7 +944,6 @@
     <string name="start_filling_ready_for_filling">කාමරය පිරවීම සඳහා පෝරමය සූදානම්</string>
     <string name="start_filling_ready_for_filling_desc">පළමු භූමිකාවේ පරිශීලකයාට දැනටමත් දැනුම්දීමක් යවා ඇති අතර, එමඟින් පෝරමය පිරවීමට ඔවුන් පොළඹවනු ලැබේ. ඔබට කාමරයට සංචාලනය කිරීමට හෝ සහභාගිවන්නන් සමඟ පිරවුම් සබැඳිය බෙදා ගැනීමට හැකිය.</string>
     <string name="list_context_reset_filling">නැවත සකසා පිරවීම ආරම්භ කරන්න</string>
-
     <!-- Newly added translations (v9.2.0 - 2025-11-25) -->
     <string name="upload_manager_duplicate_title">රියාමාර්ගයක් අවශ්‍යයි</string>
     <string name="upload_manager_duplicate_text">ගමනාන්තයේ දැනටමත් «%s» නමින් ගොනුවක් අඩංගු වේ. කරුණාකර ක්‍රියාව තෝරන්න:</string>
@@ -974,7 +968,6 @@
     <string name="rooms_info_fill_form_desc">මෙම කාමරය සබැඳිය ඇති ඕනෑම කෙනෙකුට ලබා ගත හැකිය. බාහිර පරිශීලකයින්ට සියලුම ගොනු සඳහා පෝරම පිරවුම් අවසරය ඇත.</string>
     <string name="share_popup_access_editing">සංස්කරණය කිරීම</string>
     <string name="share_popup_access_remove">ඉවත් කරන්න</string>
-
     <!-- Newly added translations (v9.3.0 - 2026-02-24) -->
     <string name="placeholder_empty_folder">මෙහි තවම ගොනු නොමැත</string>
     <string name="placeholder_empty_folder_common">මෙහි තවම ලේඛන නොමැත</string>

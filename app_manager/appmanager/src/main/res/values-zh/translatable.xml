@@ -438,7 +438,6 @@
     <string name="app_settings_analytic">共享应用分析数据</string>
     <string name="app_manage_files_title">访问文件管理</string>
     <string name="app_manage_files_description">要在本地编辑和创建文档，请允许此应用访问您设备上的文件。</string>
-
     <string name="app_internal_error">内部错误</string>
     <string name="app_fragment_crash_error">请关闭此应用程序并再次尝试</string>
     <string name="operation_add_to_favorites">添加到收藏夹</string>
@@ -634,12 +633,10 @@
     <string name="room_set_owner_title">更改房间所有者</string>
     <string name="room_search_not_found">未找到用户</string>
     <string name="room_search_not_found_desc">曾被邀请到协作空间或独立房间的用户列表将显示在此处。</string>
-
     <plurals name="rooms_restore_title" tools:ignore="UnusedQuantity">
         <item quantity="one">恢复这个房间?</item>
         <item quantity="other">恢复这些房间?</item>
     </plurals>
-
     <plurals name="rooms_restore_desc" tools:ignore="UnusedQuantity">
         <item quantity="one">房间中的所有共享链接将将被激活，所有拥有链接的人都能访问其中的内容。您要恢复房间吗?</item>
         <item quantity="other">房间中的所有共享链接将将被激活，所有拥有链接的人都能访问其中的内容。您要恢复房间吗?</item>
@@ -852,7 +849,7 @@
     <string name="rooms_vdr_watermark_image_rotate">旋转</string>
     <string name="rooms_vdr_watermark_image_desc">此图像预览将大致显示水印在您的文件中的显示效果。</string>
     <string name="rooms_vdr_lifetime_info">文件在此房间中的有效期期设置为 %1$d %2$s</string>
-    <string name="trash_toolbar_info">回收站中的文件将在 30 天后自动删除</string>
+    <string name="trash_toolbar_info">回收站中的文件将在 30 天后自动删除</string>
     <string name="rooms_expire_context_info">文件将在 %s 后被删除</string>
     <string name="rooms_index_subtitle">索引 %s</string>
     <string name="rooms_index_edit">编辑索引</string>
@@ -879,7 +876,6 @@
     <string name="whats_new_3_desc">在文档、表格和演示中更快速查找内容</string>
     <string name="whats_new_4">界面更新</string>
     <string name="whats_new_4_desc">全新图标与重设计的上下文菜单，操作更直观高效</string>
-
     <!-- Newly added translations (v9.0.0 - 2025-06-09) -->
     <string name="cloud_create_account">创建免费帐户</string>
     <string name="context_menu_desc">更多</string>
@@ -999,7 +995,6 @@
     <string name="version_restore_loading">正在恢复版本</string>
     <string name="version_restore_subtitle">当前文件将保存在版本历史记录中。</string>
     <string name="version_restore_title">是否恢复此版本？</string>
-
     <!-- Newly added translations (v9.0.2 - 2025-06-25) -->
     <plurals name="dialogs_question_message_template">
         <item quantity="one">您确定要删除房间模板“%s”吗？此房间模板删除后无法恢复。</item>
@@ -1009,7 +1004,6 @@
         <item quantity="one">删除模板</item>
         <item quantity="other">删除模板</item>
     </plurals>
-
     <!-- Newly added translations (v9.1.0 - 2025-10-24) -->
     <string name="dev_mode_system_logs">系统日志</string>
     <string name="dev_mode_network_requests">网络请求</string>
@@ -1020,7 +1014,6 @@
     <string name="start_filling_ready_for_filling">表单已准备好，可在房间内进行填写</string>
     <string name="start_filling_ready_for_filling_desc">已向第一个角色的用户发送通知，提示他们填写表单。您可以在房间或与用户分享填写链接。</string>
     <string name="list_context_reset_filling">重置并开始填写</string>
-
     <!-- Newly added translations (v9.2.0 - 2025-11-25) -->
     <string name="upload_manager_duplicate_title">需要操作</string>
     <string name="upload_manager_duplicate_text">目标位置已存在名为«%s»的文件。请选择操作：</string>
@@ -1045,7 +1038,6 @@
     <string name="rooms_info_fill_form_desc">任何拥有链接的人都可以访问此房间。外部用户将对所有文件拥有"可填写表单"权限。</string>
     <string name="share_popup_access_editing">编辑</string>
     <string name="share_popup_access_remove">移除</string>
-
     <!-- Newly added translations (v9.3.0 - 2026-02-24) -->
     <string name="placeholder_empty_folder">此处还没有文件</string>
     <string name="placeholder_empty_folder_common">此处还没有文档</string>
@@ -1084,4 +1076,12 @@
     <string name="room_placeholder_creator_subtitle">创建或上传新文件以开始使用。</string>
     <string name="room_placeholder_collab_room_creator_title">欢迎使用协作房间</string>
     <string name="room_placeholder_custom_room_creator_title">欢迎使用自定义房间</string>
+    <string name="dialogs_question_delete_dictionary">要删除%1$s的词典吗？</string>
+    <string name="dialogs_question_delete_dictionary_message">当您编辑使用此语言的文档时，将重新下载该词典。</string>
+    <string name="settings_dictionaries">拼写词典</string>
+    <string name="settings_dictionaries_remove">删除词典</string>
+    <string name="placeholder_no_dictionaries">没有已下载的词典</string>
+    <string name="placeholder_no_dictionaries_desc">应用自带英语词典。编辑器会在文档需要时下载其他语言。</string>
+    <string name="cloud_nextcloud_description">打开、编辑和协同编辑您 Nextcloud 中的文档</string>
+    <string name="cloud_connect_nextcloud">连接 Nextcloud</string>
 </resources>

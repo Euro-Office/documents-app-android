@@ -796,7 +796,7 @@ Nous vous recommandons de passer au service gratuit Euro-Office DocSpace Cloud.<
     <string name="rooms_vdr_watermark_image_rotate">Faire pivoter</string>
     <string name="rooms_vdr_watermark_image_desc">Cet aperçu de l\'image montre grossièrement comment le filigrane sera affiché dans vos fichiers.</string>
     <string name="rooms_vdr_lifetime_info">La durée de vie du fichier est fixée à %1$d %2$s dans cette salle</string>
-    <string name="trash_toolbar_info">Les éléments placés dans la corbeille sont automatiquement supprimés au bout de 30 jours</string>
+    <string name="trash_toolbar_info">Les éléments placés dans la corbeille sont automatiquement supprimés au bout de 30 jours</string>
     <string name="rooms_expire_context_info">Le fichier sera supprimé le %s</string>
     <string name="rooms_index_subtitle">Index %s</string>
     <string name="rooms_index_edit"> Modifier l\'index</string>
@@ -1025,4 +1025,12 @@ Nous vous recommandons de passer au service gratuit Euro-Office DocSpace Cloud.<
     <string name="room_placeholder_creator_subtitle">Créez ou téléchargez de nouveaux fichiers pour commencer.</string>
     <string name="room_placeholder_collab_room_creator_title">Bienvenue dans la salle de collaboration</string>
     <string name="room_placeholder_custom_room_creator_title">Bienvenue dans la salle personnalisée</string>
+    <string name="dialogs_question_delete_dictionary">Supprimer le dictionnaire pour %1$s ?</string>
+    <string name="dialogs_question_delete_dictionary_message">Il sera de nouveau téléchargé lorsque vous modifierez un document dans cette langue.</string>
+    <string name="settings_dictionaries">Dictionnaires orthographiques</string>
+    <string name="settings_dictionaries_remove">Supprimer le dictionnaire</string>
+    <string name="placeholder_no_dictionaries">Aucun dictionnaire téléchargé</string>
+    <string name="placeholder_no_dictionaries_desc">L’anglais est fourni avec l’application. Les éditeurs téléchargent les autres langues lorsqu’un document en a besoin.</string>
+    <string name="cloud_nextcloud_description">Ouvrez, modifiez et coéditez les documents de votre Nextcloud</string>
+    <string name="cloud_connect_nextcloud">Connecter Nextcloud</string>
 </resources>

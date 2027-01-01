@@ -687,7 +687,7 @@
     <string name="rooms_info_link_expired_full">링크가 만료되어 비활성화되었습니다</string>
     <string name="rooms_info_link_name">링크 이름</string>
     <string name="rooms_info_password_access">비밀번호 접근</string>
-    <string name="rooms_info_password_allowed_symbols">허용된 문자: a–z, A–Z, 0–9, !"#%&amp;'()*+,-./:;\u003C=>?@[]^_`{|}</string>
+    <string name="rooms_info_password_allowed_symbols">허용된 문자: a–z, A–Z, 0–9, !"#%&amp;'()*+,-./:;\u003C=&gt;?@[]^_`{|}</string>
     <string name="rooms_info_password_minimum_length">최소 길이: 8자</string>
     <string name="rooms_info_file_rectrict">파일 내용 복사, 파일 다운로드 및 인쇄 제한</string>
     <string name="rooms_info_file_rectrict_desc">링크로 공유된 이 방의 파일 및 폴더 다운로드를 비활성화하려면 이 설정을 활성화하세요</string>
@@ -707,7 +707,7 @@
     <string name="rooms_share_lifetime_days_7">7일</string>
     <string name="rooms_share_lifetime_unlimited">무제한</string>
     <string name="rooms_share_lifetime_custom">사용자 지정</string>
-    <string name="rooms_share_shared_to_docsspace_users">DoсSpace 사용자만</string>
+    <string name="rooms_share_shared_to_docsspace_users">DocSpace 사용자만</string>
     <string name="rooms_share_shared_to_anyone">링크가 있는 모든 사람</string>
     <string name="rooms_share_expires_after">%s 후 만료</string>
     <string name="rooms_share_valid_unlimited">링크는 무제한 유효합니다</string>
@@ -1013,4 +1013,12 @@
         <item quantity="one">그룹 %d개</item>
         <item quantity="other">그룹 %d개</item>
     </plurals>
+    <string name="dialogs_question_delete_dictionary">%1$s 사전을 제거하시겠습니까?</string>
+    <string name="dialogs_question_delete_dictionary_message">이 언어로 된 문서를 편집하면 다시 다운로드됩니다.</string>
+    <string name="settings_dictionaries">맞춤법 사전</string>
+    <string name="settings_dictionaries_remove">사전 제거</string>
+    <string name="placeholder_no_dictionaries">다운로드한 사전 없음</string>
+    <string name="placeholder_no_dictionaries_desc">영어는 앱에 포함되어 있습니다. 다른 언어는 문서에 필요할 때 편집기가 다운로드합니다.</string>
+    <string name="cloud_nextcloud_description">Nextcloud에서 문서를 열고, 편집하고, 공동 편집하세요</string>
+    <string name="cloud_connect_nextcloud">Nextcloud 연결</string>
 </resources>

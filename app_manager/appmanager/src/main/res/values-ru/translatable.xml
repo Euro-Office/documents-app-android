@@ -675,7 +675,7 @@
     <string name="rooms_share_lifetime_days_7">7 дней</string>
     <string name="rooms_share_lifetime_unlimited">Не ограничен</string>
     <string name="rooms_share_lifetime_custom">Пользовательский</string>
-    <string name="rooms_share_shared_to_docsspace_users">Только для пользователей DoсSpace</string>
+    <string name="rooms_share_shared_to_docsspace_users">Только для пользователей DocSpace</string>
     <string name="rooms_share_shared_to_anyone">Для всех, у кого есть ссылка</string>
     <string name="rooms_share_expires_after">Истекает через %s</string>
     <string name="rooms_share_valid_unlimited">Срок действия ссылки не ограничен</string>
@@ -1043,4 +1043,12 @@
     <string name="room_placeholder_creator_subtitle">Чтобы начать, создайте или загрузите новые файлы.</string>
     <string name="room_placeholder_collab_room_creator_title">Добро пожаловать в Комнату для совместной работы!</string>
     <string name="room_placeholder_custom_room_creator_title">Добро пожаловать в Пользовательскую комнату!</string>
+    <string name="dialogs_question_delete_dictionary">Удалить словарь (%1$s)?</string>
+    <string name="dialogs_question_delete_dictionary_message">Он будет загружен снова, когда вы будете редактировать документ на этом языке.</string>
+    <string name="settings_dictionaries">Словари для проверки орфографии</string>
+    <string name="settings_dictionaries_remove">Удалить словарь</string>
+    <string name="placeholder_no_dictionaries">Нет загруженных словарей</string>
+    <string name="placeholder_no_dictionaries_desc">Английский встроен в приложение. Редакторы загружают другие языки, когда они нужны документу.</string>
+    <string name="cloud_nextcloud_description">Открывайте, редактируйте и совместно редактируйте документы в вашем Nextcloud</string>
+    <string name="cloud_connect_nextcloud">Подключить Nextcloud</string>
 </resources>

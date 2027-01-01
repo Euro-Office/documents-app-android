@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="about_app_version">Версия %1$s, build %2$s, SDK %3$s</string>
     <string name="about_license">Лицензионно споразумение</string>
@@ -524,7 +525,6 @@
         <item quantity="one">Ще бъде преместен в кошчето.</item>
         <item quantity="other">Ще бъдат преместени в кошчето.</item>
     </plurals>
-
     <string name="dialogs_question_delete_all_title">Изтриване на всички елементи?</string>
     <plurals name="dialogs_question_delete_title">
         <item quantity="one">Изтриване на този елемент?</item>
@@ -569,12 +569,10 @@
     <string name="room_set_owner_title">Промени Собственика на стаята</string>
     <string name="room_search_not_found">Не са открити потребители</string>
     <string name="room_search_not_found_desc">Списъкът с потребители, предварително добавени в DocSpace или в отделни стаи, ще се появи тук.</string>
-
     <plurals name="rooms_restore_title">
         <item quantity="one">Възстановяване на стая?</item>
         <item quantity="other">Възстановяване на стаи?</item>
     </plurals>
-
     <plurals name="rooms_restore_desc">
         <item quantity="one">Всички споделени линкове в стаята ще станат активни, а съдържанието им ще бъде налично за всеки, който има линк. Искате ли да възстановите стаята?</item>
         <item quantity="other">Всички споделени линкове в стаята ще станат активни, а съдържанието им ще бъде налично за всеки, който има линк. Искате ли да възстановите стаите?</item>
@@ -656,7 +654,7 @@
     <string name="rooms_share_lifetime_days_7">7 дни</string>
     <string name="rooms_share_lifetime_unlimited">Неограничен</string>
     <string name="rooms_share_lifetime_custom">Персонализиран</string>
-    <string name="rooms_share_shared_to_docsspace_users">Само за потребители на DoсSpace</string>
+    <string name="rooms_share_shared_to_docsspace_users">Само за потребители на DocSpace</string>
     <string name="rooms_share_shared_to_anyone">Всеки с линк</string>
     <string name="rooms_share_expires_after">Изтича след %s</string>
     <string name="rooms_share_valid_unlimited">Линкът е валиден неограничено</string>
@@ -787,7 +785,7 @@
     <string name="rooms_vdr_watermark_image_rotate">Завърти</string>
     <string name="rooms_vdr_watermark_image_desc">Този преглед на изображението показва грубо как ще бъде изобразен водния знак във файловете ви.</string>
     <string name="rooms_vdr_lifetime_info">Животът на файла е зададен за %1$d %2$s в тази стая</string>
-    <string name="trash_toolbar_info">Елементите в Кошчето ще бъдат автоматично изтрити след 30 дни</string>
+    <string name="trash_toolbar_info">Елементите в Кошчето ще бъдат автоматично изтрити след 30 дни</string>
     <string name="rooms_expire_context_info">Файлът ще бъде изтрит на %s</string>
     <string name="rooms_index_subtitle">Индекс %s</string>
     <string name="rooms_index_edit">Редактирай индекс</string>
@@ -814,7 +812,6 @@
     <string name="whats_new_3_desc">Откривайте по-бързо текст в документи, електронни таблици и презентации с актуализираната вградена в редактора търсачка</string>
     <string name="whats_new_4">Актуализиран интерфейс</string>
     <string name="whats_new_4_desc">Насладете се на обновени редакторски иконки и контекстно меню с нов дизайн за по-изчистена визия и по-бърз достъп до ключови действия</string>
-
     <!-- Newly added translations (v9.0.0 - 2025-06-09) -->
 
     <string name="cloud_create_account">Създай безплатен профил</string>
@@ -935,7 +932,6 @@
     <string name="version_restore_loading">Възстановяване на версия</string>
     <string name="version_restore_subtitle">Текущият файл ще бъде запазен в историята на версиите.</string>
     <string name="version_restore_title">Възстанови тази версия?</string>
-
     <!-- Newly added translations (v9.0.2 - 2025-06-25) -->
     <plurals name="dialogs_question_message_template">
         <item quantity="one">Наистина ли искате да изтриете шаблона за стая „%s“? Шаблонът не може да бъде възстановен.</item>
@@ -945,7 +941,6 @@
         <item quantity="one">Изтриване на шаблон</item>
         <item quantity="other">Изтриване на шаблони</item>
     </plurals>
-
     <!-- Newly added translations (v9.1.0 - 2025-10-24) -->
     <string name="dev_mode_system_logs">Влизания в системата</string>
     <string name="dev_mode_network_requests">Мрежови заявки</string>
@@ -956,7 +951,6 @@
     <string name="start_filling_ready_for_filling">Формулярът е готов за попълване в стая</string>
     <string name="start_filling_ready_for_filling_desc">На потребител в първата роля бе пратено известие, подканващо го да попълни формуляра. Можете да навигирате до стаята или да споделите линк за попълване до участниците.</string>
     <string name="list_context_reset_filling">Нулирай и започни попълване</string>
-
     <!-- Newly added translations (v9.2.0 - 2025-11-25) -->
     <string name="upload_manager_duplicate_title">Задължително действие</string>
     <string name="upload_manager_duplicate_text">Целта вече съдържа файл с име «%s». Моля, изберете действието:</string>
@@ -981,7 +975,6 @@
     <string name="rooms_info_fill_form_desc">Тази стая е достъпна за всеки с линка. Външните потребители ще имат разрешение за Попълване на формуляр за всичките файлове.</string>
     <string name="share_popup_access_editing">Редактиране</string>
     <string name="share_popup_access_remove">Премахни</string>
-
     <!-- Newly added translations (v9.3.0 - 2026-02-24) -->
     <string name="placeholder_empty_folder">Тук все още няма файлове</string>
     <string name="placeholder_empty_folder_common">Тук все още няма документи</string>
@@ -1020,4 +1013,12 @@
     <string name="room_placeholder_creator_subtitle">Създайте или качете нови файлове, за да започнете.</string>
     <string name="room_placeholder_collab_room_creator_title">Добре дошли в Стаята за съвместна работа</string>
     <string name="room_placeholder_custom_room_creator_title">Добре дошли в Персонализираната стая</string>
+    <string name="dialogs_question_delete_dictionary">Да се премахне ли речникът за %1$s?</string>
+    <string name="dialogs_question_delete_dictionary_message">Той ще бъде изтеглен отново, когато редактирате документ на този език.</string>
+    <string name="settings_dictionaries">Речници за правопис</string>
+    <string name="settings_dictionaries_remove">Премахване на речника</string>
+    <string name="placeholder_no_dictionaries">Няма изтеглени речници</string>
+    <string name="placeholder_no_dictionaries_desc">Английският език е включен в приложението. Редакторите изтеглят другите езици, когато даден документ се нуждае от тях.</string>
+    <string name="cloud_nextcloud_description">Отваряйте, редактирайте и редактирайте съвместно документите във вашия Nextcloud</string>
+    <string name="cloud_connect_nextcloud">Свързване с Nextcloud</string>
 </resources>
